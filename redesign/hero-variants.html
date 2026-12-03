@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUSONUSA hero options</title>
+<meta name="robots" content="noindex">
+<!-- TEMP favicon: the small mark is not chosen yet (brand kit, 3 Dec 2026). -->
+<link rel="icon" href="brand/lusonusa-logo-name-colour.svg">
+<style>
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --cobalt: #0047AB; --navy: #0A2463; --gold: #E3B341;
+  --ink: #141823; --muted: #566074; --rule: #D3DBF0; --wash: #E9EEFB; --paper: #FFFFFF;
+  --on-navy-muted: #B9C6EE; --rule-strong: #B9C6EE;
+  --t-label: 12px; --t-small: 14px; --t-ui: 15px; --t-body: 17px; --t-h3: 20px;
+  --t-display: clamp(40px, 6.2vw, 88px); --t-h1-cover: clamp(34px, 4.4vw, 60px); --t-display-xl: clamp(44px, 6.6vw, 96px);
+  --dur-cable: 900ms;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --r-sm: 6px; --r-md: 12px;
+  --lift: 0 1px 2px rgba(10,36,99,.06), 0 8px 24px rgba(10,36,99,.08);
+  --ease: cubic-bezier(.2,.7,.2,1); --dur: 180ms;
+  --f: "Geist", system-ui, -apple-system, sans-serif;
+  --m: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  --wrap: 1200px; --gutter: 24px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; text-size-adjust: 100%; }
+body { font: 400 var(--t-body)/1.55 var(--f); color: var(--ink); background: var(--paper); overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: var(--r-sm); }
+ul { list-style: none; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.label { font: 500 var(--t-label)/1.2 var(--m); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-weight: 800; font-size: var(--t-display); line-height: 1.02; letter-spacing: -.035em; color: var(--cobalt); text-wrap: balance; }
+h3 { font-weight: 650; font-size: var(--t-h3); line-height: 1.25; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.lede { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: var(--muted); max-width: 40ch; text-wrap: pretty; }
+
+/* ── Buttons ── */
+.btn { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s5);
+  border-radius: var(--r-md); font-weight: 600; font-size: var(--t-ui); text-decoration: none; white-space: nowrap;
+  transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--cobalt); color: #fff; }
+.btn-primary:hover { background: var(--navy); }
+.btn-quiet { color: var(--cobalt); border: 1px solid var(--rule); }
+.btn-quiet:hover { border-color: var(--cobalt); background: var(--wash); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ── Nav ── */
+.nav { display: flex; align-items: center; gap: var(--s6); height: 80px; }
+.nav .logo img { width: 150px; height: auto; }
+.nav-links { display: flex; gap: var(--s5); margin-left: auto; font-size: var(--t-ui); font-weight: 500; }
+.nav-links a { text-decoration: none; color: var(--ink); padding: var(--s1) 0; border-bottom: 2px solid transparent; transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.nav-links a:hover { border-color: var(--gold); }
+.lang { display: flex; border: 1px solid var(--rule); border-radius: 100px; padding: 2px; font: 500 var(--t-label)/1 var(--m); }
+.lang button { padding: var(--s2) var(--s3); border-radius: 100px; color: var(--muted); transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.lang button[aria-pressed="true"] { background: var(--cobalt); color: #fff; }
+.lang button:hover:not([aria-pressed="true"]) { color: var(--cobalt); }
+.menu-btn { display: none; margin-left: auto; font: 500 var(--t-label)/1 var(--m); letter-spacing: .08em; padding: var(--s3) var(--s4); border: 1px solid var(--rule); border-radius: var(--r-sm); }
+.nav.on-dark .nav-links a, .nav.on-dark .menu-btn { color: #fff; }
+.nav.on-dark .lang, .nav.on-dark .menu-btn { border-color: rgba(255,255,255,.24); }
+.nav.on-dark .lang button { color: var(--on-navy-muted); }
+.nav.on-dark .lang button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+@media (max-width: 860px) {
+  .nav-links, .nav .lang { display: none; }
+  .menu-btn { display: inline-block; }
+  .nav .logo img { width: 128px; }
+}
+
+/* ── The cable (shared signature) ── */
+.cable path { fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* Reveal left to right (dash tricks break with non-scaling strokes in Chrome) */
+.cable { clip-path: inset(0 100% 0 0); animation: draw var(--dur-cable) var(--ease) 150ms forwards; }
+@keyframes draw { to { clip-path: inset(0 0 0 0); } }
+
+/* ═════ A · The span ═════ */
+.hero-a { padding-bottom: var(--s9); }
+.hero-a .head { padding: var(--s8) 0 var(--s7); display: grid; grid-template-columns: 1.35fr 1fr; gap: var(--s7); align-items: end; }
+.hero-a .head .label { grid-column: 1 / -1; margin-bottom: calc(-1 * var(--s4)); }
+.hero-a .head .lede { justify-self: end; }
+/* Desktop: cable on its own row spanning both cards. Narrow: it sits between the stacked cards and links them. */
+.sides { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); row-gap: 0; }
+.sides .cable { grid-column: 1 / -1; grid-row: 1; width: 100%; height: 96px; margin-bottom: -2px; }
+.sides .side { grid-row: 2; }
+.side { position: relative; border: 1px solid var(--rule); border-radius: var(--r-md); padding: var(--s6); background: var(--paper);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.side:hover { box-shadow: var(--lift); border-color: var(--rule-strong); }
+.side .route { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s4); }
+.side .route b { font: 700 var(--t-label)/1 var(--m); letter-spacing: .1em; color: var(--cobalt); }
+.side h3 { margin-bottom: var(--s5); max-width: 22ch; }
+.side li { font-size: var(--t-ui); line-height: 1.4; padding: var(--s3) 0; border-top: 1px solid var(--rule); display: flex; gap: var(--s3); }
+.side li::before { content: ""; flex: none; width: 8px; height: 2px; background: var(--gold); margin-top: .65em; }
+.side .more { display: inline-flex; margin-top: var(--s5); font-weight: 600; font-size: var(--t-ui); color: var(--cobalt); text-decoration: none; gap: var(--s2); }
+.side .more:hover span { transform: translateX(3px); }
+.side .more span { transition: transform var(--dur) var(--ease); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); margin-top: var(--s7); }
+.cta-row .note { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 860px) {
+  .hero-a .head { grid-template-columns: 1fr; gap: var(--s5); padding-top: var(--s6); }
+  .hero-a .head .lede { justify-self: start; }
+  .hero-a .head .label { margin-bottom: 0; }
+  .sides { grid-template-columns: 1fr; }
+  .sides .cable, .sides .side { grid-row: auto; grid-column: auto; }
+  .sides .cable { height: 72px; margin: -2px 0; position: relative; z-index: 1; }
+}
+
+/* ═════ B · Cover ═════ */
+.hero-b { background: var(--navy); color: #fff; min-height: min(92vh, 860px); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.hero-b .body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s8); align-items: center; padding-block: var(--s8) var(--s9); }
+.hero-b .mark img { width: min(520px, 100%); }
+.hero-b h1 { color: #fff; font-size: var(--t-h1-cover); margin-bottom: var(--s5); }
+.hero-b .lede { color: var(--on-navy-muted); margin-bottom: var(--s6); }
+.hero-b :focus-visible { outline-color: var(--gold); }
+.hero-b .btn-primary { background: #fff; color: var(--navy); }
+.hero-b .btn-primary:hover { background: var(--wash); }
+.hero-b .btn-quiet { color: #fff; border-color: rgba(255,255,255,.28); }
+.hero-b .btn-quiet:hover { background: rgba(255,255,255,.08); border-color: #fff; }
+.hero-b .routes { display: grid; gap: var(--s3); margin-top: var(--s7); }
+.hero-b .routes li { display: grid; grid-template-columns: calc(var(--s8) + var(--s2)) 1fr; gap: var(--s4); font-size: var(--t-ui); color: var(--on-navy-muted); padding-top: var(--s3); border-top: 1px solid rgba(255,255,255,.14); }
+.hero-b .routes b { font: 600 var(--t-label)/1.9 var(--m); color: #fff; letter-spacing: .06em; }
+.hero-b .foot { position: relative; }
+.hero-b .foot .cable { width: 100%; height: 56px; }
+.hero-b .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3) var(--s6); padding-block: var(--s4) var(--s5); font: 500 var(--t-label)/1.4 var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--on-navy-muted); }
+@media (max-width: 860px) {
+  .hero-b .body { grid-template-columns: 1fr; gap: var(--s6); padding-block-start: var(--s6); }
+  .hero-b .mark img { width: min(300px, 80%); }
+}
+
+/* ═════ C · Semicolon ═════ */
+.hero-c { padding-bottom: var(--s9); }
+.hero-c .body { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s8); align-items: start; padding-top: var(--s8); }
+.hero-c h1 { font-size: var(--t-display-xl); margin: var(--s5) 0 var(--s6); }
+.semi { display: inline-block; height: .86em; width: auto; vertical-align: -.2em; margin: 0 .06em 0 .04em; }
+.semi path { fill: var(--gold); }
+.hero-c .lede { margin-bottom: var(--s6); }
+.hero-c .facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font: 500 var(--t-label)/1.4 var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hero-c .facts span::before { content: ""; display: inline-block; width: var(--s2); height: var(--s2); background: var(--gold); margin-right: var(--s2); vertical-align: 1px; }
+
+.picker { border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--paper); box-shadow: var(--lift); overflow: hidden; }
+.picker .tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+.picker .tabs button { padding: var(--s4) var(--s5); text-align: left; font-size: var(--t-ui); font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease); }
+.picker .tabs button small { display: block; font: 500 var(--t-label)/1.4 var(--m); letter-spacing: .08em; margin-bottom: var(--s1); }
+.picker .tabs button[aria-selected="true"] { color: var(--cobalt); border-color: var(--cobalt); }
+.picker .tabs button:hover { background: var(--wash); }
+.picker .pane { padding: var(--s5); }
+.picker .q { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s3); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chips button { font-size: var(--t-small); padding: var(--s2) var(--s3); border: 1px solid var(--rule); border-radius: var(--r-sm); color: var(--ink); transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.chips button:hover { border-color: var(--cobalt); }
+.chips button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.plan { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--rule); min-height: 196px; }
+.plan .label { margin-bottom: var(--s3); }
+.plan ol { list-style: none; counter-reset: s; display: grid; gap: var(--s3); margin-bottom: var(--s5); }
+.plan li { counter-increment: s; display: grid; grid-template-columns: var(--s6) 1fr; font-size: var(--t-ui); line-height: 1.45; }
+.plan li::before { content: counter(s); font: 600 var(--t-label)/1.9 var(--m); color: var(--cobalt); }
+.plan .empty { font-size: var(--t-ui); color: var(--muted); }
+.plan .btn { width: 100%; justify-content: center; }
+@media (max-width: 960px) {
+  .hero-c .body { grid-template-columns: 1fr; gap: var(--s7); padding-top: var(--s6); }
+}
+
+/* ── Option switcher (review only) ── */
+.hero { display: none; }
+body[data-v="a"] .hero-a, body[data-v="b"] .hero-b, body[data-v="c"] .hero-c { display: block; }
+body[data-v="b"] .hero-b { display: flex; }
+.switch { position: fixed; left: 50%; bottom: var(--s4); transform: translateX(-50%); z-index: 10; display: flex; gap: var(--s1); padding: var(--s1);
+  background: var(--ink); border-radius: var(--r-md); box-shadow: 0 8px 32px rgba(0,0,0,.24); max-width: calc(100vw - 32px); }
+.switch button { color: #c9cfdb; padding: var(--s2) var(--s3); border-radius: 8px; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background var(--dur) var(--ease), color var(--dur) var(--ease); }
+.switch button b { font-family: var(--m); margin-right: 6px; }
+.switch button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.switch button:hover:not([aria-pressed="true"]) { color: #fff; }
+@media (max-width: 480px) {
+  :root { --gutter: 16px; }
+  .switch button span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .cable { clip-path: none; }
+}
+</style>
+</head>
+<body data-v="a">
+
+<!-- Shared WhatsApp glyph -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+
+<!-- ═════════════════════ A · THE SPAN ═════════════════════ -->
+<header class="hero hero-a" aria-label="Option A">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#"><img src="brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA" width="150" height="34"></a>
+      <div class="nav-links"><a href="#">Services</a><a href="#">How we work</a><a href="#">Team</a><a href="#">Guides</a><a href="#">Contact</a></div>
+      <div class="lang" role="group" aria-label="Language"><button aria-pressed="true">EN</button><button aria-pressed="false">PT</button><button aria-pressed="false">ID</button></div>
+      <button class="menu-btn" aria-expanded="false">MENU</button>
+    </nav>
+
+    <div class="head">
+      <p class="label">Advisory between Portugal and Indonesia</p>
+      <h1>Two countries, one desk in between.</h1>
+      <p class="lede">We help Portuguese companies set up in Indonesia, and Indonesians build a life in Portugal. Paperwork, sworn translation, banking and someone on the ground, in English, Portuguese and Indonesian.</p>
+    </div>
+
+    <div class="span">
+      <div class="sides">
+        <article class="side">
+          <div class="route"><b>PT → ID</b><span class="label">LUSO</span></div>
+          <h3>For Portuguese companies going to Indonesia</h3>
+          <ul>
+            <li>Company setup (PT PMA) and tax structure</li>
+            <li>Checking a partner or supplier is real before you pay</li>
+            <li>Product sourcing and factory visits</li>
+            <li>Export, import and customs rules</li>
+            <li>Business visas and KITAS</li>
+          </ul>
+          <a class="more" href="#">LUSO services <span>→</span></a>
+        </article>
+        <!-- Side spans and main span in the real 25 de Abril ratio, towers over each card's centre -->
+        <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="draw" pathLength="1" stroke-width="3" d="M2 96 L250 14 Q500 170 750 14 L998 96"/>
+          <path stroke-width="3" d="M250 14 V100 M750 14 V100"/>
+        </svg>
+        <article class="side">
+          <div class="route"><b>ID → PT</b><span class="label">NUSA</span></div>
+          <h3>For Indonesians living in, or moving to, Portugal</h3>
+          <ul>
+            <li>NIF, NISS and a Portuguese bank account</li>
+            <li>AIMA residence appointments, with us beside you</li>
+            <li>Sworn, notarised translation (Indonesian ↔ Portuguese)</li>
+            <li>Business and legal documents, apostille</li>
+            <li>Housing for students and new arrivals</li>
+          </ul>
+          <a class="more" href="#">NUSA services <span>→</span></a>
+        </article>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://wa.me/351930534440"><svg aria-hidden="true"><use href="#wa"/></svg>Message us on WhatsApp</a>
+      <a class="btn btn-quiet" href="#">How we work</a>
+      <p class="note">The first conversation is free. Mon–Fri, 10:00–16:00 Lisbon · 16:00–22:00 WIB.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ═════════════════════ B · COVER ═════════════════════ -->
+<header class="hero hero-b" aria-label="Option B">
+  <div class="wrap" style="width:100%">
+    <nav class="nav on-dark" aria-label="Main">
+      <a class="logo" href="#"><img src="brand/lusonusa-logo-bridge-name-white.svg" alt="LUSONUSA" width="150" height="34"></a>
+      <div class="nav-links"><a href="#">Services</a><a href="#">How we work</a><a href="#">Team</a><a href="#">Guides</a><a href="#">Contact</a></div>
+      <div class="lang" role="group" aria-label="Language"><button aria-pressed="true">EN</button><button aria-pressed="false">PT</button><button aria-pressed="false">ID</button></div>
+      <button class="menu-btn" aria-expanded="false">MENU</button>
+    </nav>
+  </div>
+  <div class="wrap body" style="width:100%">
+    <div class="mark"><img src="brand/lusonusa-logo-full-white.svg" alt="LUSONUSA, Advisory Partner" width="520" height="138"></div>
+    <div>
+      <h1>Business and life between Portugal and Indonesia.</h1>
+      <p class="lede">A bilingual team in Lisbon with five years inside the Indonesian Embassy's economic section. We know both sides of every form.</p>
+      <div class="cta-row" style="margin-top:0">
+        <a class="btn btn-primary" href="https://wa.me/351930534440"><svg aria-hidden="true"><use href="#wa"/></svg>Message us on WhatsApp</a>
+        <a class="btn btn-quiet" href="#">How we work</a>
+      </div>
+      <ul class="routes">
+        <li><b>PT → ID</b>Company setup, partner checks, sourcing, visas and KITAS</li>
+        <li><b>ID → PT</b>NIF, NISS, bank, AIMA, sworn translation, housing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">
+    <svg class="cable" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="draw" pathLength="1" stroke-width="2" d="M0 58 L244 6 Q500 110 756 6 L1000 58"/>
+      <path stroke-width="2" d="M244 6 V60 M756 6 V60"/>
+    </svg>
+    <div class="wrap meta"><span>English · Português · Bahasa Indonesia</span><span>Mon–Fri 10:00–16:00 WET / 16:00–22:00 WIB</span><span>First conversation free</span></div>
+  </div>
+</header>
+
+<!-- ═════════════════════ C · SEMICOLON ═════════════════════ -->
+<header class="hero hero-c" aria-label="Option C">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#"><img src="brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA" width="150" height="34"></a>
+      <div class="nav-links"><a href="#">Services</a><a href="#">How we work</a><a href="#">Team</a><a href="#">Guides</a><a href="#">Contact</a></div>
+      <div class="lang" role="group" aria-label="Language"><button aria-pressed="true">EN</button><button aria-pressed="false">PT</button><button aria-pressed="false">ID</button></div>
+      <button class="menu-btn" aria-expanded="false">MENU</button>
+    </nav>
+
+    <div class="body">
+      <div>
+        <p class="label">Portugal · Indonesia advisory</p>
+        <h1>Tell us what’s stuck<svg class="semi" viewBox="0 0 81 332" aria-hidden="true"><path d="M0 76.2V0h81v76.2ZM5.7 332l26.8-78.8H0V177h81v68.1L46.4 332Z"/></svg><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">;</span> we’ll map the way through.</h1>
+        <p class="lede">We listen first, research your case for a day or two, then walk you through it on a free call. Hands-on help is priced before we start.</p>
+        <div class="facts"><span>Free first call</span><span>EN · PT · ID</span><span>Fixed fees agreed upfront</span></div>
+      </div>
+
+      <div class="picker" id="picker">
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-side="nusa"><small>ID → PT</small>I’m Indonesian, in Portugal</button>
+          <button role="tab" aria-selected="false" data-side="luso"><small>PT → ID</small>My business is going to Indonesia</button>
+        </div>
+        <div class="pane" role="tabpanel">
+          <p class="q">What do you need help with?</p>
+          <div class="chips" id="chips"></div>
+          <div class="plan" id="plan" aria-live="polite"><p class="empty">Pick one and we’ll show what we’d do first.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="switch" aria-label="Hero options">
+  <button data-v="a" aria-pressed="true"><b>A</b><span>The span</span></button>
+  <button data-v="b" aria-pressed="false"><b>B</b><span>Cover</span></button>
+  <button data-v="c" aria-pressed="false"><b>C</b><span>Semicolon</span></button>
+</nav>
+
+<script>
+// Option switcher (review only)
+const sw = document.querySelectorAll('.switch button');
+function setV(v) {
+  document.body.dataset.v = v;
+  sw.forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  history.replaceState(null, '', '#' + v);
+}
+sw.forEach(b => b.addEventListener('click', () => setV(b.dataset.v)));
+if (/^#[abc]$/.test(location.hash)) setV(location.hash.slice(1));
+
+// Option C picker: real scenarios from the current site, copy tightened
+const WA = '351930534440';
+const S = {
+  nusa: [
+    { l: 'NIF, NISS & bank', s: ['We get your NIF and NISS sorted, without the queues.', 'We help you open a Portuguese bank account and register a SIM.', 'We prepare your documents for AIMA and can come to the appointment.'], w: 'NIF, NISS, bank and AIMA' },
+    { l: 'AIMA residence', s: ['We check which residence route fits your situation.', 'We prepare the documents AIMA will ask for.', 'We go with you to the appointment, in Portuguese.'], w: 'AIMA residence' },
+    { l: 'Sworn translation', s: ['We check what needs translating and for which office.', 'Our translator prepares it in European Portuguese or Indonesian.', 'A Portuguese notary certifies it; we handle apostille if needed.'], w: 'sworn translation' },
+    { l: 'Housing', s: ['We look for safe housing and check the rental contract.', 'We help you set up the basics in your first weeks.', 'We answer the campus and city questions as they come.'], w: 'housing' },
+  ],
+  luso: [
+    { l: 'Company setup (PT PMA)', s: ['We advise on the right structure for foreign investment.', 'We map the market entry and tax framework.', 'We connect you with the Indonesia–Portugal chamber of commerce.'], w: 'company setup (PT PMA)' },
+    { l: 'Check a partner', s: ['We verify the company and the people behind it in Indonesia.', 'We set up a video call with identity checks.', 'We tell you plainly what we found before you pay anything.'], w: 'checking an Indonesian partner' },
+    { l: 'Product sourcing', s: ['We find and vet manufacturers for your product.', 'We handle samples, quality checks and factory contact.', 'We connect you with verified exporters.'], w: 'product sourcing in Indonesia' },
+    { l: 'Visa & KITAS', s: ['We work out which visa or KITAS fits your plans.', 'We explain sponsorship and the steps in order.', 'We keep track of extensions and family permits.'], w: 'a visa or KITAS for Indonesia' },
+  ],
+};
+let side = 'nusa';
+const chips = document.getElementById('chips'), plan = document.getElementById('plan');
+function renderChips() {
+  chips.innerHTML = '';
+  S[side].forEach((x, i) => {
+    const b = document.createElement('button');
+    b.textContent = x.l; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => pick(i, b);
+    chips.appendChild(b);
+  });
+  plan.innerHTML = '<p class="empty">Pick one and we’ll show what we’d do first.</p>';
+}
+function pick(i, btn) {
+  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  const x = S[side][i];
+  const text = `Hello LUSONUSA, my name is [name]. I'd like help with ${x.w}. Details: `;
+  plan.innerHTML = `<p class="label">What we’d do first</p><ol>${x.s.map(t => `<li>${t}</li>`).join('')}</ol>
+    <a class="btn btn-primary" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}"><svg aria-hidden="true"><use href="#wa"/></svg>Send this to us on WhatsApp</a>`;
+}
+document.querySelectorAll('.picker .tabs button').forEach(t => t.addEventListener('click', () => {
+  side = t.dataset.side;
+  document.querySelectorAll('.picker .tabs button').forEach(x => x.setAttribute('aria-selected', x === t));
+  renderChips();
+}));
+renderChips();
+</script>
+</body>
+</html>
