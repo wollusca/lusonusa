@@ -1,0 +1,36 @@
+/* Design tokens. Source of truth: /DESIGN.md. Components use these only. */
+@font-face { font-family: "Geist"; src: url("../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  /* Colour */
+  --cobalt: #0047AB; --navy: #0A2463; --gold: #E3B341;
+  --ink: #141823; --muted: #566074; --rule: #D3DBF0; --rule-strong: #B9C6EE;
+  --wash: #E9EEFB; --paper: #FFFFFF; --on-navy-muted: #B9C6EE;
+  --ok: #1D7A46; --off: #8A93A6;
+
+  /* Type */
+  --f: "Geist", system-ui, -apple-system, sans-serif;
+  --m: "Geist Mono", ui-monospace, "SF Mono", monospace;
+  /* Mobile-first: phone sizes are the base. Nothing a visitor must read is under 14px; body is 17px. */
+  --t-display: clamp(34px, 8.6vw, 88px);
+  --t-h2: clamp(28px, 6vw, 44px);
+  --t-h3: 20px; --t-body: 17px; --t-ui: 17px; --t-small: 15px; --t-label: 14px;
+  --tap: 48px;      /* minimum tap target */
+  --bar-h: 128px;   /* phone action bar (status + button), reserved at the bottom of the page */
+
+  /* Space */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+
+  /* Shape and depth */
+  --r-sm: 6px; --r-md: 12px;
+  --lift: 0 1px 2px rgba(10,36,99,.06), 0 8px 24px rgba(10,36,99,.08);
+
+  /* Motion */
+  --ease: cubic-bezier(.2,.7,.2,1); --dur: 180ms; --dur-cable: 900ms;
+
+  /* Layout */
+  --wrap: 1200px; --gutter: 16px; --header-h: 64px;
+}
+@media (min-width: 600px) { :root { --gutter: 24px; } }
+@media (min-width: 860px) { :root { --header-h: 72px; --t-ui: 15px; --t-label: 13px; } }

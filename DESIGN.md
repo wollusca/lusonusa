@@ -44,6 +44,9 @@ There is one accent (gold). The Tide orange `#FF5A1F` from the reports is **not*
 
 ## Type
 
+The site is **mobile-first** (Aditya, 3 Dec 2026). Phone sizes are the base; on phones, nothing a visitor must read is under 14px, and tap targets are at least 48px. `site/css/tokens.css` holds the live values.
+
+
 - **Geist**, self-hosted, OFL licence in `redesign/fonts/`. Headings 700–800 with tight tracking, to echo the logo's weight. Body 400.
 - **Geist Mono** for labels, route tags (`PT → ID`), hours, prices.
 - The logo is always the SVG file; never type "LUSONUSA" in a font as a logo.

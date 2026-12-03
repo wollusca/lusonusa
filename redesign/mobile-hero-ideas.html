@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile hero ideas</title>
+<meta name="robots" content="noindex">
+<style>
+/* Lo-fi on purpose: interaction and sizes only. Each "phone" is 375 × 740 and scrolls on its own. */
+@font-face { font-family: "Geist"; src: url("../site/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("../site/assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+:root { --cobalt:#0047AB; --navy:#0A2463; --gold:#E3B341; --ink:#141823; --muted:#566074; --line:#D3DBF0; --wash:#E9EEFB; --ok:#1D7A46;
+  --f:"Geist",system-ui,sans-serif; --m:"Geist Mono",ui-monospace,monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font:400 16px/1.5 var(--f); color:var(--ink); background:#E4E7EE; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; text-align:left; }
+:focus-visible { outline:3px solid var(--cobalt); outline-offset:2px; }
+
+.intro { max-width:1240px; margin:0 auto; padding:24px 16px 8px; }
+.intro h1 { font-size:22px; }
+.intro p { color:var(--muted); font-size:15px; max-width:80ch; margin-top:4px; }
+.phones { max-width:1240px; margin:0 auto; padding:16px; display:flex; flex-wrap:wrap; gap:32px; justify-content:center; }
+.col { width:375px; max-width:100%; }
+.col > h2 { font-size:17px; margin-bottom:2px; }
+.col > p { font-size:14px; color:var(--muted); margin-bottom:12px; min-height:63px; }
+.phone { position:relative; width:375px; max-width:100%; height:740px; background:#fff; border:1px solid #C9CED8; border-radius:28px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,.08); }
+.screen { flex:1; overflow-y:auto; overflow-x:hidden; }
+@media (max-width:420px) { .phone { height:auto; border-radius:0; border-inline:0; overflow:visible; } .screen { overflow:visible; } .bar { position:sticky; bottom:0; z-index:3; } }
+
+/* shared phone parts */
+.hdr { display:flex; align-items:center; justify-content:space-between; height:60px; padding:0 16px; border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:2; }
+.hdr img { width:118px; }
+.hdr .r { display:flex; gap:8px; }
+.pill { font:600 14px/1 var(--m); padding:0 12px; height:40px; border:1px solid var(--line); border-radius:20px; display:inline-flex; align-items:center; }
+.pad { padding:20px 16px; }
+.eyebrow { font:500 14px/1.3 var(--m); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.hl { font-weight:800; font-size:34px; line-height:1.05; letter-spacing:-.03em; color:var(--cobalt); margin:8px 0 10px; transition:opacity .15s; }
+.lede { font-size:17px; color:var(--muted); }
+.cable { display:block; width:100%; height:56px; }
+.cable path { fill:none; stroke:var(--gold); stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.clocks { display:flex; justify-content:space-between; font:500 14px/1 var(--m); color:var(--muted); padding:0 16px; }
+.clocks b { color:var(--ink); }
+
+/* sticky bottom WhatsApp bar */
+.bar { border-top:1px solid var(--line); background:#fff; padding:10px 16px 14px; }
+.bar .st { font-size:14px; color:var(--muted); display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.bar .st i { width:9px; height:9px; border-radius:50%; background:#8A93A6; }
+.bar .st.open i { background:var(--ok); }
+.wa { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; height:56px; border-radius:14px; background:var(--cobalt); color:#fff; font-weight:650; font-size:17px; text-decoration:none; }
+.wa svg { width:22px; height:22px; }
+
+/* service rows: each one opens WhatsApp with that service pre-filled */
+.svc { display:block; }
+.svc a { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:56px; padding:12px 0; border-top:1px solid var(--line); font-size:17px; text-decoration:none; color:var(--ink); }
+.svc a::after { content:"→"; color:var(--cobalt); font-weight:600; }
+.svc a:active { background:var(--wash); }
+.small-note { font-size:14px; color:var(--muted); margin-top:10px; }
+
+/* M1 · doors */
+.doors { display:grid; gap:12px; margin-top:18px; }
+.door { display:block; width:100%; min-height:76px; padding:14px 16px; border:2px solid var(--line); border-radius:16px; }
+.door small { display:block; font:600 14px/1.3 var(--m); color:var(--cobalt); letter-spacing:.06em; margin-bottom:2px; }
+.door span { font-size:19px; font-weight:650; line-height:1.25; }
+.door[aria-pressed="true"] { border-color:var(--cobalt); background:var(--wash); }
+.m1 .chosen { display:none; } .m1[data-side] .chosen { display:block; }
+.m1[data-side] .doors { grid-template-columns:1fr 1fr; }
+.m1[data-side] .door { min-height:56px; padding:10px 12px; } .m1[data-side] .door span { font-size:15px; }
+.m1[data-side] .lede { display:none; }
+
+/* M2 · swipe */
+.track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; padding:4px 16px 8px; scrollbar-width:none; }
+.track::-webkit-scrollbar { display:none; }
+.card { flex:0 0 88%; scroll-snap-align:center; border:1px solid var(--line); border-radius:16px; padding:16px; }
+.card small { font:600 14px/1.3 var(--m); color:var(--cobalt); letter-spacing:.06em; }
+.card h3 { font-size:20px; line-height:1.25; margin:4px 0 8px; }
+.dots { display:flex; justify-content:center; gap:8px; margin:4px 0 8px; }
+.dots i { width:8px; height:8px; border-radius:50%; background:var(--line); }
+.dots i.on { background:var(--cobalt); width:22px; border-radius:4px; }
+
+/* M3 · bridge tabs */
+.btabs { position:relative; margin:8px 16px 0; }
+.btabs .cable { height:70px; }
+.btabs .zones { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:-2px; }
+.zone { min-height:64px; border:2px solid var(--line); border-top:0; border-radius:0 0 14px 14px; padding:8px 12px; }
+.zone small { display:block; font:600 14px/1.3 var(--m); color:var(--cobalt); }
+.zone span { font-size:16px; font-weight:650; }
+.zone[aria-selected="true"] { border-color:var(--cobalt); background:var(--wash); }
+.m3 .panel { padding:16px; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Mobile hero: three interactions</h1>
+  <p>Each phone is a 375px screen that scrolls on its own; tap through them. All three keep the WhatsApp button pinned at the bottom with the open/closed line, so the action is always one thumb away. Tapping a service row opens WhatsApp with that service already written in. Text is at least 16px and tap targets at least 48px.</p>
+</div>
+
+<div class="phones">
+
+  <!-- ═══ M1 · Doors in each audience's own language ═══ -->
+  <div class="col">
+    <h2>M1 · Two doors, each in its own language</h2>
+    <p>The visitor picks "who am I" first. The LUSO door is written in Portuguese and the NUSA door in Indonesian, so each audience sees its own language straight away. After a tap, the doors shrink to a switch and that side's services appear.</p>
+    <div class="phone m1" id="m1">
+      <div class="screen">
+        <div class="hdr"><img src="../site/assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
+        <div class="pad">
+          <p class="eyebrow">Portugal · Indonesia</p>
+          <h3 class="hl" data-hl>Two countries, one desk in between.</h3>
+          <p class="lede">Paperwork, sworn translation, banking and someone on the ground.</p>
+          <div class="doors">
+            <button class="door" data-pick="luso" aria-pressed="false" lang="pt"><small>PT → ID</small><span>A minha empresa vai para a Indonésia</span></button>
+            <button class="door" data-pick="nusa" aria-pressed="false" lang="id"><small>ID → PT</small><span>Saya WNI, tinggal di Portugal</span></button>
+          </div>
+        </div>
+        <div class="chosen">
+          <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path data-cable d="M2 96 L250 14 Q500 170 750 14 L998 96"/><path d="M250 14 V100 M750 14 V100"/></svg>
+          <div class="clocks"><span>Lisboa <b data-t="Europe/Lisbon">--:--</b></span><span>Jakarta <b data-t="Asia/Jakarta">--:--</b></span></div>
+          <div class="pad"><p class="eyebrow" data-list-title>What do you need?</p><div class="svc" data-svc></div>
+            <p class="small-note">Tap one: WhatsApp opens with it already written.</p></div>
+        </div>
+      </div>
+      <div class="bar"><p class="st"><i></i><span data-status>…</span></p><a class="wa" href="#" data-wa><svg viewBox="0 0 24 24"><use href="#wa"/></svg><span data-wa-label>Message us on WhatsApp</span></a></div>
+    </div>
+  </div>
+
+  <!-- ═══ M2 · Swipe between the two sides ═══ -->
+  <div class="col">
+    <h2>M2 · Swipe between the sides</h2>
+    <p>The two sides are cards you swipe left and right, which feels natural on a phone. Whichever card is in view sets the headline language and the cable's lean.</p>
+    <div class="phone m2" id="m2">
+      <div class="screen">
+        <div class="hdr"><img src="../site/assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
+        <div class="pad" style="padding-bottom:4px">
+          <p class="eyebrow">Portugal · Indonesia</p>
+          <h3 class="hl" data-hl>Dois países, uma secretária no meio.</h3>
+        </div>
+        <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path data-cable d="M2 96 L250 14 Q420 188 750 14 L998 96"/><path d="M250 14 V100 M750 14 V100"/></svg>
+        <div class="clocks" style="margin-bottom:10px"><span>Lisboa <b data-t="Europe/Lisbon">--:--</b></span><span>Jakarta <b data-t="Asia/Jakarta">--:--</b></span></div>
+        <div class="track" data-track>
+          <section class="card" data-card="luso"><small>PT → ID · LUSO</small><h3>For Portuguese companies going to Indonesia</h3><div class="svc" data-svc="luso"></div></section>
+          <section class="card" data-card="nusa"><small>ID → PT · NUSA</small><h3>For Indonesians in Portugal</h3><div class="svc" data-svc="nusa"></div></section>
+        </div>
+        <div class="dots"><i class="on"></i><i></i></div>
+      </div>
+      <div class="bar"><p class="st"><i></i><span data-status>…</span></p><a class="wa" href="#" data-wa><svg viewBox="0 0 24 24"><use href="#wa"/></svg><span data-wa-label>Message us about Indonesia</span></a></div>
+    </div>
+  </div>
+
+  <!-- ═══ M3 · The bridge is the tab bar ═══ -->
+  <div class="col">
+    <h2>M3 · The bridge is the switch</h2>
+    <p>The cable sits on top of two big tabs, one under each tower, so the bridge itself works as the switch. One side is shown at a time, and the cable dips toward the selected tab.</p>
+    <div class="phone m3" id="m3">
+      <div class="screen">
+        <div class="hdr"><img src="../site/assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
+        <div class="pad" style="padding-bottom:0">
+          <p class="eyebrow">Portugal · Indonesia</p>
+          <h3 class="hl" data-hl>Dua negara, satu meja di tengah.</h3>
+        </div>
+        <div class="clocks" style="margin-top:6px"><span>Lisboa <b data-t="Europe/Lisbon">--:--</b></span><span>Jakarta <b data-t="Asia/Jakarta">--:--</b></span></div>
+        <div class="btabs" role="tablist">
+          <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path data-cable d="M2 96 L250 14 Q580 188 750 14 L998 96"/><path d="M250 14 V100 M750 14 V100"/></svg>
+          <div class="zones">
+            <button class="zone" role="tab" data-tab="luso" aria-selected="false"><small>PT → ID</small><span>Portuguese business</span></button>
+            <button class="zone" role="tab" data-tab="nusa" aria-selected="true"><small>ID → PT</small><span>Indonesians in PT</span></button>
+          </div>
+        </div>
+        <div class="panel"><div class="svc" data-svc></div></div>
+      </div>
+      <div class="bar"><p class="st"><i></i><span data-status>…</span></p><a class="wa" href="#" data-wa><svg viewBox="0 0 24 24"><use href="#wa"/></svg><span data-wa-label>Message us about Portugal</span></a></div>
+    </div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
+
+<script>
+const WA = '351930534440';
+const SV = {
+  luso: ['Company setup (PT PMA) & taxes', 'Check a partner before you pay', 'Product sourcing', 'Export, import & customs', 'Visa & KITAS'],
+  nusa: ['NIF, NISS & bank account', 'AIMA residence', 'Sworn translation', 'Business & legal documents', 'Housing & first weeks'],
+};
+const HL = { en: 'Two countries, one desk in between.', luso: 'Dois países, uma secretária no meio.', nusa: 'Dua negara, satu meja di tengah.' };
+const CTA = { luso: 'Message us about Indonesia', nusa: 'Message us about Portugal', none: 'Message us on WhatsApp' };
+const CABLE = { luso: 'Q420 188', nusa: 'Q580 188', none: 'Q500 170' };
+const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent('Hello LUSONUSA, my name is [name]. I would like help with: ' + text)}`;
+const rows = side => SV[side].map(s => `<a href="${wa(s)}" target="_blank" rel="noopener">${s}</a>`).join('');
+
+function setPhone(root, side) {
+  root.querySelector('[data-hl]').textContent = HL[side || 'en'];
+  root.querySelectorAll('[data-cable]').forEach(p => p.setAttribute('d', `M2 96 L250 14 ${CABLE[side || 'none']} 750 14 L998 96`));
+  root.querySelector('[data-wa-label]').textContent = CTA[side || 'none'];
+  root.querySelector('[data-wa]').href = wa(side ? CTA[side].replace('Message us about ', '') : '');
+}
+
+// Clocks
+function clocks() { document.querySelectorAll('[data-t]').forEach(el => el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: el.dataset.t, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date())); }
+clocks(); setInterval(clocks, 30000);
+
+// M1
+const m1 = document.getElementById('m1');
+m1.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+  const side = b.dataset.pick;
+  m1.dataset.side = side;
+  m1.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  m1.querySelector('[data-svc]').innerHTML = rows(side);
+  setPhone(m1, side);
+});
+setPhone(m1, null);
+
+// M2
+const m2 = document.getElementById('m2');
+m2.querySelectorAll('[data-svc]').forEach(el => el.innerHTML = rows(el.dataset.svc));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.intersectionRatio > .6) {
+    const side = e.target.dataset.card;
+    setPhone(m2, side);
+    m2.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', (i === 0) === (side === 'luso')));
+  }
+}), { root: m2.querySelector('[data-track]'), threshold: [.6] });
+m2.querySelectorAll('[data-card]').forEach(c => io.observe(c));
+
+// M3
+const m3 = document.getElementById('m3');
+const pick3 = side => {
+  m3.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === side));
+  m3.querySelector('[data-svc]').innerHTML = rows(side);
+  setPhone(m3, side);
+};
+m3.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => pick3(t.dataset.tab));
+pick3('nusa');
+</script>
+<script type="module">
+// Real office status from the site's own hours code.
+import { officeStatus, clock } from '../site/js/hours.js';
+import { HOURS } from '../site/js/config.js';
+function status() {
+  const now = new Date(), s = officeStatus(now, HOURS);
+  const text = s.open
+    ? `Open now, until ${clock(s.closesAt, HOURS.zone)} Lisbon / ${clock(s.closesAt, HOURS.otherZone)} Jakarta`
+    : `Closed now. We open ${s.nextOpenIsToday ? 'today' : new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: HOURS.zone }).format(s.nextOpen)} at ${clock(s.nextOpen, HOURS.zone)} Lisbon / ${clock(s.nextOpen, HOURS.otherZone)} Jakarta`;
+  document.querySelectorAll('[data-status]').forEach(el => { el.textContent = text; el.parentElement.classList.toggle('open', s.open); });
+}
+status(); setInterval(status, 30000);
+</script>
+</body>
+</html>
