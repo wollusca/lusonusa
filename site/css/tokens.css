@@ -17,6 +17,7 @@
   --t-h2: clamp(28px, 6vw, 44px);
   --t-h3: 20px; --t-body: 17px; --t-ui: 17px; --t-small: 15px; --t-label: 14px;
   --tap: 48px;      /* minimum tap target */
+  --cta-w: 360px;   /* desktop WhatsApp button: fixed, fits the longest label (PT 'Fale connosco sobre a Indonésia', 345px) */
   --bar-h: 128px;   /* phone action bar (status + button), reserved at the bottom of the page */
 
   /* Space */

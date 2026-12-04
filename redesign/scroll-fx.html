@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll effects lab</title>
+<link rel="stylesheet" href="../site/css/tokens.css">
+<style>
+  /* Lo-fi lab. Each phone is the real site/index.html; the scroll effect is injected on load. */
+  body { font: 400 15px/1.5 var(--f); color: var(--ink); background: #F4F6FB; margin: 0; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; color: var(--cobalt); }
+  .intro { max-width: 70ch; color: var(--muted); margin: 0 0 24px; }
+  .phones { display: flex; gap: 32px; overflow-x: auto; padding-bottom: 16px; }
+  figure { margin: 0; flex: 0 0 auto; width: 375px; }
+  figcaption { min-height: 96px; margin-bottom: 8px; }
+  figcaption b { display: block; font-size: 20px; margin-bottom: 2px; }
+  figcaption span { color: var(--muted); font-size: 14px; }
+  iframe { width: 375px; height: 812px; border: 1px solid #C9D2E8; border-radius: 28px; background: #fff; display: block; }
+  .tools { display: flex; gap: 8px; margin-top: 8px; }
+  .tools button { font: 600 14px var(--m); min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; cursor: pointer; }
+  .tools button.play { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+</style>
+</head>
+<body>
+<h1>Scroll effects: which feels right?</h1>
+<p class="intro">Four ways the page can move as you scroll down, on the real new hero. Press <b>Play</b> to watch, or scroll inside a phone yourself. They are deliberately very different: pick the <i>feeling</i>, the details get tuned later. All of them switch off for people who set "reduce motion" on their phone.</p>
+<div class="phones" id="phones"></div>
+
+<script type="module">
+const css = (doc, text) => { const s = doc.createElement('style'); s.textContent = text; doc.head.append(s); };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+const FX = {
+  plain() {},
+
+  // A ─ Rise: each block floats up and fades in as it arrives, one after another.
+  rise(doc, win) {
+    css(doc, `.fx { opacity: 0; transform: translateY(40px) scale(.97); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+              .fx.in { opacity: 1; transform: none; }`);
+    const els = [...doc.querySelectorAll('.section-title, .step, .price, .placeholder p')];
+    els.forEach(e => e.classList.add('fx'));
+    const io = new win.IntersectionObserver(es => es.forEach((e, i) => {
+      if (e.isIntersecting) { e.target.style.transitionDelay = `${(i % 4) * 90}ms`; e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .15 });
+    els.forEach(e => io.observe(e));
+  },
+
+  // B ─ Card stack: the hero stays put and the next section slides up over it like a sheet; the hero sinks back.
+  stack(doc, win) {
+    const hero = doc.querySelector('.hero'), next = doc.querySelector('.process'), inner = hero.querySelector('.wrap');
+    // The pinned WhatsApp bar lives inside the hero; a transform there would drag it along, so lift it out to <body>.
+    doc.body.append(doc.querySelector('.action-bar'));
+    css(doc, `.hero { position: sticky; z-index: 1; }
+              .hero > .wrap { transform-origin: 50% 100%; will-change: transform, opacity; }
+              .action-bar { z-index: 30; }
+              .process { position: relative; z-index: 2; background: var(--paper); border-top: 0; border-radius: 28px 28px 0 0;
+                         box-shadow: 0 -16px 40px rgba(10,36,99,.18); }
+              .placeholder { position: relative; z-index: 2; background: var(--paper); }`);
+    const place = () => {
+      const bar = parseFloat(win.getComputedStyle(doc.documentElement).getPropertyValue('--bar-h')) || 0;
+      hero.style.top = `${Math.min(0, win.innerHeight - bar - hero.offsetHeight)}px`;
+    };
+    const tick = () => {
+      const p = clamp((win.innerHeight - next.getBoundingClientRect().top) / win.innerHeight);
+      inner.style.transform = `scale(${1 - .08 * p})`;
+      inner.style.opacity = String(1 - .65 * p);
+    };
+    place(); tick();
+    win.addEventListener('resize', place);
+    win.addEventListener('scroll', tick, { passive: true });
+  },
+
+  // C ─ Cable spine: a gold line draws down the page as you scroll; each step lights up when the line reaches it.
+  spine(doc, win) {
+    css(doc, `.process .wrap { position: relative; padding-left: 48px; }
+              .spine { position: absolute; left: 22px; top: 0; bottom: 0; width: 3px; background: var(--rule); border-radius: 3px; }
+              .spine i { position: absolute; inset: 0 0 auto 0; height: 0; background: var(--gold); border-radius: 3px; }
+              .step { position: relative; transition: border-color 300ms var(--ease), transform 400ms var(--ease), opacity 400ms var(--ease); opacity: .45; transform: translateX(12px); }
+              .step::before { content: ""; position: absolute; left: -33px; top: 28px; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 3px solid var(--rule); transition: background 300ms, border-color 300ms; }
+              .step.lit { opacity: 1; transform: none; border-color: var(--cobalt); }
+              .step.lit::before { background: var(--gold); border-color: var(--gold); }`);
+    const wrap = doc.querySelector('.process .wrap');
+    const spine = doc.createElement('div'); spine.className = 'spine'; spine.innerHTML = '<i></i>';
+    wrap.prepend(spine);
+    const fill = spine.firstChild, steps = [...doc.querySelectorAll('.step')];
+    const tick = () => {
+      const r = wrap.getBoundingClientRect(), head = win.innerHeight * .6 - r.top; // the line's tip sits 60% down the screen
+      fill.style.height = `${clamp(head, 0, r.height)}px`;
+      steps.forEach(s => s.classList.toggle('lit', s.getBoundingClientRect().top + 30 < win.innerHeight * .6));
+    };
+    tick(); win.addEventListener('scroll', tick, { passive: true });
+  },
+};
+
+const FRAMES = [
+  { title: 'Plain', note: 'Normal scroll, nothing moves. The baseline.', fx: 'plain' },
+  { title: 'A · Rise', note: 'Blocks float up and fade in one after another as they arrive. Soft, common, safe.', fx: 'rise' },
+  { title: 'B · Card stack', note: 'The hero stays still; the next section slides up over it like a sheet and the hero sinks back. Feels like an app.', fx: 'stack' },
+  { title: 'C · Cable spine', note: 'A gold cable draws down the page with your thumb and lights each step as it reaches it. Ties to the logo\'s bridge line.', fx: 'spine' },
+];
+
+// Smoothly scroll a frame to the bottom and back, so the effect can be watched without touching it.
+function play(win) {
+  const doc = win.document, max = doc.documentElement.scrollHeight - win.innerHeight;
+  const down = 5000, pause = 800, up = 1600, t0 = performance.now();
+  const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
+  const step = now => {
+    const t = now - t0;
+    if (t < down) win.scrollTo(0, max * ease(t / down));
+    else if (t < down + pause) win.scrollTo(0, max);
+    else if (t < down + pause + up) win.scrollTo(0, max * (1 - ease((t - down - pause) / up)));
+    else return win.scrollTo(0, 0);
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const wrap = document.getElementById('phones');
+FRAMES.forEach((f, i) => {
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<figcaption><b>${f.title}</b><span>${f.note}</span></figcaption>
+    <iframe title="${f.title}" src="../site/index.html?lang=en&fx=${i}"></iframe>
+    <div class="tools"><button class="play">Play</button><button data-top>Top</button></div>`;
+  wrap.append(fig);
+  const frame = fig.querySelector('iframe');
+  frame.addEventListener('load', () => {
+    const win = frame.contentWindow;
+    FX[f.fx](frame.contentDocument, win);
+    fig.querySelector('.play').onclick = () => play(win);
+    fig.querySelector('[data-top]').onclick = () => win.scrollTo(0, 0);
+  });
+});
+</script>
+</body>
+</html>

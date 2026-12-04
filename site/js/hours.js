@@ -38,8 +38,17 @@ export function officeStatus(date, cfg) {
   const mins = now.h * 60 + now.min;
   const openM = cfg.open[0] * 60 + cfg.open[1], closeM = cfg.close[0] * 60 + cfg.close[1];
 
+  const toM = ([h, m]) => h * 60 + m;
+  const breaks = cfg.breaks || [];
+
   if (isWorkingDay(now, cfg) && mins >= openM && mins < closeM) {
-    return { open: true, closesAt: zonedInstant(now.y, now.m, now.d, ...cfg.close, cfg.zone), nextOpen: null, nextOpenIsToday: false };
+    const br = breaks.find(b => mins >= toM(b.from) && mins < toM(b.to));
+    if (br) { // on a break: back at the end of it, today
+      return { open: false, onBreak: true, closesAt: null, nextOpen: zonedInstant(now.y, now.m, now.d, ...br.to, cfg.zone), nextOpenIsToday: true };
+    }
+    // Open: "until" the next break start or closing, whichever comes first.
+    const next = breaks.map(b => b.from).filter(f => toM(f) > mins && toM(f) < closeM).sort((a, b) => toM(a) - toM(b))[0] || cfg.close;
+    return { open: true, onBreak: false, closesAt: zonedInstant(now.y, now.m, now.d, ...next, cfg.zone), nextOpen: null, nextOpenIsToday: false };
   }
   // Walk forward day by day (noon avoids clock-change edges) to the next working day's opening.
   const startNoon = zonedInstant(now.y, now.m, now.d, 12, 0, cfg.zone).getTime();
@@ -47,9 +56,9 @@ export function officeStatus(date, cfg) {
     const p = partsIn(new Date(startNoon + i * DAY), cfg.zone);
     if (!isWorkingDay(p, cfg)) continue;
     if (i === 0 && mins >= openM) continue; // today's opening has passed
-    return { open: false, closesAt: null, nextOpen: zonedInstant(p.y, p.m, p.d, ...cfg.open, cfg.zone), nextOpenIsToday: i === 0 };
+    return { open: false, onBreak: false, closesAt: null, nextOpen: zonedInstant(p.y, p.m, p.d, ...cfg.open, cfg.zone), nextOpenIsToday: i === 0 };
   }
-  return { open: false, closesAt: null, nextOpen: null, nextOpenIsToday: false };
+  return { open: false, onBreak: false, closesAt: null, nextOpen: null, nextOpenIsToday: false };
 }
 
 /** "HH:MM" of `date` in `zone`. */

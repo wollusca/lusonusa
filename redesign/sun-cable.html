@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun cable tester</title>
+<link rel="stylesheet" href="../site/css/tokens.css">
+<style>
+  /* Tester for the real site: drives site/index.html's clocks, sun and night mode through LUSONUSA.preview(date). */
+  body { font: 400 15px/1.5 var(--f); color: var(--ink); background: #F4F6FB; margin: 0; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; color: var(--cobalt); }
+  .intro { max-width: 72ch; color: var(--muted); margin: 0 0 16px; }
+  .controls { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; margin: 0 -16px 16px;
+    background: #F4F6FB; border-bottom: 1px solid var(--rule); }
+  .controls button { font: 600 14px var(--m); min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; cursor: pointer; }
+  .controls button[aria-pressed="true"], .controls .play { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .controls input[type=range] { width: min(420px, 100%); accent-color: var(--cobalt); }
+  .readout { font: 600 15px var(--m); }
+  .jumps button { min-height: 36px; font-size: 13px; }
+  .frames { display: flex; gap: 32px; align-items: flex-start; overflow-x: auto; padding-bottom: 16px; }
+  .phone { width: 375px; height: 812px; border: 1px solid #C9D2E8; border-radius: 28px; background: #fff; flex: none; }
+  .desk { width: 640px; height: 400px; overflow: hidden; border: 1px solid #C9D2E8; border-radius: 12px; flex: none; background: #fff; }
+  .desk iframe { width: 1280px; height: 800px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+  figcaption { font-weight: 600; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<h1>Sun on the cable</h1>
+<p class="intro">The real page. The sun enters the span between the towers when the office opens (10:00 Lisbon) and reaches the Lisbon tower when it closes (16:00). Before opening it crosses the right side span from sunrise; after closing, the left one until sunset. After Lisbon sunset the bridge goes to night mode. On weekends and holidays the sun is hollow: it still crosses, but we're closed.</p>
+
+<div class="controls">
+  <button class="play" id="play">Play a day</button>
+  <button id="live" aria-pressed="true">Live now</button>
+  <span>
+    <button data-date="today" aria-pressed="true">Today</button>
+    <button data-date="06-22" aria-pressed="false">22 Jun</button>
+    <button data-date="12-12" aria-pressed="false">Sat 12 Dec</button>
+  </span>
+  <input id="time" type="range" min="0" max="1439" step="1" aria-label="Time of day in Lisbon">
+  <span class="readout" id="readout"></span>
+  <span class="jumps">
+    <button data-at="480">08:00</button><button data-at="600">10:00 open</button><button data-at="780">13:00</button><button data-at="960">16:00 close</button><button data-at="1260">21:00</button>
+  </span>
+</div>
+
+<div class="frames">
+  <figure style="margin:0"><figcaption>Phone</figcaption><iframe class="phone" title="Phone" src="../site/index.html?lang=en"></iframe></figure>
+  <figure style="margin:0"><figcaption>Desktop (half size)</figcaption><div class="desk"><iframe title="Desktop" src="../site/index.html?lang=en"></iframe></div></figure>
+</div>
+
+<script type="module">
+import { HOURS } from '../site/js/config.js';
+import { zonedInstant, partsIn, clock } from '../site/js/hours.js';
+
+const Z = HOURS.zone;
+let dateKey = 'today', minute = null, playing = null;
+const frames = [...document.querySelectorAll('iframe')];
+const slider = document.getElementById('time'), readout = document.getElementById('readout');
+const live = document.getElementById('live'), playBtn = document.getElementById('play');
+
+function chosenDate() {
+  const now = new Date();
+  if (dateKey === 'today' && minute === null) return now;
+  const p = partsIn(now, Z);
+  const [mo, d] = dateKey === 'today' ? [p.m, p.d] : dateKey.split('-').map(Number);
+  const m = minute ?? (p.h * 60 + p.min);
+  return zonedInstant(p.y, mo, d, Math.floor(m / 60), m % 60, Z);
+}
+function draw() {
+  const d = chosenDate(), p = partsIn(d, Z);
+  slider.value = p.h * 60 + p.min;
+  readout.textContent = `${new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: Z }).format(d)} · Lisbon ${clock(d, Z)} · Jakarta ${clock(d, HOURS.otherZone)}`;
+  frames.forEach(f => f.contentWindow.LUSONUSA?.preview(d));
+}
+const press = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+function stop() { if (playing) cancelAnimationFrame(playing); playing = null; playBtn.textContent = 'Play a day'; }
+const pin = m => { stop(); minute = m; live.setAttribute('aria-pressed', 'false'); draw(); };
+
+slider.addEventListener('input', () => pin(+slider.value));
+document.querySelectorAll('[data-at]').forEach(b => b.onclick = () => pin(+b.dataset.at));
+document.querySelectorAll('[data-date]').forEach(b => b.onclick = () => {
+  dateKey = b.dataset.date; press('[data-date]', b);
+  if (dateKey !== 'today' && minute === null) minute = +slider.value;
+  live.setAttribute('aria-pressed', String(dateKey === 'today' && minute === null)); draw();
+});
+live.onclick = () => { stop(); dateKey = 'today'; minute = null; press('[data-date]', document.querySelector('[data-date="today"]')); live.setAttribute('aria-pressed', 'true'); draw(); };
+playBtn.onclick = () => {
+  if (playing) return stop();
+  live.setAttribute('aria-pressed', 'false');
+  const start = performance.now(), from = minute ?? +slider.value;
+  playBtn.textContent = 'Stop';
+  const step = t => { minute = Math.floor(from + (t - start) / 15000 * 1440) % 1440; draw(); playing = requestAnimationFrame(step); };
+  playing = requestAnimationFrame(step);
+};
+// The page's own minute tick would snap back to "now"; re-apply the chosen time.
+setInterval(() => { if (!playing) draw(); }, 5000);
+frames.forEach(f => f.addEventListener('load', () => setTimeout(draw, 200)));
+</script>
+</body>
+</html>

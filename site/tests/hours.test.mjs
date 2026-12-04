@@ -11,14 +11,14 @@ const lis = d => clock(d, 'Europe/Lisbon');
 test('winter weekday, open: closes 16:00 Lisbon = 23:00 WIB', () => {
   const s = at('2026-12-08T11:30:00Z'); // Tue 8 Dec is a holiday; the open case is Wed 9 Dec
   assert.equal(s.open, false, '8 Dec (Imaculada Conceição) is a holiday');
-  const w = at('2026-12-09T11:30:00Z');
+  const w = at('2026-12-09T14:30:00Z'); // afternoon (mornings close for the 12:30 break)
   assert.equal(w.open, true);
   assert.equal(lis(w.closesAt), '16:00');
   assert.equal(wib(w.closesAt), '23:00');
 });
 
 test('summer weekday, open: closes 16:00 Lisbon = 22:00 WIB', () => {
-  const s = at('2026-07-14T10:00:00Z'); // Tue 11:00 Lisbon (UTC+1)
+  const s = at('2026-07-14T13:00:00Z'); // Tue 14:00 Lisbon (UTC+1), after the break
   assert.equal(s.open, true);
   assert.equal(lis(s.closesAt), '16:00');
   assert.equal(wib(s.closesAt), '22:00');
@@ -62,4 +62,31 @@ test('answer does not depend on the machine time zone', () => {
   const before = process.env.TZ;
   process.env.TZ = 'Pacific/Auckland';
   try { assert.equal(at('2026-07-14T10:00:00Z').open, true); } finally { process.env.TZ = before; }
+});
+
+// ── Lunch break 12:30–13:30 Lisbon ──
+test('morning: open "until" the break starts (12:30 Lisbon = 19:30 WIB in winter)', () => {
+  const s = at('2026-12-09T11:00:00Z');
+  assert.equal(s.open, true); assert.equal(s.onBreak, false);
+  assert.equal(lis(s.closesAt), '12:30'); assert.equal(wib(s.closesAt), '19:30');
+});
+
+test('during the break: closed, on break, back today at 13:30', () => {
+  for (const iso of ['2026-12-09T12:30:00Z', '2026-12-09T13:00:00Z', '2026-12-09T13:29:00Z']) {
+    const s = at(iso);
+    assert.equal(s.open, false); assert.equal(s.onBreak, true); assert.equal(s.nextOpenIsToday, true);
+    assert.equal(lis(s.nextOpen), '13:30'); assert.equal(wib(s.nextOpen), '20:30');
+  }
+});
+
+test('after the break: open until 16:00; summer break is 18:30–19:30 WIB', () => {
+  const s = at('2026-12-09T13:30:00Z');
+  assert.equal(s.open, true); assert.equal(lis(s.closesAt), '16:00');
+  const summer = at('2026-07-15T11:45:00Z'); // 12:45 WEST
+  assert.equal(summer.onBreak, true); assert.equal(wib(summer.nextOpen), '19:30');
+});
+
+test('no break on weekends: Saturday lunchtime is plain closed', () => {
+  const s = at('2026-12-12T13:00:00Z');
+  assert.equal(s.onBreak, false); assert.equal(s.open, false);
 });

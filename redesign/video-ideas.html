@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video ideas on the swipe hero</title>
+<link rel="stylesheet" href="../site/css/tokens.css">
+<style>
+  /* Lo-fi review page. Each phone is the real site/index.html in an iframe; the idea is injected on load. */
+  body { font: 400 15px/1.5 var(--f); color: var(--ink); background: #F4F6FB; margin: 0; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; color: var(--cobalt); }
+  .intro { max-width: 70ch; color: var(--muted); margin: 0 0 24px; }
+  table { border-collapse: collapse; background: #fff; max-width: 980px; margin-bottom: 32px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--rule); }
+  th { font: 600 12px/1.3 var(--m); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .tag { font: 600 12px var(--m); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  .ok { background: #E3F4EA; color: #17603A; } .gap { background: #FFF1D6; color: #7A4B00; }
+  .na { background: #EEF0F4; color: #566074; } .keep { background: var(--wash); color: var(--cobalt); }
+  .phones { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 16px; }
+  figure { margin: 0; flex: 0 0 auto; width: 375px; }
+  figcaption { min-height: 132px; margin-bottom: 8px; }
+  figcaption b { display: block; font-size: 17px; margin-bottom: 2px; }
+  figcaption span { color: var(--muted); font-size: 14px; }
+  figcaption .num { font: 600 13px var(--m); color: var(--cobalt); margin-top: 4px; display: block; }
+  iframe { width: 375px; height: 812px; border: 1px solid #C9D2E8; border-radius: 28px; background: #fff; display: block; }
+  .tools { display: flex; gap: 8px; margin-top: 8px; }
+  .tools button { font: 600 13px var(--m); padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; cursor: pointer; }
+  .draft { font: 600 11px var(--m); color: #7A4B00; }
+</style>
+</head>
+<body>
+<h1>"Mobile web conversion" video → our swipe hero</h1>
+<p class="intro">Source: Malewicz, <i>The Secret to Mobile Web Conversion</i> (Jan 2025). Its core advice: on phones, cut the first screen down to headline + one big action, keep taps big (CTA 52–64px), skip decoration and scroll tricks, write shorter copy for mobile, don't let sticky bars eat the screen, and use the next section to clear doubts. Below: what we already do, then each worthwhile idea applied to the <b>real</b> page. Text marked <span class="draft">DRAFT</span> is new copy that needs your OK.</p>
+
+<table>
+  <tr><th>Video advice</th><th>Our hero now</th><th></th></tr>
+  <tr><td>Big tap targets, CTA 52–64px tall</td><td>All taps ≥ 48px; WhatsApp button 56px</td><td><span class="tag ok">done</span></td></tr>
+  <tr><td>No hero image / "app in a phone"; show the problem simply</td><td>No image; the service rows <i>are</i> the problems</td><td><span class="tag ok">done</span></td></tr>
+  <tr><td>Say "tap", not "click"</td><td>"Tap a service…"</td><td><span class="tag ok">done</span></td></tr>
+  <tr><td>Don't cram the first screen</td><td>Eyebrow + headline + 3-line lede + clocks + cable + tabs push <b>every service row below the fold</b> (first row at y=734, bar starts at 683)</td><td><span class="tag gap">gap → 2</span></td></tr>
+  <tr><td>Avoid sticky elements</td><td>Header 65px + action bar 130px pinned = <b>24% of an 812px screen</b></td><td><span class="tag gap">gap → 1</span></td></tr>
+  <tr><td>Human touch</td><td>Faces only in the (not yet built) team section</td><td><span class="tag gap">gap → 3</span></td></tr>
+  <tr><td>Low-friction CTA wording</td><td>"Message us on WhatsApp"</td><td><span class="tag gap">option → 5</span></td></tr>
+  <tr><td>Next section = clearing doubts</td><td>Next is "How we work", 4 long cards</td><td><span class="tag gap">gap → 4</span></td></tr>
+  <tr><td>Social proof (ratings, client counts, logos)</td><td>We have no reviews or numbers yet: <b>not faking any</b>. Real facts only (registered company, free first message)</td><td><span class="tag na">later, needs real data</span></td></tr>
+  <tr><td>Short forms, magic links, 32px checkboxes</td><td>No forms: WhatsApp is the conversion</td><td><span class="tag na">n/a</span></td></tr>
+  <tr><td>No animations / scroll hijack</td><td>Headline language swap + cable lean are small and user-chosen; no scroll hijack; reduced-motion respected</td><td><span class="tag keep">keep (your pick)</span></td></tr>
+</table>
+
+<div class="phones" id="phones"></div>
+
+<script type="module">
+import { officeStatus, clock } from '../site/js/hours.js';
+import { HOURS } from '../site/js/config.js';
+
+// Short one-line status for the slim bar (EN only in the mockup).
+function shortStatus(now = new Date()) {
+  const s = officeStatus(now, HOURS);
+  if (s.open) return { open: true, text: `Open now · until ${clock(s.closesAt, HOURS.zone)} Lisbon` };
+  const day = s.nextOpenIsToday ? 'today' : new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: HOURS.zone }).format(s.nextOpen);
+  return { open: false, text: `Closed · opens ${day} ${clock(s.nextOpen, HOURS.zone)} Lisbon` };
+}
+
+const css = (doc, text) => { const st = doc.createElement('style'); st.textContent = text; doc.head.append(st); };
+const ASSET = '../assets/'; // live-site team photos, relative to site/index.html
+
+const IDEAS = {
+  // 1 ─ Sticky diet: header scrolls away; bar becomes one row with the status folded in.
+  slimBar(doc) {
+    css(doc, `
+      .site-header { position: static; }
+      html { scroll-padding-top: 0; }
+      .action-bar { padding-block: 8px calc(8px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; }
+      .action-bar .status { display: none; }
+      .mini-status { flex: 0 0 34%; display: flex; gap: 6px; align-items: flex-start; font-size: 14px; line-height: 1.3; color: var(--muted); }
+      .mini-status i { flex: none; width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: var(--off); }
+      .mini-status[data-open="true"] i { background: var(--ok); }
+      .action-row { flex: 1; }
+      .btn-wa { min-height: 56px; padding-inline: 12px; }
+      .btn-wa .icon { display: none; }`);
+    const bar = doc.querySelector('.action-bar');
+    const m = doc.createElement('p'); m.className = 'mini-status';
+    const s = shortStatus(); m.dataset.open = s.open; m.innerHTML = `<i></i><span>${s.text}</span>`;
+    bar.prepend(m);
+    const lab = doc.querySelector('[data-wa-label]');
+    const relabel = () => { const t = { '': 'WhatsApp us', luso: 'Ask about Indonesia', nusa: 'Ask about Portugal' }[doc.querySelector('.hero').dataset.side || '']; if (lab.textContent !== t) lab.textContent = t; };
+    new MutationObserver(relabel).observe(lab, { childList: true, characterData: true, subtree: true }); relabel();
+  },
+
+  // 2 ─ Lighter first screen: phone-only short lede, no eyebrow, no card subtitle/hint, smaller clocks.
+  lighter(doc) {
+    css(doc, `
+      .hero { padding-top: 16px; }
+      .hero .eyebrow, .side-sub, .svc-hint { display: none; }
+      .hero-head { gap: 8px; margin-bottom: 8px; }
+      .cable { height: 40px; }
+      .side { padding-top: 16px; }
+      .side-title { margin-bottom: 8px; }`);
+    const lede = doc.querySelector('.lede');
+    new MutationObserver(() => { if (lede.textContent !== SHORT_LEDE) lede.textContent = SHORT_LEDE; }).observe(lede, { childList: true });
+    lede.textContent = SHORT_LEDE;
+  },
+
+  // 3 ─ Human micro-visual: the real team faces next to the action, no claims beyond names.
+  faces(doc) {
+    css(doc, `
+      .faces { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; line-height: 1.3; color: var(--muted); }
+      .faces span.pics { display: flex; flex: none; }
+      .faces img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #fff; margin-left: -8px; }
+      .faces img:first-child { margin-left: 0; }`);
+    const f = doc.createElement('p'); f.className = 'faces';
+    f.innerHTML = `<span class="pics">${['aditya', 'mia', 'joko', 'nabela'].map(n => `<img src="${ASSET}${n}.jpg" alt="">`).join('')}</span><span>A real person reads every message: Aditya, Mia, Joko or Nabela.</span>`;
+    // With the slim bar, the faces sit under the lede so the pinned bar stays one row.
+    if (doc.querySelector('.mini-status')) doc.querySelector('.hero-head').append(f);
+    else doc.querySelector('.action-bar').prepend(f);
+  },
+
+  // 4 ─ Clearing doubts: a short strip right after the cards, built only from facts already on the live site.
+  doubts(doc) {
+    css(doc, `
+      .doubts { margin-top: 24px; border-top: 1px solid var(--rule); }
+      .doubts h2 { font-size: 20px; line-height: 1.25; margin: 16px 0 4px; }
+      .doubts li { display: flex; gap: 12px; padding-block: 12px; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.4; }
+      .doubts li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 9px; background: var(--gold); }
+      .doubts small { display: block; color: var(--muted); font-size: 15px; }`);
+    const d = doc.createElement('div'); d.className = 'doubts';
+    d.innerHTML = `<h2>Before you message</h2><ul>
+      <li><span>Your first message costs nothing<small>No fees, no obligation. Simple cases get free step-by-step guidance.</small></span></li>
+      <li><span>We research before we talk<small>1–2 days on the rules for your case, then a 1-on-1 call.</small></span></li>
+      <li><span>Fees agreed upfront<small>Fixed fee for documents; €15–€30/hour or a package for in-person help.</small></span></li>
+      <li><span>A registered company<small>PT Wollusca Sukses Bersama, Purwokerto, Central Java.</small></span></li></ul>`;
+    doc.querySelector('.swipe-hint').after(d);
+  },
+
+  // 5 ─ Lower-friction CTA wording + a reassurance line under it.
+  cta(doc) {
+    css(doc, `.cta-note { font-size: 14px; color: var(--muted); text-align: center; margin-top: 6px; }`);
+    const lab = doc.querySelector('[data-wa-label]');
+    const relabel = () => { const t = { '': 'Ask us a quick question', luso: 'Ask a question about Indonesia', nusa: 'Ask a question about Portugal' }[doc.querySelector('.hero').dataset.side || '']; if (lab.textContent !== t) lab.textContent = t; };
+    new MutationObserver(relabel).observe(lab, { childList: true, characterData: true, subtree: true }); relabel();
+    const n = doc.createElement('p'); n.className = 'cta-note'; n.textContent = 'Free · no obligation · opens WhatsApp';
+    doc.querySelector('.action-row').after(n);
+  },
+};
+const SHORT_LEDE = 'Paperwork, translation and on-the-ground help between Portugal and Indonesia, over WhatsApp.';
+
+const FRAMES = [
+  { title: 'Now (baseline)', note: 'The committed swipe hero, untouched.', ideas: [] },
+  { title: '1 · Sticky diet', note: 'Header scrolls away; the WhatsApp bar shrinks to one row with a short status beside the button.', ideas: ['slimBar'], draft: true },
+  { title: '2 · Lighter first screen', note: 'Phone-only short lede; eyebrow, card subtitle and "tap a service" hint hidden; flatter cable.', ideas: ['lighter'], draft: true },
+  { title: '3 · Real faces', note: 'The four team photos from the live site, above the button. Names only, no made-up roles or numbers.', ideas: ['faces'], draft: true },
+  { title: '4 · Clearing doubts', note: 'Four one-liners right after the cards, all facts already on the live site. Use "Scroll to it".', ideas: ['doubts'], scrollTo: '.doubts' },
+  { title: '5 · Softer button', note: '"Ask us a quick question" plus a "Free · no obligation" line, instead of "Message us on WhatsApp".', ideas: ['cta'], draft: true },
+  { title: '1+2+3+4 combined', note: 'My pick: slim bar, light first screen, faces under the lede, doubts strip under the cards.', ideas: ['slimBar', 'lighter', 'faces', 'doubts'], scrollTo: '.doubts', draft: true },
+];
+
+const wrap = document.getElementById('phones');
+FRAMES.forEach((f, i) => {
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<figcaption><b>${f.title}</b><span>${f.note}</span>${f.draft ? ' <span class="draft">DRAFT copy</span>' : ''}<span class="num" data-num>measuring…</span></figcaption>
+    <iframe title="${f.title}" src="../site/index.html?lang=en&mock=${i}"></iframe>
+    <div class="tools"><button data-top>Top</button><button data-swipe>Swipe to NUSA</button>${f.scrollTo ? '<button data-to>Scroll to it</button>' : ''}</div>`;
+  wrap.append(fig);
+  const frame = fig.querySelector('iframe');
+  frame.addEventListener('load', () => {
+    const doc = frame.contentDocument, win = frame.contentWindow;
+    f.ideas.forEach(k => IDEAS[k](doc));
+    // Measure the first screen after layout settles.
+    setTimeout(() => {
+      const r = s => doc.querySelector(s).getBoundingClientRect();
+      const header = getComputedStyle(doc.querySelector('.site-header')).position === 'sticky' ? r('.site-header').height : 0;
+      const barTop = r('.action-bar').top, pinned = header + (win.innerHeight - barTop);
+      const rows = [...doc.querySelectorAll('.side-luso .svc')].filter(e => e.getBoundingClientRect().bottom <= barTop).length;
+      fig.querySelector('[data-num]').textContent = `Pinned: ${Math.round(pinned / win.innerHeight * 100)}% of screen · service rows visible: ${rows}/5`;
+    }, 400);
+    fig.querySelector('[data-top]').onclick = () => win.scrollTo({ top: 0, behavior: 'smooth' });
+    fig.querySelector('[data-swipe]').onclick = () => doc.querySelector('[data-side-tab="nusa"]').click();
+    const to = fig.querySelector('[data-to]');
+    if (to) to.onclick = () => doc.querySelector(f.scrollTo).scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+</script>
+</body>
+</html>

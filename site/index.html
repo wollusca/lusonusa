@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUSONUSA · Advisory between Portugal and Indonesia</title>
-<meta name="description" content="LUSONUSA helps Portuguese companies set up in Indonesia, and Indonesians build a life in Portugal: paperwork, sworn translation, banking and on-the-ground support in English, Portuguese and Indonesian.">
+<meta name="description" content="LUSONUSA helps Portuguese companies set up in Indonesia, and Indonesians build a life in Portugal: paperwork, banking and on-the-ground support in English, Portuguese and Indonesian.">
 <meta name="theme-color" content="#0047AB">
 <!-- TEMP favicon: the small mark is not chosen yet (brand kit, 3 Dec 2026). -->
 <link rel="icon" href="assets/brand/lusonusa-logo-name-colour.svg">
@@ -44,7 +44,6 @@
   <section class="hero" data-side="" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-head">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Advisory between Portugal and Indonesia</p>
         <div class="headline">
           <h1 id="hero-title">Two countries, one desk in between.</h1>
           <!-- Invisible copies in every language keep the height steady when the headline switches. -->
@@ -52,20 +51,31 @@
           <span class="headline-sizer" aria-hidden="true" data-sizer="pt"></span>
           <span class="headline-sizer" aria-hidden="true" data-sizer="id"></span>
         </div>
-        <p class="lede" data-i18n="hero.lede">We help Portuguese companies set up in Indonesia, and Indonesians build a life in Portugal. Paperwork, sworn translation, banking and someone on the ground, in English, Portuguese and Indonesian.</p>
+        <!-- What we do, as visual cues instead of a paragraph (the full sentence lives in the meta description). -->
+        <ul class="hero-points">
+          <li><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3z M9 8V5h6v3 M3 13h18"/></svg><span data-i18n="hero.pt.1">Business</span></li>
+          <li><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5"/></svg><span data-i18n="hero.pt.2">Paperwork</span></li>
+          <li><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M16 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M4 21v-6a4 4 0 0 1 8 0v6 M12 21v-6a4 4 0 0 1 8 0v6"/></svg><span data-i18n="hero.pt.3">Accompaniment</span></li>
+        </ul>
       </div>
 
       <div class="bridge" id="services">
-        <!-- Clocks over the towers (idea 2) -->
-        <div class="clocks">
-          <p class="clock"><span class="clock-city" data-i18n="clock.lisbon">Lisbon</span> <time class="clock-time" data-zone="Europe/Lisbon">--:--</time></p>
-          <p class="clock"><span class="clock-city" data-i18n="clock.jakarta">Jakarta</span> <time class="clock-time" data-zone="Asia/Jakarta">--:--</time></p>
+        <!-- Sky: clocks, cable and the sun (js/sky.js). data-sky="day|night" switches night mode at Lisbon sunset.
+             The sun crosses the main span (between the towers) exactly during office hours. -->
+        <div class="sky" data-sky="day">
+          <div class="stars" aria-hidden="true"></div>
+          <!-- Clocks over the towers (idea 2) -->
+          <div class="clocks">
+            <p class="clock"><span class="clock-city" data-i18n="clock.lisbon">Lisbon</span> <time class="clock-time" data-zone="Europe/Lisbon">--:--</time></p>
+            <p class="clock"><span class="clock-city" data-i18n="clock.jakarta">Jakarta</span> <time class="clock-time" data-zone="Asia/Jakarta">--:--</time></p>
+          </div>
+          <!-- Cable in the 25 de Abril ratio; js/cable.js leans the main span toward the active side (idea 1). -->
+          <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="cable-line" d="M2 96 L250 14 Q500 170 750 14 L998 96"/>
+            <path class="cable-towers" d="M250 14 V100 M750 14 V100"/>
+          </svg>
+          <span class="sun" aria-hidden="true" hidden></span>
         </div>
-        <!-- Cable in the 25 de Abril ratio; js/cable.js leans the main span toward the active side (idea 1). -->
-        <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
-          <path class="cable-line" d="M2 96 L250 14 Q500 170 750 14 L998 96"/>
-          <path class="cable-towers" d="M250 14 V100 M750 14 V100"/>
-        </svg>
 
         <!-- Side switch: labelled tabs, so it is obvious there are two sides (phones only). -->
         <div class="side-tabs" role="group" aria-label="Choose a side" data-i18n-attr="aria-label:side.tabs">
@@ -76,9 +86,7 @@
         <div class="track" data-track>
           <article class="side side-luso" id="card-luso" data-side-card="luso" aria-labelledby="luso-title">
             <p class="side-route"><span data-i18n="side.luso.route">PT → ID</span> · LUSO</p>
-            <h2 class="side-title" id="luso-title" data-i18n="side.luso.title">For Portuguese companies going to Indonesia</h2>
-            <p class="side-sub" data-i18n="side.luso.sub">Connecting Portuguese business to the Indonesian market.</p>
-            <p class="svc-hint" data-i18n="svc.hint">Tap a service: WhatsApp opens with it already written.</p>
+            <h2 class="side-title" id="luso-title"><span class="who" data-i18n="side.luso.who">Portuguese companies</span> <span class="to" data-i18n="side.luso.to">going to Indonesia</span></h2>
             <ul class="svc-list">
               <li><a class="svc" data-svc="luso.2" href="https://wa.me/351930534440"><span data-i18n="svc.luso.2">Company Setup in Indonesia (PT PMA) &amp; Taxes</span></a></li>
               <li><a class="svc" data-svc="luso.3" href="https://wa.me/351930534440"><span data-i18n="svc.luso.3">Company Verification &amp; Fraud Prevention</span></a></li>
@@ -90,9 +98,7 @@
 
           <article class="side side-nusa" id="card-nusa" data-side-card="nusa" aria-labelledby="nusa-title">
             <p class="side-route"><span data-i18n="side.nusa.route">ID → PT</span> · NUSA</p>
-            <h2 class="side-title" id="nusa-title" data-i18n="side.nusa.title">For Indonesians living in, or moving to, Portugal</h2>
-            <p class="side-sub" data-i18n="side.nusa.sub">Trusted solutions for Indonesians in Portugal.</p>
-            <p class="svc-hint" data-i18n="svc.hint">Tap a service: WhatsApp opens with it already written.</p>
+            <h2 class="side-title" id="nusa-title"><span class="who" data-i18n="side.nusa.who">Indonesians</span> <span class="to" data-i18n="side.nusa.to">moving to Portugal</span></h2>
             <ul class="svc-list">
               <li><a class="svc" data-svc="nusa.1" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.1">Bureaucracy &amp; AIMA (NIF, NISS, Bank)</span></a></li>
               <li><a class="svc" data-svc="nusa.2" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.2">Business &amp; Legal Documents</span></a></li>
@@ -102,7 +108,7 @@
             </ul>
           </article>
         </div>
-        <p class="swipe-hint" data-i18n="swipe.hint" aria-hidden="true">Swipe for the other side →</p>
+        <p class="swipe-hint" aria-hidden="true"><span data-i18n="swipe.hint">Swipe for the other side</span> <span class="swipe-arrow">→</span></p>
       </div>
 
       <!-- Action bar: pinned to the bottom of the screen on phones, inline on larger screens. -->

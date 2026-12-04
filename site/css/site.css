@@ -43,7 +43,11 @@ ul, ol { list-style: none; }
 /* ── Hero ── */
 .hero { padding-block: var(--s5) var(--s7); }
 .hero-head { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
-.lede { color: var(--muted); max-width: 40ch; text-wrap: pretty; }
+/* What we do, as three icon chips instead of a paragraph */
+.hero-points { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.hero-points li { display: inline-flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); border: 1px solid var(--rule); border-radius: var(--r-md);
+  font-size: var(--t-small); font-weight: 550; line-height: 1.2; }
+.pt-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--cobalt); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Headline: the h1 and invisible copies in each language share one grid cell, so the height never jumps. */
 .headline { display: grid; }
@@ -52,16 +56,35 @@ ul, ol { list-style: none; }
 .headline h1.is-swapping { opacity: 0; }
 .headline-sizer { visibility: hidden; }
 
+/* Sky: clocks + cable + sun. Day is transparent; after Lisbon sunset the whole panel turns navy with blinking stars. */
+.sky { position: relative; padding: var(--s3) var(--s3) var(--s4); /* bottom room: at midday the sun sits at the cable's low point */ border-radius: var(--r-md); background: transparent; }
+.sky[data-ready] { transition: background 600ms var(--ease); } /* no fade on first paint: a night visit opens already dark */
+.sky[data-sky="night"] { background: var(--navy); }
+.sky .clocks, .sky .cable { position: relative; z-index: 1; }
+.sky[data-sky="night"] .clock { color: var(--on-navy-muted); }
+.sky[data-ready] .clock, .sky[data-ready] .clock-time { transition: color 600ms var(--ease); }
+.sky[data-sky="night"] .clock-time { color: #fff; }
+/* The sun: a gold disc riding the cable, with a paper ring so the cable passes "behind" it. Hollow when closed (weekends, holidays, breaks). */
+.sun { position: absolute; z-index: 2; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px rgba(227,179,65,.45); }
+.sun[data-closed="true"] { background: var(--paper); border: 3px solid var(--gold); } /* weekends, holidays, breaks */
+/* Stars: same-size "+" marks, blinking at their own pace. Only at night. */
+.stars { position: absolute; inset: 0; z-index: 0; display: none; }
+.sky[data-sky="night"] .stars { display: block; }
+.stars span { position: absolute; transform: translate(-50%, -50%); font: 500 16px/1 var(--m); color: var(--gold);
+  animation: twinkle 3.2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .15; } }
+
 /* Clocks and cable */
 .clocks { display: flex; justify-content: space-between; }
 .clock { display: flex; align-items: baseline; gap: var(--s2); font: 500 var(--t-label)/1 var(--m); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .clock-time { font-size: var(--t-body); font-weight: 600; color: var(--ink); letter-spacing: 0; }
-.cable { width: 100%; height: 64px; overflow: visible; }
+.cable { width: 100%; height: var(--s9); overflow: visible; } /* the tall bridge */
 .cable path { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 
 /* Side tabs (phones): two big labelled buttons that also show which card is in view */
-.side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin: var(--s2) 0 var(--s3); }
-.side-tabs button { min-height: var(--tap); border: 1px solid var(--rule); border-radius: var(--r-md); font-weight: 600; font-size: var(--t-small);
+.side-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1); padding: var(--s1); margin: var(--s2) 0 var(--s3); background: var(--wash); border-radius: var(--r-md); }
+.side-tabs button { min-height: var(--tap); border: 1px solid transparent; border-radius: var(--r-sm); font-weight: 650; font-size: var(--t-ui);
   transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
 .side-tabs .route { font: 600 var(--t-label)/1 var(--m); color: var(--cobalt); margin-right: var(--s1); }
 .side-tabs button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
@@ -73,17 +96,35 @@ ul, ol { list-style: none; }
 .track::-webkit-scrollbar { display: none; }
 .side { flex: 0 0 86%; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: var(--r-md); padding: var(--s5) var(--s4) var(--s2); background: var(--paper);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
-.hero[data-side="luso"] .side-luso, .hero[data-side="nusa"] .side-nusa { border-color: var(--cobalt); }
-.side-route { font: 600 var(--t-label)/1.2 var(--m); letter-spacing: .06em; color: var(--cobalt); margin-bottom: var(--s2); }
-.side-title { font-size: var(--t-h3); line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; margin-bottom: var(--s1); }
-.side-sub { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s3); }
-.svc-hint { font-size: var(--t-small); color: var(--muted); margin-bottom: var(--s1); }
+.side { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform 260ms var(--ease), opacity 260ms var(--ease); }
+.side-route { font: 600 var(--t-label)/1.2 var(--m); letter-spacing: .06em; color: var(--cobalt); margin-bottom: var(--s3); }
+.side-title { display: grid; gap: var(--s1); margin-bottom: var(--s4); text-wrap: balance; }
+.side-title .who { font-size: var(--t-h2); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.side-title .to { font-size: var(--t-h3); line-height: 1.25; font-weight: 500; }
+/* LUSO: solid cobalt, white text */
+.side-luso { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.side-luso .side-route { color: #fff; }
+.side-luso .svc { border-color: rgba(255,255,255,.28); }
+.side-luso .svc::after { color: #fff; }
+.side-luso .svc:hover, .side-luso .svc:active { color: #fff; background: rgba(255,255,255,.08); }
+/* NUSA: white, heavy cobalt frame, cobalt title */
+.side-nusa { border: 2px solid var(--cobalt); }
+.side-nusa .side-title .who { color: var(--cobalt); }
 .svc { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 56px; padding-block: var(--s3);
   border-top: 1px solid var(--rule); font-size: var(--t-ui); line-height: 1.35; text-decoration: none; }
 .svc::after { content: "→"; color: var(--cobalt); font-weight: 600; flex: none; }
 .svc:active, .svc:hover { color: var(--cobalt); }
-.swipe-hint { font-size: var(--t-small); color: var(--muted); text-align: right; margin-top: var(--s1); transition: opacity var(--dur) var(--ease); }
+.swipe-hint { font-size: var(--t-small); font-weight: 600; color: var(--cobalt); text-align: right; margin-top: var(--s2); transition: opacity var(--dur) var(--ease); }
+.swipe-arrow { display: inline-block; animation: arrow-tug 1.4s var(--ease) infinite; }
+@keyframes arrow-tug { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(6px); } }
 .bridge[data-swiped="true"] .swipe-hint { opacity: 0; }
+
+/* Phones: the card in view pops, the other steps back. A one-time nudge shows the track moves. */
+@media (max-width: 859px) {
+  .hero[data-side="luso"] .side-nusa, .hero[data-side="nusa"] .side-luso { transform: scale(.94); opacity: .55; }
+  .track[data-nudge] .side { animation: nudge 1.2s var(--ease) 1; }
+  @keyframes nudge { 0%, 100% { transform: none; } 35% { transform: translateX(-64px); } 60% { transform: translateX(-64px); } }
+}
 
 /* Action bar: pinned to the bottom on phones */
 .action-bar { position: fixed; inset: auto 0 0 0; z-index: 15; background: var(--paper); border-top: 1px solid var(--rule);
@@ -94,6 +135,7 @@ ul, ol { list-style: none; }
 .status { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-small); line-height: 1.35; color: var(--muted); margin-bottom: var(--s2); }
 .status-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--off); }
 .status[data-open="true"] .status-dot { background: var(--ok); }
+.status[data-break="true"] .status-dot { background: var(--gold); } /* back soon */
 
 /* ── Process and prices ── */
 .process { padding-block: var(--s8); border-top: 1px solid var(--rule); }
@@ -118,12 +160,11 @@ ul, ol { list-style: none; }
 
   .hero { padding-block: var(--s8) var(--s9); }
   .hero-head { grid-template-columns: 1.35fr 1fr; gap: var(--s5) var(--s7); align-items: end; margin-bottom: var(--s7); }
-  .hero-head .eyebrow { grid-column: 1 / -1; }
   .headline > * { line-height: 1.02; letter-spacing: -.035em; }
 
   .clocks { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); margin-bottom: var(--s2); }
   .clock { justify-self: center; }  /* over the towers at 25% / 75% */
-  .cable { height: 96px; margin-bottom: -2px; }
+  .cable { height: 128px; margin-bottom: -2px; }
   .side-tabs, .swipe-hint { display: none; }
   .track { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); overflow: visible; margin: 0; padding: 0; }
   .side { padding: var(--s6) var(--s6) var(--s4); }
@@ -133,7 +174,7 @@ ul, ol { list-style: none; }
   .action-bar { position: static; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: var(--s5);
     margin-top: var(--s7); padding: 0; border: 0; background: none; }
   .status { margin: 0; }
-  .btn-wa { flex: none; }
+  .btn-wa { flex: none; width: var(--cta-w); } /* fixed: the label changes with side and language, the button must not */
   .btn-more { display: inline-flex; }
 
   .steps { grid-template-columns: repeat(4, 1fr); gap: var(--s5); }

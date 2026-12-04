@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun on the bridge</title>
+<link rel="stylesheet" href="../site/css/tokens.css">
+<style>
+  /* Lo-fi review page. Each phone is the real site/index.html; the sun is injected on load.
+     Sun positions are real: sunrise/sunset are calculated for Lisbon and Jakarta by site/js/sun.js. */
+  body { font: 400 15px/1.5 var(--f); color: var(--ink); background: #F4F6FB; margin: 0; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; letter-spacing: -.02em; margin: 0 0 4px; color: var(--cobalt); }
+  .intro { max-width: 72ch; color: var(--muted); margin: 0 0 16px; }
+  .controls { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; margin: 0 -16px 16px;
+    background: #F4F6FB; border-bottom: 1px solid var(--rule); }
+  .controls button { font: 600 14px var(--m); min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; cursor: pointer; }
+  .controls button[aria-pressed="true"], .controls .play { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .controls input[type=range] { width: min(420px, 100%); accent-color: var(--cobalt); }
+  .readout { font: 600 15px var(--m); }
+  .phones { display: flex; gap: 32px; overflow-x: auto; padding-bottom: 16px; }
+  figure { margin: 0; flex: 0 0 auto; width: 375px; }
+  figcaption { min-height: 100px; margin-bottom: 8px; }
+  figcaption b { display: block; font-size: 20px; margin-bottom: 2px; }
+  figcaption span { color: var(--muted); font-size: 14px; }
+  iframe { width: 375px; height: 812px; border: 1px solid #C9D2E8; border-radius: 28px; background: #fff; display: block; }
+</style>
+</head>
+<body>
+<h1>A real sun behind the clocks</h1>
+<p class="intro">Three versions on the real hero. The sun is not decoration: sunrise and sunset are calculated for Lisbon and Jakarta for the actual date, so it follows the seasons with no updates. Drag the time, or press <b>Play a day</b>. Try 21 June against 21 December to see Lisbon's long summer evenings.</p>
+
+<div class="controls">
+  <button class="play" id="play">Play a day</button>
+  <button id="live" aria-pressed="true">Live now</button>
+  <span>
+    <button data-date="today" aria-pressed="true">Today</button>
+    <button data-date="06-21" aria-pressed="false">21 Jun</button>
+    <button data-date="12-21" aria-pressed="false">21 Dec</button>
+  </span>
+  <input id="time" type="range" min="0" max="1439" step="1" aria-label="Time of day in Lisbon">
+  <span class="readout" id="readout"></span>
+</div>
+
+<div class="phones" id="phones"></div>
+
+<script type="module">
+import { PLACES } from '../site/js/config.js';
+import { skyPhase, subsolarLongitude } from '../site/js/sun.js';
+import { zonedInstant, partsIn, clock } from '../site/js/hours.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (doc, tag, attrs = {}) => { const e = doc.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+const css = (doc, text) => { const s = doc.createElement('style'); s.textContent = text; doc.head.append(s); };
+
+// A layer behind the clocks and cable, sized in real pixels so circles stay round.
+function skyLayer(doc) {
+  const bridge = doc.querySelector('.bridge'), clocks = doc.querySelector('.clocks'), cable = doc.querySelector('.cable');
+  css(doc, `.bridge { position: relative; } .clocks, .cable { position: relative; z-index: 1; }
+            .sky { position: absolute; left: 0; right: 0; top: 0; z-index: 0; pointer-events: none; overflow: visible; }
+            .sky * { transition: fill 600ms var(--ease), stroke 600ms var(--ease), opacity 400ms var(--ease); }`);
+  const svg = el(doc, 'svg', { class: 'sky', 'aria-hidden': 'true' });
+  bridge.prepend(svg);
+  const size = () => {
+    // SVG elements have no offsetTop, so measure with bounding boxes relative to the bridge.
+    const b = bridge.getBoundingClientRect(), c = clocks.getBoundingClientRect(), k = cable.getBoundingClientRect();
+    const W = b.width, top = c.top - b.top, H = k.bottom - c.top;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.top = `${top}px`; svg.style.height = `${H}px`;
+    return { W, H, cableTop: k.top - c.top, cableH: k.height };
+  };
+  return { svg, size, bridge, cable };
+}
+
+// Point on an arc: progress 0 = left horizon, 0.5 = top, 1 = right horizon.
+const onArc = (cx, cy, r, p) => [cx - r * Math.cos(Math.PI * p), cy - r * Math.sin(Math.PI * p)];
+
+const VERSIONS = {
+  // A ─ Two skies: each tower has its own sky arc; sun by day, moon by night, from that city's real sunrise/sunset.
+  twoSkies(doc) {
+    const { svg, size } = skyLayer(doc);
+    const g = el(doc, 'g'); svg.append(g);
+    const parts = ['lisbon', 'jakarta'].map(() => {
+      const arc = el(doc, 'path', { fill: 'none', 'stroke-width': 1.5, 'stroke-dasharray': '3 5' });
+      const body = el(doc, 'circle', { r: 10, 'stroke-width': 2 });
+      g.append(arc, body); return { arc, body };
+    });
+    return date => {
+      const { W, H } = size();
+      ['lisbon', 'jakarta'].forEach((k, i) => {
+        const cx = W * (i ? .75 : .25), cy = H - 2, r = Math.min(W * .19, H - 30);
+        const s = skyPhase(date, PLACES[k]), [x, y] = onArc(cx, cy, r, s.progress);
+        const { arc, body } = parts[i];
+        arc.setAttribute('d', `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`);
+        arc.setAttribute('stroke', s.day ? 'var(--gold)' : 'var(--rule-strong)');
+        body.setAttribute('cx', x); body.setAttribute('cy', y);
+        body.setAttribute('fill', s.day ? 'var(--gold)' : 'var(--paper)');
+        body.setAttribute('stroke', s.day ? 'var(--gold)' : 'var(--navy)');
+      });
+    };
+  },
+
+  // B ─ Sun on the cable: one sun rides the bridge cable, placed by where on Earth it is overhead.
+  //     It crosses from the Jakarta tower (east) to the Lisbon tower (west), the real direction of the day.
+  cableSun(doc) {
+    const { svg, size, cable } = skyLayer(doc);
+    const line = cable.querySelector('.cable-line');
+    const ring = el(doc, 'circle', { r: 16, fill: 'none', stroke: 'var(--gold)', 'stroke-width': 1.5, opacity: .45 });
+    const sun = el(doc, 'circle', { r: 10, fill: 'var(--gold)' });
+    svg.append(ring, sun);
+    const len = line.getTotalLength();
+    const atX = x => { let a = 0, b = len; for (let i = 0; i < 30; i++) { const m = (a + b) / 2; line.getPointAtLength(m).x < x ? a = m : b = m; } return line.getPointAtLength(a); };
+    const LIS = PLACES.lisbon.lon, JKT = PLACES.jakarta.lon;
+    return date => {
+      const { W, cableTop, cableH } = size();
+      const lon = subsolarLongitude(date);
+      const vx = 250 + (lon - LIS) / (JKT - LIS) * 500;       // cable coords: Lisbon tower 250, Jakarta tower 750
+      const visible = vx >= 2 && vx <= 998;
+      const p = atX(Math.min(998, Math.max(2, vx)));
+      const x = p.x / 1000 * W, y = cableTop + p.y / 100 * cableH;
+      for (const c of [sun, ring]) { c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('opacity', visible ? (c === ring ? .45 : 1) : 0); }
+    };
+  },
+
+  // C ─ Day and night halves: each city's half of the bridge is light by day and navy by night.
+  halves(doc) {
+    const { svg, size, bridge } = skyLayer(doc);
+    css(doc, `.bridge[data-lis="night"] .clock:first-child, .bridge[data-jkt="night"] .clock:last-child { color: var(--on-navy-muted); }
+              .bridge[data-lis="night"] .clock:first-child .clock-time, .bridge[data-jkt="night"] .clock:last-child .clock-time { color: #fff; }
+              .clocks { padding: 8px 12px 0; }`);
+    const halves = [el(doc, 'rect', { rx: 12 }), el(doc, 'rect', { rx: 12 })];
+    const bodies = [el(doc, 'circle', { r: 9 }), el(doc, 'circle', { r: 9 })];
+    svg.append(...halves, ...bodies);
+    return date => {
+      const { W, H } = size();
+      ['lisbon', 'jakarta'].forEach((k, i) => {
+        const s = skyPhase(date, PLACES[k]);
+        bridge.dataset[i ? 'jkt' : 'lis'] = s.day ? 'day' : 'night';
+        const r = halves[i]; r.setAttribute('x', i ? W / 2 + 2 : 0); r.setAttribute('y', 0); r.setAttribute('width', W / 2 - 2); r.setAttribute('height', H);
+        r.setAttribute('fill', s.day ? 'var(--wash)' : 'var(--navy)');
+        const cx = W * (i ? .75 : .25), [x, y] = onArc(cx, H - 6, Math.min(W * .17, H - 40), s.progress);
+        bodies[i].setAttribute('cx', x); bodies[i].setAttribute('cy', y);
+        bodies[i].setAttribute('fill', s.day ? 'var(--gold)' : 'none');
+        bodies[i].setAttribute('stroke', s.day ? 'var(--gold)' : '#fff'); bodies[i].setAttribute('stroke-width', 2);
+      });
+    };
+  },
+};
+
+const FRAMES = [
+  { title: 'A · Two skies', note: 'A small sky arc behind each tower. The sun climbs and sets on each city\'s real times; at night it becomes a moon. Quiet, clear.', v: 'twoSkies' },
+  { title: 'B · Sun on the cable', note: 'One sun rides the cable, placed where on Earth it is overhead. It travels from Jakarta to Lisbon each day, then leaves the bridge for the night. Most "logo".', v: 'cableSun' },
+  { title: 'C · Day & night halves', note: 'Each city\'s half turns navy at night. The strongest contrast: most of the working day, one side is dark while the other is light.', v: 'halves' },
+];
+
+// ── Time control: Lisbon time on a chosen date ──
+let dateKey = 'today', minute = null, playing = null;
+const renders = [], wins = [];
+const slider = document.getElementById('time'), readout = document.getElementById('readout');
+function chosenDate() {
+  const now = new Date();
+  if (dateKey === 'today' && minute === null) return now;
+  const p = partsIn(now, PLACES.lisbon.zone);
+  const [mo, d] = dateKey === 'today' ? [p.m, p.d] : dateKey.split('-').map(Number);
+  const m = minute ?? (p.h * 60 + p.min);
+  return zonedInstant(p.y, mo, d, Math.floor(m / 60), m % 60, PLACES.lisbon.zone);
+}
+function draw() {
+  const d = chosenDate();
+  const p = partsIn(d, PLACES.lisbon.zone); slider.value = p.h * 60 + p.min;
+  readout.textContent = `${new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: PLACES.lisbon.zone }).format(d)} · Lisbon ${clock(d, PLACES.lisbon.zone)} · Jakarta ${clock(d, PLACES.jakarta.zone)}`;
+  renders.forEach(r => r(d));
+  wins.forEach(w => w.LUSONUSA?.preview(d));
+}
+const press = (sel, on) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(b === on)));
+slider.addEventListener('input', () => { stop(); minute = +slider.value; document.getElementById('live').setAttribute('aria-pressed', 'false'); draw(); });
+document.querySelectorAll('[data-date]').forEach(b => b.onclick = () => { dateKey = b.dataset.date; press('[data-date]', b); if (dateKey !== 'today' && minute === null) minute = +slider.value; document.getElementById('live').setAttribute('aria-pressed', String(dateKey === 'today' && minute === null)); draw(); });
+document.getElementById('live').onclick = e => { stop(); dateKey = 'today'; minute = null; press('[data-date]', document.querySelector('[data-date="today"]')); e.target.setAttribute('aria-pressed', 'true'); draw(); };
+function stop() { if (playing) cancelAnimationFrame(playing); playing = null; document.getElementById('play').textContent = 'Play a day'; }
+document.getElementById('play').onclick = () => {
+  if (playing) return stop();
+  document.getElementById('live').setAttribute('aria-pressed', 'false');
+  const start = performance.now(), from = minute ?? +slider.value;
+  document.getElementById('play').textContent = 'Stop';
+  const step = t => { minute = Math.floor(from + (t - start) / 12000 * 1440) % 1440; draw(); playing = requestAnimationFrame(step); };
+  playing = requestAnimationFrame(step);
+};
+setInterval(() => { if (minute === null && !playing) draw(); }, 30e3);
+
+const wrap = document.getElementById('phones');
+FRAMES.forEach((f, i) => {
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<figcaption><b>${f.title}</b><span>${f.note}</span></figcaption><iframe title="${f.title}" src="../site/index.html?lang=en&sun=${i}"></iframe>`;
+  wrap.append(fig);
+  const frame = fig.querySelector('iframe');
+  frame.addEventListener('load', () => {
+    renders[i] = VERSIONS[f.v](frame.contentDocument); wins[i] = frame.contentWindow;
+    setTimeout(draw, 100); // after fonts and layout settle
+  });
+});
+</script>
+</body>
+</html>

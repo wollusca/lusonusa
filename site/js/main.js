@@ -1,8 +1,9 @@
 // Page behaviour. JS only sets state (text, attributes); site.css decides how state looks.
-import { LANGS, LANG_STORAGE_KEY, SIDE_LANG, HOURS, WHATSAPP_NUMBER } from './config.js';
+import { LANGS, LANG_STORAGE_KEY, SIDE_LANG, HOURS, WHATSAPP_NUMBER, PLACES } from './config.js';
 import { STRINGS, t } from './strings.js';
 import { officeStatus, clock } from './hours.js';
 import { leanCable } from './cable.js';
+import { bridgeSun, STARS } from './sky.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -10,7 +11,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 860px)');                    // both cards visible, no swiping
 const canHover = matchMedia('(hover: hover) and (pointer: fine)');
 
-const state = { lang: 'en', side: null };
+const state = { lang: 'en', side: null, time: null }; // time: a pinned Date for testing (?time), else live
 
 /* ── Language ───────────────────────────────────────────────
    Order: ?lang= in the URL, then the saved choice (shared with the guides), then the browser, then English. */
@@ -69,7 +70,7 @@ function setSide(side) {
   state.side = side;
   hero.dataset.side = side || '';
   $$('[data-side-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sideTab === side)));
-  leanCable($('.cable-line'), side, reduceMotion.matches);
+  leanCable($('.cable-line'), side, reduceMotion.matches, placeSun); // the sun rides the line on every frame
   renderHeadline();
   renderCta();
 }
@@ -114,6 +115,12 @@ function initSides() {
   bridge.addEventListener('focusout', e => { if (wide.matches && !bridge.contains(e.relatedTarget)) setSide(null); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && wide.matches) setSide(null); });
 
+  // Phones: one nudge after load shows the cards move, unless the visitor already touched them.
+  const stopNudge = () => { delete track.dataset.nudge; };
+  track.addEventListener('animationend', stopNudge);
+  track.addEventListener('pointerdown', stopNudge, { passive: true });
+  setTimeout(() => { if (!wide.matches && !engaged && !reduceMotion.matches) track.dataset.nudge = ''; }, 1200);
+
   // Switching between phone and wide layouts resets to neutral.
   wide.addEventListener('change', () => { engaged = false; delete bridge.dataset.swiped; setSide(null); });
 }
@@ -136,14 +143,18 @@ function renderServiceLinks() {
 }
 
 /* ── Tower clocks and office status (idea 2) ── */
-function renderStatus(now = new Date()) {
+function renderStatus(now = state.time || new Date()) {
+  renderSky(now);
   $$('.clock-time').forEach(el => { el.textContent = clock(now, el.dataset.zone); el.dateTime = now.toISOString(); });
   const s = officeStatus(now, HOURS);
   const el = $('.status');
   el.dataset.open = String(s.open);
+  el.dataset.break = String(s.onBreak);
   const text = $('.status-text', el);
   delete text.dataset.i18n; // from here on JS owns this text
-  if (s.open) {
+  if (s.onBreak) {
+    text.textContent = t(state.lang, 'status.break', { lis: clock(s.nextOpen, HOURS.zone), jkt: clock(s.nextOpen, HOURS.otherZone) });
+  } else if (s.open) {
     text.textContent = t(state.lang, 'status.open', { lis: clock(s.closesAt, HOURS.zone), jkt: clock(s.closesAt, HOURS.otherZone) });
   } else if (s.nextOpen) {
     const day = s.nextOpenIsToday ? t(state.lang, 'status.today')
@@ -156,6 +167,35 @@ function renderStatus(now = new Date()) {
 function initClocks() {
   const tick = () => renderStatus();
   setTimeout(() => { tick(); setInterval(tick, 60e3); }, 60e3 - (Date.now() % 60e3) + 50);
+}
+
+/* ── Sun on the cable, and night mode (js/sky.js) ── */
+const sky = $('.sky'), sunEl = $('.sun'), cableSvg = $('.cable');
+let sunX = null;
+function placeSun() {
+  if (sunX === null) return;
+  const path = $('.cable-line'), len = path.getTotalLength();
+  let a = 0, b = len;                                  // find the point on the cable at x = sunX (x grows along the path)
+  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; path.getPointAtLength(m).x < sunX ? a = m : b = m; }
+  const p = path.getPointAtLength(a), c = cableSvg.getBoundingClientRect(), s = sky.getBoundingClientRect();
+  sunEl.style.left = `${c.left - s.left + p.x / 1000 * c.width}px`;
+  sunEl.style.top = `${c.top - s.top + p.y / 100 * c.height}px`;
+}
+function renderSky(now) {
+  const s = bridgeSun(now, HOURS, PLACES.lisbon);
+  sky.dataset.sky = s.night ? 'night' : 'day';
+  sunEl.hidden = s.night;
+  sunX = s.night ? null : s.x;
+  if (!s.night) { sunEl.dataset.closed = String(s.closed); placeSun(); }
+}
+function initSky() {
+  $('.stars').append(...STARS.map(([x, y, delay]) => {
+    const st = document.createElement('span'); st.textContent = '+';
+    st.style.cssText = `left:${x}%;top:${y}%;animation-delay:${delay}s`;
+    return st;
+  }));
+  new ResizeObserver(placeSun).observe(sky);
+  requestAnimationFrame(() => requestAnimationFrame(() => { sky.dataset.ready = ''; })); // fades only after the first paint
 }
 
 /* ── Phone action bar: reserve exactly its height at the bottom of the page ── */
@@ -178,6 +218,7 @@ function initMenu() {
 /* ── Boot ── */
 $$('[data-sizer]').forEach(el => { el.textContent = STRINGS[el.dataset.sizer]['hero.title']; el.lang = el.dataset.sizer; });
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+initSky();
 initSides();
 initMenu();
 initClocks();
@@ -185,4 +226,11 @@ initActionBar();
 applyLang(initialLang());
 
 // For quick checks in the console: LUSONUSA.preview(new Date('2026-07-17T15:00:00Z'))
-window.LUSONUSA = { preview: d => renderStatus(d), state };
+window.LUSONUSA = {
+  preview: d => renderStatus(d),
+  setTime: d => { state.time = d || null; renderStatus(); }, // pins the time (null = live); the minute tick keeps it
+  state,
+};
+
+// Testing only: ?time adds a time bar to scrub through the day. Never loaded otherwise.
+if (new URLSearchParams(location.search).has('time')) import('./timebar.js').then(m => m.initTimebar(window.LUSONUSA));
