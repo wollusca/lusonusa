@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagline ideas</title>
+<meta name="robots" content="noindex">
+<style>
+/* Lo-fi on purpose: words and sizes only. Each card is the top of the phone hero at 375px. */
+@font-face { font-family: "Geist"; src: url("../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+:root { --cobalt:#0047AB; --navy:#0A2463; --gold:#E3B341; --ink:#141823; --muted:#566074; --line:#D3DBF0; --wash:#E9EEFB;
+  --f:"Geist",system-ui,sans-serif; --m:"Geist Mono",ui-monospace,monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font:400 16px/1.5 var(--f); color:var(--ink); background:#E4E7EE; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+:focus-visible { outline:3px solid var(--cobalt); outline-offset:2px; }
+
+.intro { max-width:1240px; margin:0 auto; padding:24px 16px 8px; }
+.intro h1 { font-size:22px; letter-spacing:-.01em; }
+.intro p { color:var(--muted); font-size:15px; max-width:80ch; margin-top:4px; }
+.langs { display:inline-flex; gap:4px; margin-top:12px; border:1px solid var(--line); border-radius:999px; padding:4px; background:#fff; }
+.langs button { min-width:48px; min-height:40px; border-radius:999px; font-weight:600; transition:background .18s; }
+.langs button[aria-pressed="true"] { background:var(--navy); color:#fff; }
+
+.grid { max-width:1240px; margin:0 auto; padding:16px; display:flex; flex-wrap:wrap; gap:32px; justify-content:center; }
+.col { width:375px; max-width:100%; }
+.col > h2 { font-size:17px; display:flex; gap:8px; align-items:center; }
+.col > p.why { font-size:14px; color:var(--muted); margin:2px 0 12px; min-height:84px; }
+.pick { font:600 12px/1 var(--m); text-transform:uppercase; letter-spacing:.06em; background:var(--gold); color:var(--navy); padding:5px 8px; border-radius:6px; }
+
+.card { background:#fff; border:1px solid #C9CED8; border-radius:24px; overflow:hidden; }
+.hero { padding:20px 16px 28px; }
+.hero img { width:130px; height:auto; display:block; margin-bottom:40px; }
+.eyebrow { font:500 14px/1.4 var(--m); text-transform:uppercase; letter-spacing:.06em; color:var(--cobalt); }
+.title { font-size:34px; line-height:1.1; letter-spacing:-.025em; font-weight:650; color:var(--navy); margin-top:12px; text-wrap:balance; }
+.span { height:6px; margin:28px 0 0; border-top:2px solid var(--gold); border-radius:50% 50% 0 0 / 100% 100% 0 0; }
+.rest { border-top:1px solid var(--line); padding:14px 16px 16px; display:grid; gap:10px; background:var(--wash); }
+.rest div { font-size:14px; }
+.rest small { display:block; font:500 11px/1.3 var(--m); text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.foot { background:var(--navy); color:#fff; padding:14px 16px; font-size:14px; }
+.foot small { display:block; font:500 11px/1.3 var(--m); text-transform:uppercase; letter-spacing:.06em; color:#B9C6EE; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Tagline ideas: the bridge theme</h1>
+  <p>Each card shows the top of the phone hero (small line + big headline), plus the team section title and the footer line that would go with it. Switch the language: the expo audience reads PT. The PT and ID wording is a draft and needs a native check.</p>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">EN</button>
+    <button type="button" data-l="pt" aria-pressed="false">PT</button>
+    <button type="button" data-l="id" aria-pressed="false">ID</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const O = [
+  { name: 'Now: the desk', why: 'What is live today, for comparison. "Advisory" becomes "Consultoria" in PT, which leans toward professional advice the terms say we don\'t give.',
+    eyebrow: { en:'Advisory between Portugal and Indonesia', pt:'Consultoria entre Portugal e a Indonésia', id:'Konsultasi antara Portugal dan Indonesia' },
+    title:   { en:'Two countries, one desk in between.', pt:'Dois países, uma secretária no meio.', id:'Dua negara, satu meja di tengah.' },
+    team:    { en:'The people at the desk', pt:'Quem está na secretária', id:'Orang-orang di balik meja' } },
+  { name: 'A · Your idea, as written', why: 'Your words. "Bridging team" is a little unusual in English; in PT "uma equipa que faz a ponte" sounds natural.',
+    eyebrow: { en:'Bridging Portugal and Indonesia', pt:'Fazemos a ponte entre Portugal e a Indonésia', id:'Menjembatani Portugal dan Indonesia' },
+    title:   { en:'Two countries, one bridging team in between.', pt:'Dois países, uma equipa que faz a ponte.', id:'Dua negara, satu tim yang menjembatani.' },
+    team:    { en:'The people behind the bridge', pt:'As pessoas por trás da ponte', id:'Orang-orang di balik jembatan' } },
+  { name: 'B · The bridge, then the team', why: 'The small line says "bridge" once; the headline says why you can trust us. It is accurate: the team are Indonesians who have lived in Portugal for years. No repeated word, short enough for big type.',
+    eyebrow: { en:'The bridge between Portugal and Indonesia', pt:'A ponte entre Portugal e a Indonésia', id:'Jembatan antara Portugal dan Indonesia' },
+    title:   { en:'Two countries, one team that knows both sides.', pt:'Dois países, uma equipa que conhece os dois lados.', id:'Dua negara, satu tim yang memahami kedua sisi.' },
+    team:    { en:'The people behind the bridge', pt:'As pessoas por trás da ponte', id:'Orang-orang di balik jembatan' } },
+  { name: 'C · We crossed it first', why: 'Personal and memorable: the team made the move themselves. Warmer for people, a bit long for the big type. "Walk you across" is accompaniment, not a promised result.',
+    eyebrow: { en:'Bridging Portugal and Indonesia', pt:'Fazemos a ponte entre Portugal e a Indonésia', id:'Menjembatani Portugal dan Indonesia' },
+    title:   { en:'We crossed this bridge ourselves. Now we walk you across.', pt:'Já atravessámos esta ponte. Agora atravessamo-la consigo.', id:'Kami sudah menyeberangi jembatan ini. Kini kami menemani Anda.' },
+    team:    { en:'The people who crossed first', pt:'Quem atravessou primeiro', id:'Mereka yang menyeberang lebih dulu' } },
+  { name: 'D · The name is the bridge', why: 'Ties the line to LUSO + NUSA and the logo. Bold and short in PT and ID. Risk: "we are the bridge" is a claim, not a reason.',
+    eyebrow: { en:'Guidance and accompaniment · Portugal ↔ Indonesia', pt:'Orientação e acompanhamento · Portugal ↔ Indonésia', id:'Panduan dan pendampingan · Portugal ↔ Indonesia' },
+    title:   { en:'Portugal on one side, Indonesia on the other. We are the bridge.', pt:'Portugal de um lado, a Indonésia do outro. Nós somos a ponte.', id:'Portugal di satu sisi, Indonesia di sisi lain. Kami jembatannya.' },
+    team:    { en:'The people behind the bridge', pt:'As pessoas por trás da ponte', id:'Orang-orang di balik jembatan' } },
+  { name: 'F · Your new idea', pick: true, why: 'Keeps the rhythm of the current line, just swaps the desk for the team. Shortest of the bridge lines, so it stays big on a phone. Paired with "Bridging…" so "between" isn\'t said twice. PT avoids "no meio", which can sound like a middleman.',
+    eyebrow: { en:'Bridging Portugal and Indonesia', pt:'Fazemos a ponte entre Portugal e a Indonésia', id:'Menjembatani Portugal dan Indonesia' },
+    title:   { en:'Two countries, one team in between.', pt:'Dois países, uma equipa entre os dois.', id:'Dua negara, satu tim di antaranya.' },
+    team:    { en:'The people behind the bridge', pt:'As pessoas por trás da ponte', id:'Orang-orang di balik jembatan' } },
+  { name: 'E · Short and active', why: 'Shortest headline, works at the largest size. Says what the visitor gets: one place to start. Less poetic than B.',
+    eyebrow: { en:'Bridging Portugal and Indonesia', pt:'Fazemos a ponte entre Portugal e a Indonésia', id:'Menjembatani Portugal dan Indonesia' },
+    title:   { en:'One bridge. Both sides covered.', pt:'Uma ponte. Os dois lados tratados.', id:'Satu jembatan. Kedua sisi terurus.' },
+    team:    { en:'The people behind the bridge', pt:'As pessoas por trás da ponte', id:'Orang-orang di balik jembatan' } },
+];
+const L = { en:{t:'Team section title',f:'Footer line'}, pt:{t:'Título da equipa',f:'Linha do rodapé'}, id:{t:'Judul bagian tim',f:'Baris footer'} };
+const grid = document.getElementById('grid');
+function render(l) {
+  document.documentElement.lang = l;
+  grid.innerHTML = O.map(o => `
+    <section class="col">
+      <h2>${o.name}${o.pick ? ' <span class="pick">My pick</span>' : ''}</h2>
+      <p class="why">${o.why}</p>
+      <div class="card">
+        <div class="hero">
+          <img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA">
+          <p class="eyebrow">${o.eyebrow[l]}</p>
+          <h3 class="title">${o.title[l]}</h3>
+          <div class="span" aria-hidden="true"></div>
+        </div>
+        <div class="rest"><div><small>${L[l].t}</small>${o.team[l]}</div></div>
+        <div class="foot"><small>${L[l].f}</small>${o.eyebrow[l]}</div>
+      </div>
+    </section>`).join('');
+}
+document.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-l]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  render(b.dataset.l);
+}));
+render('en');
+</script>
+</body>
+</html>
