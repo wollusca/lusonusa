@@ -1,6 +1,6 @@
 # AGENTS.md — instructions for AI coding agents (Antigravity, Gemini, Claude, Copilot, …)
 
-LUSONUSA (www.lusonusa.agency) is a static website: plain HTML, CSS and JavaScript, hosted on **GitHub Pages from the `main` branch**. Anything pushed to `main` is live within about a minute. The homepage needs no build step; the guides are built from `content/articles/*.json` by `node tools/build-articles.mjs` (see `README.md`). Run `npm test` before pushing.
+LUSONUSA (www.lusonusa.agency) is a static website: plain HTML, CSS and JavaScript, kept in GitHub (`main`). **Pushing to `main` does not publish it:** www.lusonusa.agency is served by a shared web host (cPanel, LiteSpeed), and the public files are uploaded there by hand (File Manager → `public_html`). Upload only the public files (HTML, `assets/`, `css/`, `js/`, `guides/`, `articles/`, legal and SEO files), never `content/`, `docs/`, `tools/`, `tests/` or `redesign/`. Don't change DNS or mail (MX) records without the owner's approval. The homepage needs no build step; the guides are built from `content/articles/*.json` by `node tools/build-articles.mjs` (see `README.md`). Run `npm test` before pushing.
 
 New-brand site since 8 Dec 2026 (owner-approved; replaced the October 2026 homepage).
 
