@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.lusonusa.agency/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -42,5 +42,23 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lusonusa.agency/terms.html"/>
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://www.lusonusa.agency/termos.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.lusonusa.agency/terms.html"/>
+  </url>
+  <url>
+    <loc>https://www.lusonusa.agency/guides/documents-notary-apostille/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.lusonusa.agency/guides/nif-niss-aima-portugal-guide/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.lusonusa.agency/guides/pt-pma-indonesia-setup/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
