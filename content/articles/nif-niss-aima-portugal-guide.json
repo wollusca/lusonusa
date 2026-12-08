@@ -1,0 +1,37 @@
+{
+  "slug": "nif-niss-aima-portugal-guide",
+  "riset": "nif-niss-aima-portugal-guide",
+  "lang": "en",
+  "type": "compare",
+  "category": "Living in Portugal",
+  "title": "NIF, NISS and AIMA: what each one is",
+  "description": "Your Portuguese tax number, social security number and residence permit: what each is, who gives it, and in what order.",
+  "author": "aditya",
+  "answer": {
+    "order": ["NIF", "NISS", "AIMA"],
+    "columns": ["Tax number", "Social security number", "Residence permit"],
+    "rows": [
+      { "label": "Who gives it", "cells": ["Finanças (Tax Authority)", "Segurança Social", "AIMA"], "claim": "N07" },
+      { "label": "You need it for", "cells": ["Lease, bank, utilities, contracts", "Work and freelance work", "Living here past your visa"], "claim": "N01" },
+      { "label": "From abroad?", "cells": ["Yes, through someone in Portugal who applies for you", "With a job contract, or once you register as self-employed", "After you arrive"], "claim": "N02" }
+    ]
+  },
+  "details": [
+    { "q": "What is the NIF?", "p": [
+      "Your Portuguese tax number, 9 digits. You need it for a lease, a bank account, utilities and most contracts."
+    ] },
+    { "q": "Do I need a tax representative?", "p": [
+      "It depends on who you ask. Portugal's tax office (Finanças) says you don't need one just to get a NIF, even if you live outside the EU. But the government portal gov.pt and the Portuguese Embassy in Jakarta still say you do, so an office or the embassy may ask you for one.",
+      "If you only need the number, the tax office's rule is that a representative isn't required. To apply from Indonesia, someone in Portugal files for you with your power of attorney, and many paid NIF services include a tax representative for the first year. If you apply through the embassy in Jakarta, its page asks you to name a representative in Portugal.",
+      "Once you have tax dealings in Portugal while living outside the EU (for example, you own property or a car there, or sign a contract to work there), you have 15 days to name a representative or switch on the tax office's electronic notices instead. If you work self-employed in Portugal, you need a VAT representative before you start, even with electronic notices.",
+      "Once you live in Portugal and register your Portuguese address with the tax office, you no longer need one."
+    ] },
+    { "q": "What is the NISS?", "p": [
+      "Your social security number, 11 digits. Employees get it through the employer. Self-employed people apply online on seg-social.pt with their NIF, after opening their activity with the tax office (Finanças)."
+    ] },
+    { "q": "What does AIMA do?", "p": [
+      "AIMA took over from SEF and handles residence permits. Your visa and your residence permit are two separate steps; we'll tell you which applies to you."
+    ] }
+  ],
+  "cta": { "label": "Start with my NIF", "message": "Hello LUSONUSA! I'd like help getting my NIF." }
+}

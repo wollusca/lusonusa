@@ -39,6 +39,7 @@ function applyLang(lang) {
   renderHeadline(false);
   renderCta();
   renderServiceLinks();
+  renderGuides();
   renderStatus();
 }
 
@@ -133,7 +134,30 @@ function renderCta() {
   const a = $('[data-wa]');
   a.href = waHref(t(state.lang, state.side ? `wa.${state.side}` : 'wa.general'));
   $('[data-wa-label]', a).textContent = t(state.lang, state.side ? `hero.cta.${state.side}` : 'hero.cta');
+  const f = $('[data-wa-footer]');
+  if (f) { f.href = waHref(t(state.lang, 'wa.general')); f.textContent = t(state.lang, 'hero.cta'); }
 }
+/* ── Guides, from guides/guides.js (window.LUSONUSA_GUIDES): only guides that passed the publish gate ── */
+function renderGuides() {
+  const list = $('[data-guides]');
+  if (!list) return;
+  const items = window.LUSONUSA_GUIDES || [];
+  list.closest('section').hidden = items.length === 0; // no data file: hide the section rather than show it empty
+  list.replaceChildren(...items.map(a => {
+    const li = document.createElement('li');
+    const link = document.createElement('a');
+    link.className = 'guide';
+    link.href = `guides/${a.slug}/`;
+    const parts = ['guide-cat', 'guide-title', 'guide-meta'].map(c => { const sp = document.createElement('span'); sp.className = c; link.append(sp); return sp; });
+    const mins = parseInt(a.readTime, 10);
+    parts[0].textContent = a.categoryName;
+    parts[1].textContent = (a.title && (a.title[state.lang] || a.title.en)) || '';
+    parts[2].textContent = Number.isFinite(mins) ? t(state.lang, 'guides.min', { n: mins }) : a.readTime;
+    li.append(link);
+    return li;
+  }));
+}
+
 function renderServiceLinks() {
   $$('[data-svc]').forEach(a => {
     const side = a.dataset.svc.split('.')[0];
@@ -216,6 +240,7 @@ function initMenu() {
 }
 
 /* ── Boot ── */
+$$('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 $$('[data-sizer]').forEach(el => { el.textContent = STRINGS[el.dataset.sizer]['hero.title']; el.lang = el.dataset.sizer; });
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 initSky();

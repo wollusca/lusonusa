@@ -1,0 +1,46 @@
+{
+  "slug": "documents-notary-apostille",
+  "riset": "sworn-translation-notary-guide",
+  "lang": "en",
+  "type": "steps",
+  "category": "Documents & Notary",
+  "title": "Getting your documents recognised in Portugal",
+  "description": "Which Indonesian documents Portugal asks for, how the Portuguese translation is certified, and what the Apostille does.",
+  "author": "aditya",
+  "answer": {
+    "steps": [
+      { "title": "Apostille in Indonesia", "note": "On the original, from the Ministry of Law (Kementerian Hukum).", "claim": "D08" },
+      { "title": "Translate it", "note": "Into European Portuguese." },
+      { "title": "Certify the translation", "note": "At a Portuguese notary (Cartório Notarial).", "claim": "D02" },
+      { "title": "Hand in the bundle", "note": "Original, Apostille and certified translation." }
+    ],
+    "checklist": {
+      "title": "What do you have?",
+      "intro": "Tick what you'll bring. Send us the list and we'll tell you what each one needs.",
+      "items": [
+        { "label": "Birth certificate", "note": "Akta Kelahiran" },
+        { "label": "Marriage certificate", "note": "Akta Nikah" },
+        { "label": "Police certificate", "note": "SKCK" },
+        { "label": "Diploma and transcript", "note": "Ijazah" },
+        { "label": "Company deed", "note": "Akta Pendirian" }
+      ]
+    }
+  },
+  "details": [
+    { "q": "What does Portugal ask for?", "p": [
+      "Portuguese offices usually ask for foreign documents to come with a European Portuguese translation that has been certified (tradução certificada).",
+      "Each office (AIMA, the civil registry, the company registry, a university) sets its own list, so check with the office first."
+    ] },
+    { "q": "Who certifies the translation?", "p": [
+      "A Portuguese notary (Cartório Notarial) certifies it."
+    ] },
+    { "q": "What does the Apostille do?", "p": [
+      "Indonesia and Portugal are both in the Hague Apostille Convention, so an Apostille from Indonesia's Ministry of Law takes the place of the embassy stamp.",
+      "The Apostille confirms the signature and seal on the document, not what it says. You will usually still need the certified translation."
+    ] },
+    { "q": "How we help", "p": [
+      "We check your documents first, arrange the translation and its certification, and send the finished bundle to you in Lisbon, Porto or Jakarta. You get a quote before any work starts."
+    ] }
+  ],
+  "cta": { "label": "Send my list on WhatsApp", "message": "Hello LUSONUSA! I need help getting my documents recognised in Portugal." }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun cable tester</title>
-<link rel="stylesheet" href="../site/css/tokens.css">
+<link rel="stylesheet" href="../css/tokens.css">
 <style>
   /* Tester for the real site: drives site/index.html's clocks, sun and night mode through LUSONUSA.preview(date). */
   body { font: 400 15px/1.5 var(--f); color: var(--ink); background: #F4F6FB; margin: 0; padding: 24px 16px 64px; }
@@ -44,13 +44,13 @@
 </div>
 
 <div class="frames">
-  <figure style="margin:0"><figcaption>Phone</figcaption><iframe class="phone" title="Phone" src="../site/index.html?lang=en"></iframe></figure>
-  <figure style="margin:0"><figcaption>Desktop (half size)</figcaption><div class="desk"><iframe title="Desktop" src="../site/index.html?lang=en"></iframe></div></figure>
+  <figure style="margin:0"><figcaption>Phone</figcaption><iframe class="phone" title="Phone" src="../index.html?lang=en"></iframe></figure>
+  <figure style="margin:0"><figcaption>Desktop (half size)</figcaption><div class="desk"><iframe title="Desktop" src="../index.html?lang=en"></iframe></div></figure>
 </div>
 
 <script type="module">
-import { HOURS } from '../site/js/config.js';
-import { zonedInstant, partsIn, clock } from '../site/js/hours.js';
+import { HOURS } from '../js/config.js';
+import { zonedInstant, partsIn, clock } from '../js/hours.js';
 
 const Z = HOURS.zone;
 let dateKey = 'today', minute = null, playing = null;

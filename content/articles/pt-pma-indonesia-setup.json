@@ -1,0 +1,50 @@
+{
+  "slug": "pt-pma-indonesia-setup",
+  "riset": "pt-pma-indonesia-setup",
+  "lang": "en",
+  "type": "numbers",
+  "category": "Company guide · Indonesia",
+  "title": "Setting up a PT PMA in Indonesia: what it takes",
+  "description": "Shareholders, directors, the investment rule, tax and licences for a foreign-owned company (PT PMA) in Indonesia.",
+  "author": "aditya",
+  "answer": {
+    "items": [
+      { "value": "2", "unit": "+", "label": "shareholders, people or companies", "claim": "P08" },
+      { "value": "1+1", "label": "director and commissioner, at least", "claim": "P09" },
+      { "value": "IDR 10 bn", "unit": "+", "label": "total investment per business line (KBLI) and per project location, not counting land and buildings (for property, accommodation, farming and aquaculture they count)", "claim": "P04", "wide": true },
+      { "value": "22%", "label": "company income tax", "claim": "P19" },
+      { "value": "12%", "label": "VAT rate set by law, since 1 Jan 2025", "claim": "P20" },
+      { "value": "4×", "unit": "a year", "label": "investment report (LKPM), filed in OSS", "claim": "P07", "wide": true }
+    ],
+    "tiers": {
+      "title": "Licence by risk level",
+      "claim": "P13",
+      "items": [
+        { "level": "Low", "needs": "NIB only" },
+        { "level": "Medium-low", "needs": "NIB + self-declared standard" },
+        { "level": "Medium-high", "needs": "NIB + checked standard" },
+        { "level": "High", "needs": "NIB + licence" }
+      ]
+    }
+  },
+  "details": [
+    { "q": "What is a PT PMA?", "p": [
+      "A limited liability company under Indonesian law with foreign investment."
+    ] },
+    { "q": "Can I own 100%?", "p": [
+      "All business fields are open to foreign investment unless they are closed or reserved, and some carry conditions. Tell us your business and we'll explain which steps apply to you and what to prepare, so you can go to a local setup service knowing exactly what to ask for."
+    ] },
+    { "q": "The steps, from name to licence", "p": [
+      "1. Reserve the company name with the Ministry of Law (Kementerian Hukum).",
+      "2. Sign the deed of establishment (Akta Pendirian) before an Indonesian notary.",
+      "3. The Ministry of Law approves the company as a legal entity.",
+      "4. Register in OSS to get the NIB, the company's business registration.",
+      "5. Pay in the capital. It stays in the company account for at least 12 months, except to buy assets, build or run the business.",
+      "6. Get what your risk level needs."
+    ] },
+    { "q": "Tax and reporting", "p": [
+      "Company income tax is 22%. VAT is set at 12% by law since 1 January 2025. The investment report (LKPM) is filed every quarter in OSS."
+    ] }
+  ],
+  "cta": { "label": "Ask about your PT PMA", "message": "Hello LUSONUSA! I have a question about setting up a PT PMA in Indonesia." }
+}

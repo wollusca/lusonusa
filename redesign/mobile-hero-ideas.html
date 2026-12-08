@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <style>
 /* Lo-fi on purpose: interaction and sizes only. Each "phone" is 375 × 740 and scrolls on its own. */
-@font-face { font-family: "Geist"; src: url("../site/assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
-@font-face { font-family: "Geist Mono"; src: url("../site/assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist"; src: url("../assets/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
 :root { --cobalt:#0047AB; --navy:#0A2463; --gold:#E3B341; --ink:#141823; --muted:#566074; --line:#D3DBF0; --wash:#E9EEFB; --ok:#1D7A46;
   --f:"Geist",system-ui,sans-serif; --m:"Geist Mono",ui-monospace,monospace; }
 * { box-sizing:border-box; margin:0; padding:0; }
@@ -102,7 +102,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     <p>The visitor picks "who am I" first. The LUSO door is written in Portuguese and the NUSA door in Indonesian, so each audience sees its own language straight away. After a tap, the doors shrink to a switch and that side's services appear.</p>
     <div class="phone m1" id="m1">
       <div class="screen">
-        <div class="hdr"><img src="../site/assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
+        <div class="hdr"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
         <div class="pad">
           <p class="eyebrow">Portugal · Indonesia</p>
           <h3 class="hl" data-hl>Two countries, one desk in between.</h3>
@@ -129,7 +129,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     <p>The two sides are cards you swipe left and right, which feels natural on a phone. Whichever card is in view sets the headline language and the cable's lean.</p>
     <div class="phone m2" id="m2">
       <div class="screen">
-        <div class="hdr"><img src="../site/assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
+        <div class="hdr"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
         <div class="pad" style="padding-bottom:4px">
           <p class="eyebrow">Portugal · Indonesia</p>
           <h3 class="hl" data-hl>Dois países, uma secretária no meio.</h3>
@@ -152,7 +152,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
     <p>The cable sits on top of two big tabs, one under each tower, so the bridge itself works as the switch. One side is shown at a time, and the cable dips toward the selected tab.</p>
     <div class="phone m3" id="m3">
       <div class="screen">
-        <div class="hdr"><img src="../site/assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
+        <div class="hdr"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><div class="r"><span class="pill">EN</span><span class="pill">☰</span></div></div>
         <div class="pad" style="padding-bottom:0">
           <p class="eyebrow">Portugal · Indonesia</p>
           <h3 class="hl" data-hl>Dua negara, satu meja di tengah.</h3>
@@ -232,8 +232,8 @@ pick3('nusa');
 </script>
 <script type="module">
 // Real office status from the site's own hours code.
-import { officeStatus, clock } from '../site/js/hours.js';
-import { HOURS } from '../site/js/config.js';
+import { officeStatus, clock } from '../js/hours.js';
+import { HOURS } from '../js/config.js';
 function status() {
   const now = new Date(), s = officeStatus(now, HOURS);
   const text = s.open

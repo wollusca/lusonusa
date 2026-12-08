@@ -1,690 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUSONUSA — Portugal ↔ Indonesia Bilateral Bridge & Consultancy</title>
-  <meta name="description" content="LUSONUSA is a bilateral advisory and cross-border consulting bridge connecting Portugal and Indonesia. Expert assistance in business setup, legal compliance, immigration, and sworn translation." />
-  <meta name="keywords" content="Portugal Indonesia consultancy, PT PMA setup, AIMA assistance, sworn translator Portugal, bilateral advisory, NIF NISS, cross-border business" />
-  <meta property="og:title" content="LUSONUSA — The Portugal ↔ Indonesia Bilateral Bridge" />
-  <meta property="og:description" content="Expert bilateral advisory connecting Portuguese ambition to the Indonesian market, and Indonesian communities to seamless life in Portugal." />
-  <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0B0D12" />
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUSONUSA · Advisory between Portugal and Indonesia</title>
+<meta name="description" content="LUSONUSA helps Portuguese companies set up in Indonesia, and Indonesians build a life in Portugal: paperwork, banking and on-the-ground support in English, Portuguese and Indonesian.">
+<meta name="theme-color" content="#0047AB">
+<!-- TEMP favicon: the small mark is not chosen yet (brand kit, 3 Dec 2026). -->
+<link rel="icon" href="assets/brand/lusonusa-logo-name-colour.svg">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="guides/guides.js"></script> <!-- published guides only; written by tools/build-articles.mjs -->
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <!-- Safari bfcache fix: force reload when restored from back-forward cache -->
-  <script>window.addEventListener('pageshow',function(e){if(e.persisted)window.location.reload()});</script>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       FIXED NAVIGATION (hidden initially, revealed on scroll)
-       ═══════════════════════════════════════════════════════════════ -->
-  <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-    <div class="nav-pill">
-      <a href="#resolver" data-i18n="nav.services">Services</a>
-      <span class="nav-pill-dot" aria-hidden="true">·</span>
-      <a href="#workflow" data-i18n="nav.process">Process</a>
-      <span class="nav-pill-dot" aria-hidden="true">·</span>
-      <a href="#team" data-i18n="nav.team">Team</a>
-      <!-- Insights temporarily hidden for launch (uncomment when articles are ready) -->
-      <!-- <span class="nav-pill-dot" aria-hidden="true">·</span>
-      <a href="#insights" data-i18n="nav.insights">Insights</a> -->
-      <span class="nav-pill-dot" aria-hidden="true">·</span>
-      <a href="#footer" data-i18n="nav.contact">Contact</a>
-      <div class="nav-lang" role="group" aria-label="Language selector">
-        <button class="nav-lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-        <button class="nav-lang-btn" data-lang="pt" aria-pressed="false">PT</button>
-        <button class="nav-lang-btn" data-lang="id" aria-pressed="false">ID</button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Trigger Button (Visible <= 768px) -->
-    <button class="mobile-nav-trigger" id="mobile-nav-trigger" aria-label="Open main menu" aria-expanded="false">
-      <span class="mobile-nav-trigger-label">MENU</span>
-      <span class="hamburger-icon" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
-  </nav>
-
-  <!-- Mobile Menu Glass Overlay (Fullscreen / Glass Panel) -->
-  <div class="mobile-menu-overlay" id="mobile-menu-overlay" aria-hidden="true">
-    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-    <div class="mobile-menu-panel">
-      <div class="mobile-menu-header">
-        <a href="#" class="mobile-menu-brand">LUSONUSA</a>
-        <div class="nav-lang mobile-lang" role="group" aria-label="Language selector">
-          <button class="nav-lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-          <button class="nav-lang-btn" data-lang="pt" aria-pressed="false">PT</button>
-          <button class="nav-lang-btn" data-lang="id" aria-pressed="false">ID</button>
-        </div>
-        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">
-          <i data-lucide="x"></i>
-        </button>
-      </div>
-      <nav class="mobile-menu-links">
-        <a href="#resolver" class="mobile-menu-link" data-i18n="nav.services">Services</a>
-        <a href="#workflow" class="mobile-menu-link" data-i18n="nav.process">Process</a>
-        <a href="#team" class="mobile-menu-link" data-i18n="nav.team">Team</a>
-        <a href="#footer" class="mobile-menu-link" data-i18n="nav.contact">Contact</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="nav-logo" href="#top"><img src="assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA" width="150" height="34"></a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-panel" data-i18n="nav.menu">Menu</button>
+    <div class="nav-panel" id="nav-panel">
+      <nav class="nav-links" aria-label="Main">
+        <a href="#services" data-i18n="nav.services">Services</a>
+        <a href="#process" data-i18n="nav.process">Process</a>
+        <a href="#team" data-i18n="nav.team">Team</a>
+        <a href="#guides" data-i18n="nav.guides">Guides</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="mobile-menu-footer">
-        <p class="mobile-menu-tagline">LUSONUSA Bilateral Advisory</p>
-        <p class="mobile-menu-subtag">Portugal • Indonesia</p>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
       </div>
     </div>
   </div>
+</header>
 
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       FIXED: Top gradient veil — dark fade + blur behind scrolling content
-       Keeps focus on LUSONUSA logo and menu pill
-       ═══════════════════════════════════════════════════════════════ -->
-  <div class="nav-gradient-veil" aria-hidden="true"></div>
-
-  <!-- Center Opener Logo (fixed, always on top of everything) -->
-  <div class="hero-logo-overlay" id="hero-logo" aria-hidden="true">
-    <h1 class="hero-logo-text">LUSONUSA</h1>
-    <p class="hero-logo-sub">The Portugal ↔ Indonesia Bilateral Bridge</p>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 1: SPLIT-HERO (Cinematic Opener → Scroll Reveal)
-       ═══════════════════════════════════════════════════════════════ -->
-  <header id="hero" class="hero-pinned-track">
-    <div class="hero-sticky-wrapper">
-
-      <!-- Mouse Follower CTA Badge -->
-      <div class="hero-cursor-badge" id="hero-cursor-badge" aria-hidden="true">
-        <span class="hero-cursor-text" id="hero-cursor-text"></span>
+<main id="top">
+  <!-- ═══ HERO: the span, swipe version (mobile-first) ═══
+       Phones: the two sides are cards you swipe; the card in view sets the side.
+       Tablet and up: both cards side by side; hover or keyboard focus sets the side.
+       State hooks for CSS: .hero[data-side="luso|nusa|"] · [data-side-tab][aria-pressed] · .status[data-open] · h1[lang] -->
+  <section class="hero" data-side="" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-head">
+        <div class="headline">
+          <h1 id="hero-title">Two countries, one desk in between.</h1>
+          <!-- Invisible copies in every language keep the height steady when the headline switches. -->
+          <span class="headline-sizer" aria-hidden="true" data-sizer="en"></span>
+          <span class="headline-sizer" aria-hidden="true" data-sizer="pt"></span>
+          <span class="headline-sizer" aria-hidden="true" data-sizer="id"></span>
+        </div>
+        <!-- What we do, as visual cues instead of a paragraph (the full sentence lives in the meta description). -->
+        <ul class="hero-points">
+          <li><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3z M9 8V5h6v3 M3 13h18"/></svg><span data-i18n="hero.pt.1">Business</span></li>
+          <li><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5"/></svg><span data-i18n="hero.pt.2">Paperwork</span></li>
+          <li><svg class="pt-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M16 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5 M4 21v-6a4 4 0 0 1 8 0v6 M12 21v-6a4 4 0 0 1 8 0v6"/></svg><span data-i18n="hero.pt.3">Accompaniment</span></li>
+        </ul>
       </div>
 
-      <div class="split-hero-container">
-        <!-- LEFT PANEL — LUSO (Portugal → Indonesia) -->
-        <div class="hero-panel luso" id="panel-luso" role="button" tabindex="0" aria-label="Explore services for Portuguese entities entering Indonesia">
-          <!-- Video Background (Local MP4 option) -->
-          <video class="hero-panel-video" muted loop playsinline preload="none" aria-hidden="true">
-            <!-- <source src="videos/portugal-bg.mp4" type="video/mp4"> -->
-          </video>
-          <!-- YouTube Video Background Container (Fill data-yt-id with any YouTube Video ID) -->
-          <div class="hero-panel-yt-wrapper" id="yt-luso-wrapper" data-yt-id="Kk9bwwQZd-s" data-yt-start="7" aria-hidden="true"></div>
-
-          <div class="hero-panel-content" id="hero-content-luso">
-            <span class="hero-panel-tag">PT → ID</span>
-            <h2 class="hero-panel-headline">LUSO</h2>
-            <p class="hero-panel-sub" data-i18n="hero.luso.sub">Connecting Portuguese business to the Indonesian market.</p>
-            <div class="hero-pills">
-              <span class="hero-pill"><i data-lucide="shield-check"></i> <span data-i18n="hero.luso.pill1">Company Verification</span></span>
-              <span class="hero-pill"><i data-lucide="building-2"></i> <span data-i18n="hero.luso.pill2">PT PMA Setup</span></span>
-              <span class="hero-pill"><i data-lucide="ship"></i> <span data-i18n="hero.luso.pill3">Export-Import Advisory</span></span>
-              <span class="hero-pill"><i data-lucide="file-badge"></i> <span data-i18n="hero.luso.pill4">Indonesia Visa & KITAS</span></span>
-              <span class="hero-pill"><i data-lucide="boxes"></i> <span data-i18n="hero.luso.pill5">Product Sourcing</span></span>
-            </div>
+      <div class="bridge" id="services">
+        <!-- Sky: clocks, cable and the sun (js/sky.js). data-sky="day|night" switches night mode at Lisbon sunset.
+             The sun crosses the main span (between the towers) exactly during office hours. -->
+        <div class="sky" data-sky="day">
+          <div class="stars" aria-hidden="true"></div>
+          <!-- Clocks over the towers (idea 2) -->
+          <div class="clocks">
+            <p class="clock"><span class="clock-city" data-i18n="clock.lisbon">Lisbon</span> <time class="clock-time" data-zone="Europe/Lisbon">--:--</time></p>
+            <p class="clock"><span class="clock-city" data-i18n="clock.jakarta">Jakarta</span> <time class="clock-time" data-zone="Asia/Jakarta">--:--</time></p>
           </div>
-          <div class="hero-panel-gradient"></div>
-          <a class="hero-video-credit" href="https://www.youtube.com/@francescomandelli_" target="_blank" rel="noopener noreferrer" aria-label="Video credit: Francesco Mandelli">
-            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
-            Francesco Mandelli
-          </a>
-        </div>
-
-        <!-- RIGHT PANEL — NUSA (Indonesia → Portugal) -->
-        <div class="hero-panel nusa" id="panel-nusa" role="button" tabindex="0" aria-label="Explore services for Indonesians in or moving to Portugal">
-          <!-- Video Background (Local MP4 option) -->
-          <video class="hero-panel-video" muted loop playsinline preload="none" aria-hidden="true">
-            <!-- <source src="videos/indonesia-bg.mp4" type="video/mp4"> -->
-          </video>
-          <!-- YouTube Video Background Container (Fill data-yt-id with any YouTube Video ID) -->
-          <div class="hero-panel-yt-wrapper" id="yt-nusa-wrapper" data-yt-id="ruKqXQ2KtH4" aria-hidden="true"></div>
-
-          <div class="hero-panel-content" id="hero-content-nusa">
-            <span class="hero-panel-tag">ID → PT</span>
-            <h2 class="hero-panel-headline">NUSA</h2>
-            <p class="hero-panel-sub" data-i18n="hero.nusa.sub">Trusted solutions for Indonesians in Portugal.</p>
-            <div class="hero-pills">
-              <span class="hero-pill"><i data-lucide="file-text"></i> <span data-i18n="hero.nusa.pill1">AIMA Guidance</span></span>
-              <span class="hero-pill"><i data-lucide="id-card"></i> <span data-i18n="hero.nusa.pill2">NIF & NISS</span></span>
-              <span class="hero-pill"><i data-lucide="wallet"></i> <span data-i18n="hero.nusa.pill3">Bank Account</span></span>
-              <span class="hero-pill"><i data-lucide="file-text"></i> <span data-i18n="hero.nusa.pill4">Business & Legal Docs</span></span>
-              <span class="hero-pill"><i data-lucide="languages"></i> <span data-i18n="hero.nusa.pill5">Notarized Translation</span></span>
-              <span class="hero-pill"><i data-lucide="compass"></i> <span data-i18n="hero.nusa.pill6">Local Guide & Travel</span></span>
-            </div>
-          </div>
-          <div class="hero-panel-gradient"></div>
-          <a class="hero-video-credit" href="https://www.youtube.com/@WonderfulIndonesiaOfficial" target="_blank" rel="noopener noreferrer" aria-label="Video credit: Wonderful Indonesia">
-            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
-            Wonderful Indonesia
-          </a>
-        </div>
-      </div>
-
-      <!-- Scroll Indicator -->
-      <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
-        <div class="scroll-indicator-line"></div>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ═══════════════════════════════════════════════════════════════
-         SECTION 2: INTERACTIVE PROBLEM RESOLVER (WhatsApp Lead Engine)
-         ═══════════════════════════════════════════════════════════════ -->
-    <section id="resolver" class="section-resolver" aria-labelledby="resolver-heading">
-      <div class="section-container">
-        <span class="section-eyebrow" data-i18n="resolver.eyebrow">How Can We Help?</span>
-        <h2 id="resolver-heading" class="section-title" data-i18n="resolver.title">What's Your Immediate Challenge?</h2>
-        <p class="section-subtitle" data-i18n="resolver.subtitle">Select your situation below and get an instant resolution roadmap with a direct line to our team.</p>
-
-        <!-- Audience Tabs -->
-        <div class="resolver-tabs" role="tablist" aria-label="Select your audience">
-          <button class="resolver-tab active" role="tab" id="tab-nusa" aria-selected="true" aria-controls="panel-resolver-nusa" data-audience="nusa">
-            <i data-lucide="plane-landing"></i>
-            <span data-i18n="resolver.tab.nusa">For Indonesians in/to Portugal</span>
-            <small>NUSA</small>
-          </button>
-          <button class="resolver-tab" role="tab" id="tab-luso" aria-selected="false" aria-controls="panel-resolver-luso" data-audience="luso">
-            <i data-lucide="briefcase"></i>
-            <span data-i18n="resolver.tab.luso">For Portuguese Businesses & Citizens</span>
-            <small>LUSO</small>
-          </button>
-        </div>
-
-        <!-- Problem Matrix -->
-        <div class="resolver-body">
-          <div class="resolver-pills" id="resolver-pills" role="listbox" aria-label="Select your scenario">
-          </div>
-
-          <div class="resolver-solution" id="resolver-solution">
-            <div class="resolver-solution-empty">
-              <i data-lucide="mouse-pointer-click"></i>
-              <p data-i18n="resolver.empty">Select a scenario above to see your resolution roadmap.</p>
-            </div>
-            <div class="resolver-solution-content" id="resolver-solution-content" style="display: none;">
-              <div class="resolver-solution-header">
-                <i data-lucide="check-circle-2"></i>
-                <h3 id="resolver-solution-title">Resolution Roadmap</h3>
-              </div>
-              <ul class="resolver-solution-bullets" id="resolver-solution-bullets">
-              </ul>
-              <a class="resolver-wa-btn" id="resolver-wa-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Start WhatsApp consultation">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-                <span data-i18n="resolver.wa.btn">Start WhatsApp Consultation</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════
-         SECTION 3: HOW WE WORK & ASSIST YOU (4-Step Journey & Pathways)
-         ═══════════════════════════════════════════════════════════════ -->
-    <section id="workflow" class="section-workflow" aria-labelledby="workflow-heading">
-      <!-- Fixed Background YouTube Video Container (XtQb3t_2SPA) -->
-      <div class="workflow-bg-video-wrapper" id="workflow-bg-video" data-yt-id="XtQb3t_2SPA" aria-hidden="true">
-        <div class="workflow-bg-video-overlay"></div>
-      </div>
-
-      <div class="section-container">
-        <span class="section-eyebrow" data-i18n="workflow.eyebrow">Our Guarantee & Promise</span>
-        <h2 id="workflow-heading" class="section-title" data-i18n="workflow.title">How We Support & Guide You</h2>
-        <p class="section-subtitle" data-i18n="workflow.subtitle">A friendly, step-by-step approach designed to give you clarity, peace of mind, and real solutions.</p>
-
-        <div class="workflow-grid">
-          <!-- Step 1 -->
-          <article class="workflow-card" id="workflow-step-1">
-            <div class="workflow-card-body">
-              <div class="workflow-card-header">
-                <span class="workflow-card-number">01</span>
-                <span class="workflow-step-badge free-badge" data-i18n="workflow.s1.badge">100% Free & Open</span>
-              </div>
-              <h3 class="workflow-card-title" data-i18n="workflow.s1.title">Tell Us Your Challenge</h3>
-              <p class="workflow-card-desc" data-i18n="workflow.s1.desc">Send a quick WhatsApp message detailing your goals. No fees, no obligations—just a friendly team ready to listen.</p>
-            </div>
-            <a href="https://wa.me/351930534440?text=Hello%20LUSONUSA!%20I%20would%20like%20to%20consult%20with%20your%20team." target="_blank" rel="noopener noreferrer" class="workflow-wa-btn">
-              <i data-lucide="message-square"></i>
-              <span data-i18n="workflow.s1.btn">Chat on WhatsApp</span>
-            </a>
-          </article>
-
-          <div class="workflow-connector" aria-hidden="true"><i data-lucide="chevron-right"></i></div>
-
-          <!-- Step 2 -->
-          <article class="workflow-card" id="workflow-step-2">
-            <div class="workflow-card-body">
-              <div class="workflow-card-header">
-                <span class="workflow-card-number">02</span>
-                <span class="workflow-step-badge prep-badge" data-i18n="workflow.s2.badge">1–2 Days Research</span>
-              </div>
-              <h3 class="workflow-card-title" data-i18n="workflow.s2.title">We Prepare Your Options</h3>
-              <p class="workflow-card-desc" data-i18n="workflow.s2.desc">Before we talk, our team takes 1–2 days to analyze legal rules and prepare concrete, actionable steps for your case.</p>
-            </div>
-          </article>
-
-          <div class="workflow-connector" aria-hidden="true"><i data-lucide="chevron-right"></i></div>
-
-          <!-- Step 3 -->
-          <article class="workflow-card" id="workflow-step-3">
-            <div class="workflow-card-body">
-              <div class="workflow-card-header">
-                <span class="workflow-card-number">03</span>
-                <span class="workflow-step-badge free-badge" data-i18n="workflow.s3.badge">Complimentary 1-on-1</span>
-              </div>
-              <h3 class="workflow-card-title" data-i18n="workflow.s3.title">Initial Strategic Call</h3>
-              <p class="workflow-card-desc" data-i18n="workflow.s3.desc">A focused 1-on-1 consultation to explore your roadmap. Simple cases receive step-by-step guidance completely free.</p>
-            </div>
-          </article>
-
-          <div class="workflow-connector" aria-hidden="true"><i data-lucide="chevron-right"></i></div>
-
-          <!-- Step 4 -->
-          <article class="workflow-card" id="workflow-step-4">
-            <div class="workflow-card-body">
-              <div class="workflow-card-header">
-                <span class="workflow-card-number">04</span>
-                <span class="workflow-step-badge action-badge" data-i18n="workflow.s4.badge">Clear Upfront Pricing</span>
-              </div>
-              <h3 class="workflow-card-title" data-i18n="workflow.s4.title">Tailored Representation</h3>
-              <p class="workflow-card-desc" data-i18n="workflow.s4.desc">Need hands-on help? We offer flexible assistance—from document notarization to on-the-ground support—with all fees agreed upfront.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Flexible Resolution Pathways Panel -->
-        <div class="workflow-pathways-panel">
-          <div class="pathways-header">
-            <span class="pathways-eyebrow" data-i18n="pathways.eyebrow">Resolution Pathways & Pricing Philosophy</span>
-            <h3 class="pathways-title" data-i18n="pathways.title">Transparent Options Built Around Your Needs</h3>
-          </div>
-          <div class="pathways-grid">
-            <div class="pathway-card">
-              <div class="pathway-icon free-path"><i data-lucide="heart-handshake"></i></div>
-              <h4 class="pathway-name" data-i18n="pathway.p1.name">1. Free Community Advice</h4>
-              <p class="pathway-desc" data-i18n="pathway.p1.desc">Basic questions & general guidance answered during the free call. Perfect if you can handle filings yourself.</p>
-              <div class="pathway-price" data-i18n="pathway.p1.price">€0 • Free Consultation</div>
-            </div>
-
-            <div class="pathway-card">
-              <div class="pathway-icon doc-path"><i data-lucide="file-check-2"></i></div>
-              <h4 class="pathway-name" data-i18n="pathway.p2.name">2. Document & Report Prep</h4>
-              <p class="pathway-desc" data-i18n="pathway.p2.desc">Legalized translations (Notary), NIF/NISS setups, business roadmaps, and custom compliance reports.</p>
-              <div class="pathway-price" data-i18n="pathway.p2.price">Fixed Transparent Fee</div>
-            </div>
-
-            <div class="pathway-card">
-              <div class="pathway-icon ground-path"><i data-lucide="user-check"></i></div>
-              <h4 class="pathway-name" data-i18n="pathway.p3.name">3. In-Person Ground Accompaniment</h4>
-              <p class="pathway-desc" data-i18n="pathway.p3.desc">In-person attendance for AIMA appointments, Bank visits, PT PMA corporate setups, or bilingual local field accompaniment.</p>
-              <div class="pathway-price" data-i18n="pathway.p3.price">€15 – €30 / hour or Fixed Package</div>
-            </div>
-          </div>
-          <p class="pathways-equity-note" data-i18n="pathways.note">
-            <i data-lucide="shield-check"></i> <span><strong>Purchasing Power Equity:</strong> We tailor our fees fairly—offering accessible rates for individual community members while providing enterprise-grade consulting for businesses.</span>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════
-         SECTION 4: TEAM SHOWCASE (3D Flip Cards)
-         ═══════════════════════════════════════════════════════════════ -->
-    <section id="team" class="section-team" aria-labelledby="team-heading">
-      <div class="section-container">
-        <span class="section-eyebrow" data-i18n="team.eyebrow">Our Team</span>
-        <h2 id="team-heading" class="section-title" data-i18n="team.title">The Collaborators Behind the Bilateral Bridge</h2>
-        <p class="section-subtitle" data-i18n="team.subtitle">A multidisciplinary team of bilingual professionals embedded in both nations.</p>
-
-        <!-- Floating Mouse Follower Badge for Team Cards (Desktop) -->
-        <div class="team-cursor-badge" id="team-cursor-badge" aria-hidden="true">
-          <div class="team-cursor-badge-content">
-            <i data-lucide="rotate-cw"></i>
-            <span data-i18n="team.flip.badge">Click to flip</span>
-          </div>
-        </div>
-
-        <div class="team-grid">
-          <!-- Card 1: Aditya Putra -->
-          <article class="team-flip-card" id="team-card-1" tabindex="0" role="button" aria-expanded="false" aria-label="View biography for Aditya Putra">
-            <div class="team-flip-card-inner">
-              <!-- Front Face (Left half of asset) -->
-              <div class="team-card-face team-card-front" style="background-image: url('assets/aditya.jpg');">
-                <div class="team-card-front-overlay">
-                  <span class="team-card-role" data-i18n="team.c1.role">FOUNDER</span>
-                  <h3 class="team-card-name">Aditya Putra</h3>
-                  <p class="team-card-title" data-i18n="team.c1.title">Business & Bilateral Relations Lead</p>
-                </div>
-                <div class="team-touch-badge">
-                  <i data-lucide="chevrons-right"></i>
-                  <span data-i18n="team.touch.cue">Swipe to flip</span>
-                </div>
-              </div>
-
-              <!-- Back Face (Right half of asset) -->
-              <div class="team-card-face team-card-back" style="background-image: url('assets/aditya.jpg');">
-                <div class="team-card-back-overlay">
-                  <div class="team-card-back-header">
-                    <span class="team-card-role" data-i18n="team.c1.role">FOUNDER</span>
-                    <h3 class="team-card-name">Aditya Putra</h3>
-                    <p class="team-card-title" data-i18n="team.c1.title">Business & Bilateral Relations Lead</p>
-                  </div>
-                  <p class="team-card-bio" data-i18n="team.c1.bio">9+ years residing in Portugal with 5 years of service in the Economic Section of the Embassy of the Republic of Indonesia in Lisbon. Specialist in diplomatic protocol, cross-border business setup, and administrative navigation.</p>
-                  <div class="team-card-back-footer">
-                    <div class="team-card-lang"><i data-lucide="languages"></i><span data-i18n="team.c1.lang">English & Indonesian</span></div>
-                    <div class="team-card-flip-hint"><i data-lucide="rotate-ccw"></i><span data-i18n="team.flip.back">Click to flip back</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: Mia Gomes -->
-          <article class="team-flip-card" id="team-card-2" tabindex="0" role="button" aria-expanded="false" aria-label="View biography for Mia Gomes">
-            <div class="team-flip-card-inner">
-              <!-- Front Face (Left half of asset) -->
-              <div class="team-card-face team-card-front" style="background-image: url('assets/mia.jpg');">
-                <div class="team-card-front-overlay">
-                  <span class="team-card-role" data-i18n="team.c4.role">TRANSLATION SPECIALIST</span>
-                  <h3 class="team-card-name">Mia Gomes</h3>
-                  <p class="team-card-title" data-i18n="team.c4.title">Legal & Notarized Translation Lead</p>
-                </div>
-                <div class="team-touch-badge">
-                  <i data-lucide="chevrons-right"></i>
-                  <span data-i18n="team.touch.cue">Swipe to flip</span>
-                </div>
-              </div>
-
-              <!-- Back Face (Right half of asset) -->
-              <div class="team-card-face team-card-back" style="background-image: url('assets/mia.jpg');">
-                <div class="team-card-back-overlay">
-                  <div class="team-card-back-header">
-                    <span class="team-card-role" data-i18n="team.c4.role">TRANSLATION SPECIALIST</span>
-                    <h3 class="team-card-name">Mia Gomes</h3>
-                    <p class="team-card-title" data-i18n="team.c4.title">Legal & Notarized Translation Lead</p>
-                  </div>
-                  <p class="team-card-bio" data-i18n="team.c4.bio">Native bilingual specialist (Portuguese-Portugal / Indonesian) recognized by the Embassy of Indonesia in Lisbon. Executes official legal, civil, and corporate translations, officially legalized through certified Portuguese Notaries (Notários). Jobs scheduled after pre-intake feasibility appraisal.</p>
-                  <div class="team-card-back-footer">
-                    <div class="team-card-lang"><i data-lucide="languages"></i><span data-i18n="team.c4.lang">Português & Indonesian</span></div>
-                    <div class="team-card-flip-hint"><i data-lucide="rotate-ccw"></i><span data-i18n="team.flip.back">Click to flip back</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: Joko Supriyanto -->
-          <article class="team-flip-card" id="team-card-3" tabindex="0" role="button" aria-expanded="false" aria-label="View biography for Joko Supriyanto">
-            <div class="team-flip-card-inner">
-              <!-- Front Face (Left half of asset) -->
-              <div class="team-card-face team-card-front" style="background-image: url('assets/joko.jpg');">
-                <div class="team-card-front-overlay">
-                  <span class="team-card-role" data-i18n="team.c2.role">Banking & Financial Compliance Lead</span>
-                  <h3 class="team-card-name">Joko Supriyanto</h3>
-                  <p class="team-card-title" data-i18n="team.c2.title">Banking & Financial Advisory Specialist</p>
-                </div>
-                <div class="team-touch-badge">
-                  <i data-lucide="chevrons-right"></i>
-                  <span data-i18n="team.touch.cue">Swipe to flip</span>
-                </div>
-              </div>
-
-              <!-- Back Face (Right half of asset) -->
-              <div class="team-card-face team-card-back" style="background-image: url('assets/joko.jpg');">
-                <div class="team-card-back-overlay">
-                  <div class="team-card-back-header">
-                    <span class="team-card-role" data-i18n="team.c2.role">Banking & Financial Compliance Lead</span>
-                    <h3 class="team-card-name">Joko Supriyanto</h3>
-                    <p class="team-card-title" data-i18n="team.c2.title">Banking & Financial Advisory Specialist</p>
-                  </div>
-                  <p class="team-card-bio" data-i18n="team.c2.bio">7+ years residing in Portugal with a Master of Science in Economics from ISEG Lisbon. Currently active in the European banking sector, bringing domain expertise in capital movements, cross-border financial flows, and compliance.</p>
-                  <div class="team-card-back-footer">
-                    <div class="team-card-lang"><i data-lucide="languages"></i><span data-i18n="team.c2.lang">English & Indonesian</span></div>
-                    <div class="team-card-flip-hint"><i data-lucide="rotate-ccw"></i><span data-i18n="team.flip.back">Click to flip back</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: Nabela Huwaida -->
-          <article class="team-flip-card" id="team-card-4" tabindex="0" role="button" aria-expanded="false" aria-label="View biography for Nabela Huwaida">
-            <div class="team-flip-card-inner">
-              <!-- Front Face (Left half of asset) -->
-              <div class="team-card-face team-card-front" style="background-image: url('assets/nabela.jpg');">
-                <div class="team-card-front-overlay">
-                  <span class="team-card-role" data-i18n="team.c3.role">Technology & AI Strategy Lead</span>
-                  <h3 class="team-card-name">Nabela Huwaida</h3>
-                  <p class="team-card-title" data-i18n="team.c3.title">Digital Transformation & Innovation Specialist</p>
-                </div>
-                <div class="team-touch-badge">
-                  <i data-lucide="chevrons-right"></i>
-                  <span data-i18n="team.touch.cue">Swipe to flip</span>
-                </div>
-              </div>
-
-              <!-- Back Face (Right half of asset) -->
-              <div class="team-card-face team-card-back" style="background-image: url('assets/nabela.jpg');">
-                <div class="team-card-back-overlay">
-                  <div class="team-card-back-header">
-                    <span class="team-card-role" data-i18n="team.c3.role">Technology & AI Strategy Lead</span>
-                    <h3 class="team-card-name">Nabela Huwaida</h3>
-                    <p class="team-card-title" data-i18n="team.c3.title">Digital Transformation & Innovation Specialist</p>
-                  </div>
-                  <p class="team-card-bio" data-i18n="team.c3.bio">M.Sc. in Strategic Marketing currently leading enterprise tech initiatives. Specializes in digital workflow adaptation, modern market expansion, and business AI adoption across cross-border operations.</p>
-                  <div class="team-card-back-footer">
-                    <div class="team-card-lang"><i data-lucide="languages"></i><span data-i18n="team.c3.lang">English & Indonesian</span></div>
-                    <div class="team-card-flip-hint"><i data-lucide="rotate-ccw"></i><span data-i18n="team.flip.back">Click to flip back</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════════════════════════════════════════════════════
-         SECTION 5: BILATERAL INSIGHTS & GUIDES (SEO Static Hub)
-         ═══════════════════════════════════════════════════════════════ -->
-    <!-- ═══════════════════════════════════════════════════════════════
-         SECTION 5: BILATERAL INSIGHTS & GUIDES (Compact Resource Hub)
-         ═══════════════════════════════════════════════════════════════ -->
-    <!-- Insights Section (Temporarily hidden for launch; preserved for future articles) -->
-    <section id="insights" class="insights-section compact" aria-labelledby="insights-title" style="display: none;">
-      <div class="section-container">
-        <div class="insights-header-compact">
-          <div>
-            <span class="section-eyebrow" data-i18n="insights.eyebrow">Knowledge Resource</span>
-            <h2 class="insights-title-compact" id="insights-title" data-i18n="insights.title">Guides & Bilateral Insights</h2>
-          </div>
-          <div class="insights-tabs-compact">
-            <button class="insight-tab-btn active" id="btn-pinned-articles" onclick="switchInsightTab('pinned')"><i data-lucide="pin"></i> Pinned Guides (4)</button>
-            <button class="insight-tab-btn" id="btn-latest-articles" onclick="switchInsightTab('latest')"><i data-lucide="clock"></i> Latest Articles (4)</button>
-            <a href="articles/index.html" class="insight-tab-btn" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="compass"></i> Explore All Articles <span style="color: var(--accent-luso); font-weight: 700;">↗</span></a>
-          </div>
-        </div>
-
-        <!-- Pinned Articles Container (4 Cards) -->
-        <div class="insights-compact-list active" id="insights-pinned-list">
-
-          <!-- 1. Featured Active Article (EN + PT) -->
-          <article class="insight-compact-row featured">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="file-badge"></i> Indonesia Visas <span style="margin-left: 6px; padding: 1px 6px; background: rgba(59, 130, 246, 0.2); border-radius: 8px; font-weight: 700; color: #60a5fa; font-size: 0.7rem;">EN • PT</span></span>
-              <h3 class="insight-row-title">
-                <a href="/articles/indonesia-visa-guide-2026.html">Navigating Indonesian Visas: B211A, Investor KITAS & PT PMA Guide (2026)</a>
-              </h3>
-              <p class="insight-row-desc">Practical legal & administrative roadmap for Portuguese entrepreneurs, investors, and company directors.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Aug 6, 2026 • 6 min read</span>
-              <a href="/articles/indonesia-visa-guide-2026.html" class="insight-row-btn">Read <i data-lucide="arrow-right"></i></a>
-            </div>
-          </article>
-
-          <!-- 2. PT PMA Legal Setup (EN + PT) -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="building-2"></i> PT PMA Setup <span style="margin-left: 6px; padding: 1px 6px; background: rgba(59, 130, 246, 0.2); border-radius: 8px; font-weight: 700; color: #60a5fa; font-size: 0.7rem;">EN • PT</span></span>
-              <h3 class="insight-row-title">
-                <a href="/articles/pt-pma-indonesia-setup.html">Setting Up a PT PMA in Indonesia: Foreign Direct Investment & Legal Setup</a>
-              </h3>
-              <p class="insight-row-desc">Step-by-step foreign direct investment advisory, minimum capital rules, BKPM compliance, and corporate legal structuring for European companies.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Pinned • 8 min read</span>
-              <a href="/articles/pt-pma-indonesia-setup.html" class="insight-row-btn">Read <i data-lucide="arrow-right"></i></a>
-            </div>
-          </article>
-
-          <!-- 3. NIF, NISS & AIMA Portugal (EN + ID) -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="file-text"></i> Portugal Bureaucracy <span style="margin-left: 6px; padding: 1px 6px; background: rgba(245, 158, 11, 0.2); border-radius: 8px; font-weight: 700; color: #f59e0b; font-size: 0.7rem;">EN • ID</span></span>
-              <h3 class="insight-row-title">
-                <a href="/articles/nif-niss-aima-portugal-guide.html">NIF, NISS & AIMA Residence Registration in Portugal: Guide for Indonesians</a>
-              </h3>
-              <p class="insight-row-desc">Step-by-step breakdown of obtaining fiscal representation, social security, and residence scheduling for Indonesian expats in Portugal.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Pinned • 5 min read</span>
-              <a href="/articles/nif-niss-aima-portugal-guide.html" class="insight-row-btn">Read <i data-lucide="arrow-right"></i></a>
-            </div>
-          </article>
-
-          <!-- 4. Sworn Translation & Notary (EN + ID) -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="languages"></i> Notary & Translation <span style="margin-left: 6px; padding: 1px 6px; background: rgba(245, 158, 11, 0.2); border-radius: 8px; font-weight: 700; color: #f59e0b; font-size: 0.7rem;">EN • ID</span></span>
-              <h3 class="insight-row-title">
-                <a href="/articles/sworn-translation-notary-guide.html">Certified Sworn Translation & Notary Legalization (ID ↔ PT Document Roadmap)</a>
-              </h3>
-              <p class="insight-row-desc">Embassy-recognized translation procedures, Cartório notarization, civil document legalization, and Apostille guidance for Indonesian nationals.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Pinned • 4 min read</span>
-              <a href="/articles/sworn-translation-notary-guide.html" class="insight-row-btn">Read <i data-lucide="arrow-right"></i></a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Latest Articles Container (4 Cards, hidden by default) -->
-        <div class="insights-compact-list" id="insights-latest-list" style="display: none;">
-
-          <!-- 5. Product Sourcing -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="boxes"></i> Product Sourcing</span>
-              <h3 class="insight-row-title">Product Sourcing in Indonesia: How Portuguese Buyers Find Vetted Manufacturers</h3>
-              <p class="insight-row-desc">Vetting Indonesian furniture, handicrafts, textiles, and agricultural exporters safely.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Jul 28, 2026 • 5 min read</span>
-              <span class="insight-row-btn disabled">Read Article</span>
-            </div>
-          </article>
-
-          <!-- 6. Banking Portugal -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="wallet"></i> Banking Portugal</span>
-              <h3 class="insight-row-title">Opening a Bank Account in Portugal: Requirements & Non-Resident Verification</h3>
-              <p class="insight-row-desc">Compliance documentation, proof of income, and smooth bank onboarding for foreign nationals.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Jul 20, 2026 • 4 min read</span>
-              <span class="insight-row-btn disabled">Read Article</span>
-            </div>
-          </article>
-
-          <!-- 7. Export-Import Customs -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="ship"></i> Export-Import</span>
-              <h3 class="insight-row-title">Exporting Goods to Indonesia: Customs Regulations, Tariffs, & SNI Certification</h3>
-              <p class="insight-row-desc">Essential trade compliance rules for Portuguese exporters entering the Southeast Asian consumer market.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Jul 12, 2026 • 7 min read</span>
-              <span class="insight-row-btn disabled">Read Article</span>
-            </div>
-          </article>
-
-          <!-- 8. Student & Housing Orientation -->
-          <article class="insight-compact-row">
-            <div class="insight-row-left">
-              <span class="insight-tag-mini"><i data-lucide="home"></i> Housing & Relocation</span>
-              <h3 class="insight-row-title">Student & Family Housing Orientation in Lisbon, Porto, & Coimbra</h3>
-              <p class="insight-row-desc">Avoiding rental scams, understanding lease contracts (*Contrato de Arrendamento*), and deposit protection.</p>
-            </div>
-            <div class="insight-row-right">
-              <span class="insight-row-meta">Jul 02, 2026 • 5 min read</span>
-              <span class="insight-row-btn disabled">Read Article</span>
-            </div>
-          </article>
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 5: MINIMALIST BUSINESS FOOTER
-       ═══════════════════════════════════════════════════════════════ -->
-  <footer id="footer" class="site-footer" aria-label="Site footer">
-    <div class="footer-container">
-      <div class="footer-brand">
-        <h2 class="footer-logo">LUSONUSA</h2>
-        <p class="footer-tagline" data-i18n="footer.tagline">Bilateral Advisory & Cross-Border Consulting</p>
-        <p class="footer-locations">Portugal • Indonesia</p>
-        <p class="footer-entity" data-i18n="footer.entity">Operating as PT Wollusca Sukses Bersama (Purwokerto, Jawa Tengah)</p>
-      </div>
-
-      <div class="footer-divider" aria-hidden="true"></div>
-
-      <div class="footer-contact">
-        <h3 class="footer-contact-title" data-i18n="footer.contact.title">Get in Touch</h3>
-        <p class="footer-contact-sub" data-i18n="footer.contact.sub">Direct Assistance & Consultations</p>
-
-        <a class="footer-wa-btn" id="footer-wa-btn" href="https://wa.me/351930534440?text=Hello%20LUSONUSA%2C%20I%20would%20like%20to%20schedule%20a%20consultation." target="_blank" rel="noopener noreferrer" aria-label="Start a WhatsApp consultation">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          <!-- Cable in the 25 de Abril ratio; js/cable.js leans the main span toward the active side (idea 1). -->
+          <svg class="cable" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+            <path class="cable-line" d="M2 96 L250 14 Q500 170 750 14 L998 96"/>
+            <path class="cable-towers" d="M250 14 V100 M750 14 V100"/>
           </svg>
-          <span data-i18n="footer.wa.btn">Direct WhatsApp Consultation</span>
-        </a>
+          <span class="sun" aria-hidden="true" hidden></span>
+        </div>
 
-        <p class="footer-email">Email: <a href="mailto:contact@lusonusa.agency">contact@lusonusa.agency</a></p>
+        <!-- Side switch: labelled tabs, so it is obvious there are two sides (phones only). -->
+        <div class="side-tabs" role="group" aria-label="Choose a side" data-i18n-attr="aria-label:side.tabs">
+          <button type="button" data-side-tab="luso" aria-pressed="false" aria-controls="card-luso"><span class="route" data-i18n="side.luso.route">PT → ID</span> LUSO</button>
+          <button type="button" data-side-tab="nusa" aria-pressed="false" aria-controls="card-nusa"><span class="route" data-i18n="side.nusa.route">ID → PT</span> NUSA</button>
+        </div>
+
+        <div class="track" data-track>
+          <article class="side side-luso" id="card-luso" data-side-card="luso" aria-labelledby="luso-title">
+            <p class="side-route"><span data-i18n="side.luso.route">PT → ID</span> · LUSO</p>
+            <h2 class="side-title" id="luso-title"><span class="who" data-i18n="side.luso.who">Portuguese companies</span> <span class="to" data-i18n="side.luso.to">going to Indonesia</span></h2>
+            <ul class="svc-list">
+              <li><a class="svc" data-svc="luso.2" href="https://wa.me/351930534440"><span data-i18n="svc.luso.2">Company Setup in Indonesia (PT PMA) &amp; Taxes</span></a></li>
+              <li><a class="svc" data-svc="luso.3" href="https://wa.me/351930534440"><span data-i18n="svc.luso.3">Company Verification &amp; Fraud Prevention</span></a></li>
+              <li><a class="svc" data-svc="luso.1" href="https://wa.me/351930534440"><span data-i18n="svc.luso.1">Product Sourcing from Indonesia</span></a></li>
+              <li><a class="svc" data-svc="luso.4" href="https://wa.me/351930534440"><span data-i18n="svc.luso.4">Export-Import &amp; Trade Compliance</span></a></li>
+              <li><a class="svc" data-svc="luso.5" href="https://wa.me/351930534440"><span data-i18n="svc.luso.5">Indonesia Visa &amp; KITAS Advisory</span></a></li>
+            </ul>
+          </article>
+
+          <article class="side side-nusa" id="card-nusa" data-side-card="nusa" aria-labelledby="nusa-title">
+            <p class="side-route"><span data-i18n="side.nusa.route">ID → PT</span> · NUSA</p>
+            <h2 class="side-title" id="nusa-title"><span class="who" data-i18n="side.nusa.who">Indonesians</span> <span class="to" data-i18n="side.nusa.to">moving to Portugal</span></h2>
+            <ul class="svc-list">
+              <li><a class="svc" data-svc="nusa.1" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.1">Bureaucracy &amp; AIMA (NIF, NISS, Bank)</span></a></li>
+              <li><a class="svc" data-svc="nusa.2" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.2">Business &amp; Legal Documents</span></a></li>
+              <li><a class="svc" data-svc="nusa.3" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.3">Students &amp; Accommodation Search</span></a></li>
+              <li><a class="svc" data-svc="nusa.4" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.4">Local Guide &amp; Travel Suggestions</span></a></li>
+              <li><a class="svc" data-svc="nusa.5" href="https://wa.me/351930534440"><span data-i18n="svc.nusa.5">Rental Cars &amp; Hotel Logistics</span></a></li>
+            </ul>
+          </article>
+        </div>
+        <p class="swipe-hint" aria-hidden="true"><span data-i18n="swipe.hint">Swipe for the other side</span> <span class="swipe-arrow">→</span></p>
       </div>
 
-      <div class="footer-divider" aria-hidden="true"></div>
-
-      <div class="footer-meta">
-        <p data-i18n="footer.hours">Service Hours: Mon – Fri | 10:00 – 16:00 WET (Portugal) / 16:00 – 22:00 WIB (Indonesia)</p>
-        <p data-i18n="footer.consult">Consultations conducted in English & Indonesian.</p>
-        <p data-i18n="footer.legal">Legal & sworn administrative services executed via certified native Portuguese specialists.</p>
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2026 LUSONUSA. All rights reserved.</p>
+      <!-- Action bar: pinned to the bottom of the screen on phones, inline on larger screens. -->
+      <div class="action-bar" id="contact">
+        <p class="status" data-open="" role="status"><span class="status-dot" aria-hidden="true"></span><span class="status-text" data-i18n="status.unknown">Mon–Fri, 10:00–16:00 Lisbon time</span></p>
+        <div class="action-row">
+          <a class="btn btn-primary btn-wa" data-wa href="https://wa.me/351930534440">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            <span data-wa-label>Message us on WhatsApp</span>
+          </a>
+          <a class="btn btn-quiet btn-more" href="#process" data-i18n="hero.more">How we work</a>
+        </div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="articles/articles-data.js"></script>
-  <script src="articles/articles-renderer.js"></script>
-  <script src="app.js"></script>
+  <!-- ═══ HOW WE WORK (idea 5, content only; the cable-as-spine look comes in the design pass) ═══ -->
+  <section class="process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 class="section-title" id="process-title" data-i18n="steps.title">How we work</h2>
+      <ol class="steps">
+        <li class="step"><span class="step-badge" data-i18n="workflow.s1.badge">100% Free &amp; Open</span><h3 data-i18n="workflow.s1.title">Tell Us Your Challenge</h3><p data-i18n="workflow.s1.desc">Send a quick WhatsApp message detailing your goals. No fees, no obligations—just a friendly team ready to listen.</p></li>
+        <li class="step"><span class="step-badge" data-i18n="workflow.s2.badge">1–2 Days Research</span><h3 data-i18n="workflow.s2.title">We Prepare Your Options</h3><p data-i18n="workflow.s2.desc">Before we talk, our team takes 1–2 days to analyze legal rules and prepare concrete, actionable steps for your case.</p></li>
+        <li class="step"><span class="step-badge" data-i18n="workflow.s3.badge">Complimentary 1-on-1</span><h3 data-i18n="workflow.s3.title">Initial Strategic Call</h3><p data-i18n="workflow.s3.desc">A focused 1-on-1 consultation to explore your roadmap. Simple cases receive step-by-step guidance completely free.</p></li>
+        <li class="step"><span class="step-badge" data-i18n="workflow.s4.badge">Clear Upfront Pricing</span><h3 data-i18n="workflow.s4.title">Tailored Representation</h3><p data-i18n="workflow.s4.desc">Need hands-on help? We offer flexible assistance—from document notarization to on-the-ground support—with all fees agreed upfront.</p></li>
+      </ol>
+
+      <h2 class="section-title" data-i18n="prices.title">What it costs</h2>
+      <ul class="prices">
+        <li class="price"><b data-i18n="pathway.p1.price">€0 • Free Consultation</b><h3 data-i18n="pathway.p1.name">Free Community Advice</h3><p data-i18n="pathway.p1.desc">Basic questions &amp; general guidance answered during the free call. Perfect if you can handle filings yourself.</p></li>
+        <li class="price"><b data-i18n="pathway.p2.price">Fixed Transparent Fee</b><h3 data-i18n="pathway.p2.name">Document &amp; Report Prep</h3><p data-i18n="pathway.p2.desc">Notarised documents, NIF/NISS setups, business roadmaps, and custom compliance reports.</p></li>
+        <li class="price"><b data-i18n="pathway.p3.price">€15 – €30 / hour or Fixed Package</b><h3 data-i18n="pathway.p3.name">In-Person Ground Accompaniment</h3><p data-i18n="pathway.p3.desc">In-person attendance for AIMA appointments, Bank visits, PT PMA corporate setups, or bilingual local field accompaniment.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ BEFORE YOU MESSAGE: short answers to the doubts that stop people writing (facts from the live site only) ═══ -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="section-title" id="faq-title" data-i18n="faq.title">Before you message</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary data-i18n="faq.q1">Is the first conversation free?</summary><p data-i18n="faq.a1">Yes. Send a WhatsApp message with your situation. No fees, no obligation, and simple cases get step-by-step guidance for free.</p></details>
+        <details class="faq-item"><summary data-i18n="faq.q2">Which languages do you speak?</summary><p data-i18n="faq.a2">Consultations are in English and Indonesian. Portuguese paperwork and notary work go through native Portuguese specialists.</p></details>
+        <details class="faq-item"><summary data-i18n="faq.q3">When do you reply?</summary><p data-i18n="faq.a3">Mon–Fri, 10:00–16:00 Lisbon time, with a break 12:30–13:30. Before a call we take 1–2 days to research your case.</p></details>
+        <details class="faq-item"><summary data-i18n="faq.q4">Who are you, legally?</summary><p data-i18n="faq.a4">LUSONUSA operates as PT Wollusca Sukses Bersama, a company registered in Purwokerto, Central Java.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TEAM: photos from the live site (/assets). Bios behind "Read more" to keep the phone page short. ═══ -->
+  <section class="team" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <h2 class="section-title" id="team-title" data-i18n="team.title">The people at the desk</h2>
+      <ul class="people">
+        <li class="person">
+          <img class="person-photo" src="assets/aditya.jpg" alt="" width="72" height="72" loading="lazy">
+          <div class="person-text">
+            <h3 class="person-name">Aditya Putra</h3>
+            <p class="person-role" data-i18n="team.c1.role">Founder</p>
+            <p class="person-title" data-i18n="team.c1.title">Business &amp; Bilateral Relations Lead</p>
+            <details class="person-more"><summary data-i18n="team.more">Read more</summary><p data-i18n="team.c1.bio">9+ years residing in Portugal with 5 years of service in the Economic Section of the Embassy of the Republic of Indonesia in Lisbon. Specialist in diplomatic protocol, cross-border business setup, and administrative navigation.</p></details>
+          </div>
+        </li>
+        <li class="person">
+          <img class="person-photo" src="assets/mia.jpg" alt="" width="72" height="72" loading="lazy">
+          <div class="person-text">
+            <h3 class="person-name">Mia Gomes</h3>
+            <p class="person-role" data-i18n="team.c2.role">Documents &amp; Language</p>
+            <p class="person-title" data-i18n="team.c2.title">Official Documents &amp; Notary Liaison</p>
+            <details class="person-more"><summary data-i18n="team.more">Read more</summary><p data-i18n="team.c2.bio">Native bilingual (Portuguese-Portugal / Indonesian), recognised by the Embassy of Indonesia in Lisbon. Prepares legal, civil and company documents and takes them through Portuguese notaries (Notários), so they are accepted on both sides. Each job is scheduled after a quick feasibility check.</p></details>
+          </div>
+        </li>
+        <li class="person">
+          <img class="person-photo" src="assets/joko.jpg" alt="" width="72" height="72" loading="lazy">
+          <div class="person-text">
+            <h3 class="person-name">Joko Supriyanto</h3>
+            <p class="person-role" data-i18n="team.c3.role">Banking &amp; Business Consulting</p>
+            <p class="person-title" data-i18n="team.c3.title">Banking &amp; Financial Advisory Specialist</p>
+            <details class="person-more"><summary data-i18n="team.more">Read more</summary><p data-i18n="team.c3.bio">7+ years residing in Portugal with a Master of Science in Economics from ISEG Lisbon. Currently active in the European banking sector, bringing domain expertise in capital movements, cross-border financial flows, and compliance.</p></details>
+          </div>
+        </li>
+        <li class="person">
+          <img class="person-photo" src="assets/nabela.jpg" alt="" width="72" height="72" loading="lazy">
+          <div class="person-text">
+            <h3 class="person-name">Nabela Huwaida</h3>
+            <p class="person-role" data-i18n="team.c4.role">Technology &amp; AI Strategy</p>
+            <p class="person-title" data-i18n="team.c4.title">Digital Transformation &amp; Innovation Specialist</p>
+            <details class="person-more"><summary data-i18n="team.more">Read more</summary><p data-i18n="team.c4.bio">M.Sc. in Strategic Marketing currently leading enterprise tech initiatives. Specializes in digital workflow adaptation, modern market expansion, and business AI adoption across cross-border operations.</p></details>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ GUIDES: rendered from guides/guides.js, which the build writes with only the guides that pass the riset-hub gate. ═══ -->
+  <section class="guides" id="guides" aria-labelledby="guides-title">
+    <div class="wrap">
+      <h2 class="section-title" id="guides-title" data-i18n="guides.title">Guides</h2>
+      <ul class="guide-list" data-guides></ul>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ FOOTER: navy ground, so the white logo (brand rule: never blue letters on dark). Hours text follows js/config.js. ═══ -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/brand/lusonusa-logo-full-white.svg" alt="LUSONUSA" width="260" height="80" loading="lazy">
+      <p data-i18n="footer.tagline">Advisory between Portugal and Indonesia</p>
+    </div>
+    <div class="footer-contact">
+      <a class="btn btn-on-navy" data-wa-footer href="https://wa.me/351930534440">WhatsApp</a>
+      <p data-i18n="footer.hours">Mon–Fri, 10:00–16:00 Lisbon time · break 12:30–13:30</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#team" data-i18n="nav.team">Team</a>
+      <a href="#guides" data-i18n="nav.guides">Guides</a>
+    </nav>
+    <div class="footer-lang lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      <button type="button" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+    <p class="footer-legal"><span data-i18n="footer.entity">Operating as PT Wollusca Sukses Bersama (Purwokerto, Central Java)</span> · © <span data-year>2026</span> LUSONUSA</p>
+  </div>
+</footer>
+
 </body>
 </html>

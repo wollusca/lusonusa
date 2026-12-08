@@ -1,0 +1,45 @@
+{
+  "slug": "indonesia-visa-guide-2026",
+  "riset": "indonesia-visa-guide-2026",
+  "lang": "en",
+  "type": "pick",
+  "category": "Visas & stay permits",
+  "title": "Which Indonesian visa or stay permit do you need?",
+  "description": "Visiting, investing or working in Indonesia: find the visa or stay permit for your case, and what it lets you do.",
+  "author": "aditya",
+  "answer": {
+    "question": "Why are you going?",
+    "default": 2,
+    "cases": [
+      { "label": "Holiday or family", "result": "A visit visa",
+        "lines": ["For holidays and family visits.", "No paid work in Indonesia."], "claim": "V01",
+        "cta": { "label": "Ask about my visit visa", "message": "Hello LUSONUSA! I'd like help with an Indonesian visit visa." } },
+      { "label": "Meetings or a business trip", "result": "A visit visa for business",
+        "lines": ["For meetings and looking at the market.", "No paid work in Indonesia."], "claim": "V02",
+        "cta": { "label": "Ask about my business trip", "message": "Hello LUSONUSA! I'd like help with a visa for a business trip to Indonesia." } },
+      { "label": "I own shares in a PT PMA", "result": "An investor stay permit (KITAS)",
+        "lines": ["If your shares meet the minimum for this permit. We check this first.", "Up to 2 years at a time.", "After 2 years in a row you can change to permanent stay.", "Working as director usually needs a work permit too. We check your case."], "claim": "V04",
+        "cta": { "label": "Ask about my investor permit", "message": "Hello LUSONUSA! I own shares in a PT PMA and need an investor stay permit." } },
+      { "label": "A company hires me", "result": "A work stay permit",
+        "lines": ["Your employer first needs an approved foreign-worker plan (RPTKA).", "Then they sponsor your stay permit."], "claim": "V17",
+        "cta": { "label": "Ask about my work permit", "message": "Hello LUSONUSA! A company in Indonesia wants to hire me. Can you help with the permit?" } }
+    ]
+  },
+  "details": [
+    { "q": "Can I be the director on an investor permit?", "p": [
+      "Usually not on that permit alone. A foreigner who works as director normally needs a work permit, and the company an approved foreign-worker plan (RPTKA). We check your case."
+    ] },
+    { "q": "How do I apply?", "p": [
+      "The e-visa is filed on the Directorate General of Immigration's online portal and sent by email, so you don't need to visit the embassy in Lisbon."
+    ] },
+    { "q": "Can my family come with me?", "p": [
+      "A spouse and children of a stay-permit holder can get a dependent stay permit. We check which one fits your case."
+    ] },
+    { "q": "What are my duties once I'm there?", "p": [
+      "Report any change of address to the local immigration office.",
+      "Don't work without a work permit.",
+      "Staying past your permit (up to 60 days) means a charge. More than 60 days means removal and an entry ban."
+    ] }
+  ],
+  "cta": { "label": "Ask about my investor permit", "message": "Hello LUSONUSA! I own shares in a PT PMA and need an investor stay permit." }
+}

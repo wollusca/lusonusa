@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun on the bridge</title>
-<link rel="stylesheet" href="../site/css/tokens.css">
+<link rel="stylesheet" href="../css/tokens.css">
 <style>
   /* Lo-fi review page. Each phone is the real site/index.html; the sun is injected on load.
      Sun positions are real: sunrise/sunset are calculated for Lisbon and Jakarta by site/js/sun.js. */
@@ -44,9 +44,9 @@
 <div class="phones" id="phones"></div>
 
 <script type="module">
-import { PLACES } from '../site/js/config.js';
-import { skyPhase, subsolarLongitude } from '../site/js/sun.js';
-import { zonedInstant, partsIn, clock } from '../site/js/hours.js';
+import { PLACES } from '../js/config.js';
+import { skyPhase, subsolarLongitude } from '../js/sun.js';
+import { zonedInstant, partsIn, clock } from '../js/hours.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (doc, tag, attrs = {}) => { const e = doc.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
@@ -188,7 +188,7 @@ setInterval(() => { if (minute === null && !playing) draw(); }, 30e3);
 const wrap = document.getElementById('phones');
 FRAMES.forEach((f, i) => {
   const fig = document.createElement('figure');
-  fig.innerHTML = `<figcaption><b>${f.title}</b><span>${f.note}</span></figcaption><iframe title="${f.title}" src="../site/index.html?lang=en&sun=${i}"></iframe>`;
+  fig.innerHTML = `<figcaption><b>${f.title}</b><span>${f.note}</span></figcaption><iframe title="${f.title}" src="../index.html?lang=en&sun=${i}"></iframe>`;
   wrap.append(fig);
   const frame = fig.querySelector('iframe');
   frame.addEventListener('load', () => {

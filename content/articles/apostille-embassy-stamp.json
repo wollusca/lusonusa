@@ -1,0 +1,22 @@
+{
+  "slug": "apostille-embassy-stamp",
+  "fixture": true,
+  "riset": null,
+  "lang": "en",
+  "type": "verdict",
+  "category": "Quick answer · Documents",
+  "title": "Do Indonesian documents still need the embassy stamp for Portugal?",
+  "description": "No: an Apostille from Indonesia takes the place of the embassy stamp. What it covers, and what you still need.",
+  "author": "aditya",
+  "answer": {
+    "word": "No.",
+    "line": "An Apostille takes the place of the embassy stamp.",
+    "conditions": ["It is an Indonesian public document", "It has an Apostille from Indonesia"],
+    "but": ["You still need a certified Portuguese translation"]
+  },
+  "details": [
+    { "q": "Since when?", "p": ["Indonesia joined the Hague Apostille Convention in 2021. Portugal was already a member."] },
+    { "q": "What next?", "p": ["Translate the document into European Portuguese and have the translation certified."] }
+  ],
+  "cta": { "label": "Check my documents", "message": "Hello LUSONUSA! Can you check what my documents need for Portugal?" }
+}

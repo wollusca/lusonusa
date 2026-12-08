@@ -1,4 +1,4 @@
-// Testing tool, loaded only with ?time in the URL (e.g. /site/?time or /site/?time=13:00&date=06-22).
+// Testing tool, loaded only with ?time in the URL (e.g. /?time or /?time=13:00&date=06-22).
 // A compact bar pinned to the top of the screen: drag the slider to set Lisbon time, Play runs a whole day.
 // It drives the real page through LUSONUSA.setTime, so the clocks, status, sun and night mode all follow.
 

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer blocks</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  /* Direction B, with the short-answer block chosen by what the article is for.
+     Five block types; each article declares one (answer: steps | pick | numbers | compare | verdict).
+     Content uses riset-hub's fixed wording (4 Dec 2026). None of these articles has passed the gate yet. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  body { font: 400 15px/1.45 var(--f); color: var(--ink); background: #F4F6FB; padding: var(--s5) var(--s4) var(--s8); }
+  .lab-head { max-width: 1240px; margin: 0 auto var(--s5); }
+  .lab-head h1 { font-size: 28px; letter-spacing: -.02em; }
+  .lab-head > p { color: var(--muted); max-width: 70ch; margin-top: var(--s2); }
+
+  /* the rule: question → block */
+  .map { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s2); margin-top: var(--s4); }
+  .map button { text-align: left; padding: var(--s3); border: 1px solid var(--rule); border-radius: var(--r-md); background: #fff; transition: border-color var(--dur), background var(--dur); }
+  .map button:hover { border-color: var(--cobalt); }
+  .map button[aria-pressed="true"] { border-color: var(--cobalt); background: var(--wash); }
+  .map q { display: block; font-weight: 700; font-size: 15px; quotes: "“" "”"; }
+  .map span { display: block; font: 500 12px/1.3 var(--m); letter-spacing: .04em; text-transform: uppercase; color: var(--cobalt); margin-top: 6px; }
+  .map small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .row { display: flex; gap: var(--s5); justify-content: center; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; }
+  .opt { width: 375px; max-width: 100%; }
+  .opt > h2 { font-size: 19px; letter-spacing: -.01em; }
+  .opt > p { color: var(--muted); margin: var(--s1) 0 var(--s3); font-size: 14px; min-height: 60px; }
+  .phone { position: relative; height: 760px; border: 1px solid #C9D2E8; border-radius: 28px; background: #fff; overflow: hidden; }
+  .screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; font-size: var(--t-body); line-height: 1.55; scrollbar-width: none; }
+  .screen::-webkit-scrollbar { display: none; }
+  @media (max-width: 820px) {
+    .map { grid-template-columns: 1fr; }
+    .map small { display: none; }
+    .map button { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); min-height: 48px; }
+    .map span { margin: 0; flex: none; }
+    .opt:not([data-show]) { display: none; }
+    .opt > p { min-height: 0; }
+  }
+
+  /* ── B shell (same as article-ideas.html B) ── */
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--s4); background: #fff; border-bottom: 1px solid var(--rule); }
+  .bar img { width: 112px; }
+  .bar span { font: 500 12px/1 var(--m); letter-spacing: .08em; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; }
+  .label { font: 500 13px/1.3 var(--m); letter-spacing: .06em; text-transform: uppercase; }
+  .top { background: var(--cobalt); color: #fff; padding: var(--s5) var(--s4) var(--s6); }
+  .top .label { opacity: .8; }
+  .top h1 { font-size: 29px; line-height: 1.1; letter-spacing: -.025em; font-weight: 800; margin: var(--s2) 0 var(--s4); text-wrap: balance; }
+  .stamp { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 100px; font-size: 14px; font-weight: 600; }
+  .stamp svg { width: 18px; height: 18px; }
+  .stamp.pending { border-style: dashed; border-color: var(--gold); color: #FFE7A6; }
+  .answer { margin: calc(-1 * var(--s5)) var(--s4) 0; padding: var(--s4); background: #fff; border-radius: var(--r-md); box-shadow: var(--lift); position: relative; }
+  .answer > h2 { font: 600 13px var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s3); }
+  .block { padding: var(--s6) var(--s4) 0; }
+  .block > h2 { font-size: 22px; letter-spacing: -.015em; margin-bottom: var(--s1); }
+  .block > p { color: var(--muted); font-size: 15px; margin-bottom: var(--s3); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 56px; font-weight: 600; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 400 24px/1 var(--f); color: var(--cobalt); transition: transform var(--dur); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding-bottom: var(--s4); font-size: 16px; }
+  .proof { margin: var(--s6) var(--s4) var(--s4); padding: var(--s4); border-radius: var(--r-md); background: var(--wash); }
+  .proof h3 { font-size: 16px; }
+  .proof ul { margin-top: var(--s3); display: grid; gap: var(--s2); font-size: 14px; }
+  .proof li { display: flex; justify-content: space-between; gap: var(--s3); }
+  .src-law { font: 500 12px/1 var(--m); padding: 4px 6px; border-radius: 4px; background: #fff; color: var(--navy); white-space: nowrap; align-self: start; }
+  .wa { position: sticky; bottom: 0; z-index: 5; padding: var(--s3) var(--s4) var(--s4); background: linear-gradient(transparent, #fff 30%); }
+  .wa a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 var(--s4); border-radius: var(--r-md); background: var(--cobalt); color: #fff; font-weight: 650; text-decoration: none; text-align: center; transition: background var(--dur); }
+  .wa a:hover { background: var(--navy); }
+  /* a law tag on a single claim */
+  .law { display: inline-flex; align-items: center; gap: 4px; font: 500 11px/1.2 var(--m); color: var(--ok); }
+  .law.wait { color: var(--off); }
+
+  /* ① STEPS — "How do I…?" */
+  .steps li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s3); padding: var(--s2) 0; }
+  .steps b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--gold); font: 600 14px var(--m); }
+  .steps span { font-weight: 600; line-height: 1.35; padding-top: 4px; }
+  .steps small { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
+  .check li { margin-bottom: var(--s2); }
+  .check label { display: grid; grid-template-columns: 28px 1fr; gap: var(--s3); align-items: start; padding: var(--s3); border: 1px solid var(--rule); border-radius: var(--r-md); cursor: pointer; transition: border-color var(--dur), background var(--dur); }
+  .check input { appearance: none; width: 24px; height: 24px; border: 2px solid var(--rule-strong); border-radius: 6px; margin-top: 1px; display: grid; place-items: center; transition: background var(--dur), border-color var(--dur); }
+  .check input:checked { background: var(--cobalt); border-color: var(--cobalt); }
+  .check input:checked::after { content: ""; width: 10px; height: 6px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+  .check label:has(input:checked) { border-color: var(--cobalt); background: var(--wash); }
+  .check small { display: block; color: var(--muted); font-size: 14px; }
+  .count { font: 600 14px var(--m); color: var(--cobalt); margin-top: var(--s2); }
+
+  /* ② PICK — "Which one is for me?" */
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chips button { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: 100px; font-size: 15px; font-weight: 600; transition: background var(--dur), color var(--dur), border-color var(--dur); }
+  .chips button:hover { border-color: var(--cobalt); }
+  .chips button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .fit { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px dashed var(--rule-strong); }
+  .fit .you { font: 500 12px var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--gold); filter: brightness(.75); }
+  .fit h3 { font-size: 22px; letter-spacing: -.015em; line-height: 1.2; margin: 4px 0 var(--s2); }
+  .fit ul { display: grid; gap: var(--s2); }
+  .fit li { display: grid; grid-template-columns: 18px 1fr; gap: var(--s2); font-size: 16px; }
+  .fit li::before { content: "→"; color: var(--cobalt); font-weight: 700; }
+  .fit .meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); margin-top: var(--s3); }
+
+  /* ③ NUMBERS — "What does it take?" */
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: var(--r-md); overflow: hidden; }
+  .nums li { background: #fff; padding: var(--s3); display: flex; flex-direction: column; gap: 2px; }
+  .nums li.wide { grid-column: 1 / -1; }
+  .nums strong { font-size: 30px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--cobalt); }
+  .nums strong sub { font-size: 15px; letter-spacing: 0; vertical-align: baseline; font-weight: 700; margin-left: 2px; }
+  .nums span { font-size: 14px; line-height: 1.35; font-weight: 600; }
+  .nums .law { margin-top: auto; padding-top: 6px; }
+  .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: var(--s3); }
+  .tiers li { padding: var(--s2) 6px; border-radius: var(--r-sm); background: var(--wash); font-size: 12px; line-height: 1.3; }
+  .tiers li b { display: block; font-size: 13px; }
+  .tiers li:nth-child(4) { background: var(--navy); color: #fff; }
+  .tiers li:nth-child(3) { background: #C8D4F2; }
+
+  /* ④ COMPARE — "What's the difference?" */
+  .order { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-bottom: var(--s3); position: relative; }
+  .order::before { content: ""; position: absolute; top: 19px; left: 16%; right: 16%; height: 2px; background: var(--gold); }
+  .order li { position: relative; }
+  .order b { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto 4px; border-radius: 50%; background: var(--cobalt); color: #fff; font: 700 13px var(--m); }
+  .order span { font: 500 11px var(--m); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; table-layout: fixed; }
+  .cmp th[scope="row"] { text-align: left; font: 500 11px var(--m); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: var(--s3) 0 4px; }
+  .cmp td { padding: 0 6px var(--s3) 0; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .cmp tr.h td { font-weight: 700; border: 0; padding-bottom: 0; }
+
+  /* ⑤ VERDICT — "Can I…? / Do I…?" */
+  .verdict { display: flex; align-items: baseline; gap: var(--s3); }
+  .verdict strong { font-size: 64px; line-height: .9; letter-spacing: -.05em; font-weight: 800; color: var(--cobalt); }
+  .verdict p { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .cond { margin-top: var(--s4); display: grid; gap: var(--s2); }
+  .cond li.h + li.h, .cond li:not(.h) + li.h { margin-top: var(--s2); }
+  .cond li.h { display: block; font: 600 12px var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .cond li.h::before { content: none; }
+  .cond li { display: grid; grid-template-columns: 22px 1fr; gap: var(--s2); font-size: 16px; }
+  .cond li::before { content: "✓"; color: var(--ok); font-weight: 800; }
+  .cond li.not::before { content: "✕"; color: #B3261E; }
+</style>
+</head>
+<body>
+
+<div class="lab-head">
+  <h1>Answer blocks for direction B</h1>
+  <p>Each article says what question it answers, and the short-answer card changes shape to match. The rest of the page (blue top, folded details, "How this was checked", WhatsApp button) stays the same. Tap a question to see its page.</p>
+  <div class="map" role="group" aria-label="Answer type">
+    <button data-pick="steps" aria-pressed="true"><q>How do I…?</q><span>① Steps</span><small>Documents & notary</small></button>
+    <button data-pick="pick" aria-pressed="false"><q>Which one is for me?</q><span>② Pick your case</span><small>Visa guide</small></button>
+    <button data-pick="numbers" aria-pressed="false"><q>What does it take?</q><span>③ Key numbers</span><small>PT PMA setup</small></button>
+    <button data-pick="compare" aria-pressed="false"><q>What's the difference?</q><span>④ Side by side</span><small>NIF, NISS, AIMA</small></button>
+    <button data-pick="verdict" aria-pressed="false"><q>Can I…? Do I…?</q><span>⑤ Straight answer</span><small>Short Q&A pieces</small></button>
+  </div>
+</div>
+
+<div class="row">
+
+<!-- ═══════════ ① STEPS ═══════════ -->
+<div class="opt" data-opt="steps" data-show>
+  <h2>① Steps</h2>
+  <p>For a process. Numbered steps, then a list people tick and send. Button sends the ticked list.</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="top">
+      <div class="label">Documents & Notary</div>
+      <h1>Getting your documents recognised in Portugal</h1>
+      <span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4"/></svg>Checked against 4 laws · 4 Dec 2026</span>
+    </div>
+    <div class="answer">
+      <h2>The short answer</h2>
+      <ol class="steps">
+        <li><b>1</b><span>Apostille in Indonesia<small>On the original document.</small></span></li>
+        <li><b>2</b><span>Translate into Portuguese<small>European Portuguese.</small></span></li>
+        <li><b>3</b><span>Certify the translation<small>A notary, lawyer or solicitor.</small></span></li>
+        <li><b>4</b><span>Hand in the bundle<small>AIMA, registry or university.</small></span></li>
+      </ol>
+    </div>
+    <div class="block">
+      <h2>What do you have?</h2>
+      <p>Tick what you'll bring. Send us the list and we'll quote.</p>
+      <ul class="check" data-check>
+        <li><label><input type="checkbox"><span>Birth certificate<small>Akta Kelahiran</small></span></label></li>
+        <li><label><input type="checkbox"><span>Marriage certificate<small>Akta Nikah</small></span></label></li>
+        <li><label><input type="checkbox"><span>Police certificate<small>SKCK</small></span></label></li>
+        <li><label><input type="checkbox"><span>Diploma and transcript<small>Ijazah</small></span></label></li>
+      </ul>
+      <p class="count" data-count>0 of 4 ticked</p>
+    </div>
+    <div class="block">
+      <h2>The details</h2>
+      <details><summary>Who can certify a translation?</summary><p>A Portuguese notary, or a lawyer or solicitor. Their certification has the same legal force.</p></details>
+      <details><summary>How long does it take?</summary><p>It depends on the office. Send us your list and we'll tell you before any work starts.</p></details>
+    </div>
+    <div class="proof">
+      <h3>✓ How this was checked</h3>
+      <ul>
+        <li><span>Código do Notariado, Art. 44</span><span class="src-law">PT</span></li>
+        <li><span>DL 76-A/2006, Art. 38</span><span class="src-law">PT</span></li>
+        <li><span>Perpres 2/2021</span><span class="src-law">ID</span></li>
+      </ul>
+    </div>
+    <div class="wa"><a href="#">Send my list on WhatsApp</a></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ ② PICK ═══════════ -->
+<div class="opt" data-opt="pick">
+  <h2>② Pick your case</h2>
+  <p>For "which one". People tap their situation and get only their answer. The button carries the choice into WhatsApp.</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="top">
+      <div class="label">Visas & stay permits</div>
+      <h1>Which Indonesian visa do you need?</h1>
+      <span class="stamp pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Preview · check in progress</span>
+    </div>
+    <div class="answer" data-pickcase>
+      <h2>Why are you going?</h2>
+      <div class="chips" role="group" aria-label="Your situation">
+        <button aria-pressed="false" data-case="0">Holiday or family</button>
+        <button aria-pressed="false" data-case="1">Meetings</button>
+        <button aria-pressed="true" data-case="2">I own shares in a PT PMA</button>
+        <button aria-pressed="false" data-case="3">A company hires me</button>
+      </div>
+      <div class="fit" aria-live="polite">
+        <div class="you">You need</div>
+        <h3 data-fit-title></h3>
+        <ul data-fit-lines></ul>
+        <div class="meta" data-fit-meta></div>
+      </div>
+    </div>
+    <div class="block">
+      <h2>The details</h2>
+      <details><summary>Can I be the director on an investor permit?</summary><p>Not on that alone. A director who works in the company needs a work permit, and the company needs an approved foreign-worker plan (RPTKA).</p></details>
+      <details><summary>What if I stay too long?</summary><p>You pay a fine for each day. More than 60 days means removal and an entry ban.</p></details>
+    </div>
+    <div class="proof">
+      <h3>✓ How this was checked</h3>
+      <ul>
+        <li><span>UU 25/2007, Art. 23</span><span class="src-law">ID</span></li>
+        <li><span>UU 27/2026, Art. 62</span><span class="src-law">ID</span></li>
+        <li><span>Visa codes: waiting for the visa index</span><span class="src-law">…</span></li>
+      </ul>
+    </div>
+    <div class="wa"><a href="#" data-pick-cta>Ask about my investor permit</a></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ ③ NUMBERS ═══════════ -->
+<div class="opt" data-opt="numbers">
+  <h2>③ Key numbers</h2>
+  <p>For "what will it take". The figures people search for, each with its law under it. Steps move down into the details.</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="top">
+      <div class="label">Company setup · Indonesia</div>
+      <h1>Setting up a PT PMA: what it takes</h1>
+      <span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4"/></svg>Checked against 7 laws · 4 Dec 2026</span>
+    </div>
+    <div class="answer">
+      <h2>In numbers</h2>
+      <ul class="nums">
+        <li><strong>2<sub>+</sub></strong><span>shareholders, people or companies</span><em class="law">✓ UU 40/2007 Art. 7</em></li>
+        <li><strong>1+1</strong><span>director and commissioner, at least</span><em class="law">✓ UU 40/2007 Art. 92, 108</em></li>
+        <li class="wide"><strong>IDR 10 bn<sub>+</sub></strong><span>planned investment per business line (KBLI), not counting land and buildings</span><em class="law">✓ BKPM 5/2025 Art. 26</em></li>
+        <li><strong>22%</strong><span>company income tax</span><em class="law">✓ PP 55/2022 Art. 64</em></li>
+        <li><strong>12%</strong><span>VAT, since 1 Jan 2025</span><em class="law">✓ UU 7/2021 Art. 4</em></li>
+        <li class="wide"><strong>4×<sub>a year</sub></strong><span>investment report (LKPM), online in OSS</span><em class="law">✓ BKPM 5/2025 Art. 286</em></li>
+      </ul>
+      <ol class="tiers" aria-label="Licence by risk level">
+        <li><b>Low</b>NIB only</li><li><b>Med-low</b>NIB + self-declared</li><li><b>Med-high</b>NIB + checked</li><li><b>High</b>NIB + licence</li>
+      </ol>
+    </div>
+    <div class="block">
+      <h2>The details</h2>
+      <details><summary>The six steps, from name to NIB</summary><p>Name reservation with the Ministry of Law (Kementerian Hukum), deed at an Indonesian notary, ministry approval, NIB in OSS, bank account and capital, then your licence by risk level.</p></details>
+      <details><summary>Can I own 100%?</summary><p>All business fields are open to foreign investment unless closed or reserved. Some carry conditions. Tell us your business and we'll check yours.</p></details>
+    </div>
+    <div class="proof">
+      <h3>✓ How this was checked</h3>
+      <ul>
+        <li><span>UU 40/2007 (Companies)</span><span class="src-law">ID</span></li>
+        <li><span>BKPM Regulation 5/2025</span><span class="src-law">ID</span></li>
+        <li><span>PP 28/2025 (risk-based licensing)</span><span class="src-law">ID</span></li>
+        <li><span>UU 7/2021 · PP 55/2022 (tax)</span><span class="src-law">ID</span></li>
+      </ul>
+    </div>
+    <div class="wa"><a href="#">Get a setup quote</a></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ ④ COMPARE ═══════════ -->
+<div class="opt" data-opt="compare">
+  <h2>④ Side by side</h2>
+  <p>For things people mix up. The order to get them in, then one row per question across all three.</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="top">
+      <div class="label">Living in Portugal</div>
+      <h1>NIF, NISS and AIMA: what each one is</h1>
+      <span class="stamp pending"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Preview · adding official sources</span>
+    </div>
+    <div class="answer">
+      <h2>In this order</h2>
+      <ol class="order">
+        <li><b>NIF</b><span>first</span></li><li><b>NISS</b><span>then</span></li><li><b>AIMA</b><span>then</span></li>
+      </ol>
+      <table class="cmp">
+        <tr class="h"><td>Tax number</td><td>Social security number</td><td>Residence permit</td></tr>
+        <tr><th scope="row" colspan="3">Who gives it</th></tr>
+        <tr><td>Finanças (Tax Authority)</td><td>Segurança Social</td><td>AIMA</td></tr>
+        <tr><th scope="row" colspan="3">You need it for</th></tr>
+        <tr><td>Lease, bank, phone, any contract</td><td>Work, freelance, health care</td><td>Living here past your visa</td></tr>
+        <tr><th scope="row" colspan="3">From abroad?</th></tr>
+        <tr><td>Yes, with a tax representative</td><td>After you have a NIF</td><td>Once you're in Portugal</td></tr>
+      </table>
+    </div>
+    <div class="block">
+      <h2>The details</h2>
+      <details><summary>Do I need a tax representative?</summary><p>If you live outside the EU and are not yet resident, usually yes. We can act as yours.</p></details>
+      <details><summary>Can I open a bank account first?</summary><p>No, the bank asks for your NIF.</p></details>
+    </div>
+    <div class="proof">
+      <h3>How this is being checked</h3>
+      <ul>
+        <li><span>Portal das Finanças: NIF for non-residents</span><span class="src-law">…</span></li>
+        <li><span>Segurança Social: NISS</span><span class="src-law">…</span></li>
+        <li><span>AIMA: residence permits</span><span class="src-law">…</span></li>
+      </ul>
+    </div>
+    <div class="wa"><a href="#">Start with my NIF</a></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ ⑤ VERDICT ═══════════ -->
+<div class="opt" data-opt="verdict">
+  <h2>⑤ Straight answer</h2>
+  <p>For short questions people type into Google. Yes or No first, then the conditions. Good for many small, quick pages.</p>
+  <div class="phone"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="top">
+      <div class="label">Quick answer · Documents</div>
+      <h1>Do Indonesian documents still need the embassy stamp for Portugal?</h1>
+      <span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4"/></svg>Checked against 2 sources · 4 Dec 2026</span>
+    </div>
+    <div class="answer">
+      <h2>The answer</h2>
+      <div class="verdict"><strong>No.</strong><p>An Apostille replaces the embassy stamp.</p></div>
+      <ul class="cond" aria-label="As long as">
+        <li class="h" aria-hidden="true">As long as</li>
+        <li>The document is an Indonesian public document</li>
+        <li>It has an Apostille from Indonesia</li>
+        <li class="h" aria-hidden="true">But</li>
+        <li class="not">You still need a certified Portuguese translation</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h2>The details</h2>
+      <details><summary>Since when?</summary><p>Indonesia joined the Hague Apostille Convention in 2021. Portugal was already a member.</p></details>
+      <details><summary>What next?</summary><p>Translate it into European Portuguese and have the translation certified. <a href="#">Read the full guide →</a></p></details>
+    </div>
+    <div class="proof">
+      <h3>✓ How this was checked</h3>
+      <ul>
+        <li><span>Perpres 2/2021</span><span class="src-law">ID</span></li>
+        <li><span>HCCH status table</span><span class="src-law">INT</span></li>
+      </ul>
+    </div>
+    <div class="wa"><a href="#">Check my documents</a></div>
+  </div></div>
+</div>
+
+</div>
+
+<script>
+// ① tick counter
+const check = document.querySelector('[data-check]'), count = document.querySelector('[data-count]');
+check.addEventListener('change', () => { count.textContent = `${check.querySelectorAll(':checked').length} of 4 ticked`; });
+
+// ② pick your case (wording from riset-hub fixes; visa codes left out until the visa index is in Lontar)
+const CASES = [
+  { t: 'A visit visa', c: 'Ask about my visit visa', l: ['For holidays and family visits.', 'No paid work in Indonesia.'], m: [['wait', 'Code and length: being checked']] },
+  { t: 'A visit visa for business', c: 'Ask about my business trip', l: ['For meetings and looking at the market.', 'No paid work in Indonesia.'], m: [['wait', 'Code and length: being checked']] },
+  { t: 'An investor stay permit (KITAS)', c: 'Ask about my investor permit', l: ['Up to 2 years at a time.', 'After 2 years in a row you can change to permanent stay.', 'Working as director needs a work permit too.'], m: [['ok', '✓ UU 25/2007 Art. 23'], ['wait', 'Code: being checked']] },
+  { t: 'A work stay permit', c: 'Ask about my work permit', l: ['Your employer first needs an approved foreign-worker plan (RPTKA).', 'Then they sponsor your permit.'], m: [['ok', '✓ UU 27/2026 Art. 62']] },
+];
+const P = document.querySelector('[data-pickcase]'), cta = document.querySelector('[data-pick-cta]');
+const show = i => {
+  const c = CASES[i];
+  P.querySelectorAll('[data-case]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.case == i)));
+  P.querySelector('[data-fit-title]').textContent = c.t;
+  P.querySelector('[data-fit-lines]').innerHTML = c.l.map(x => `<li>${x}</li>`).join('');
+  P.querySelector('[data-fit-meta]').innerHTML = c.m.map(([k, x]) => `<em class="law ${k === 'wait' ? 'wait' : ''}">${x}</em>`).join('');
+  cta.textContent = c.c;
+};
+P.querySelectorAll('[data-case]').forEach(b => b.onclick = () => show(+b.dataset.case));
+show(2);
+
+// question map: at phone width shows one page; on desktop scrolls to it and highlights
+const mq = matchMedia('(max-width: 820px)');
+const pick = key => {
+  document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pick === key)));
+  document.querySelectorAll('[data-opt]').forEach(o => o.toggleAttribute('data-show', o.dataset.opt === key));
+  if (!mq.matches) document.querySelector(`[data-opt="${key}"]`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pick(b.dataset.pick));
+</script>
+</body>
+</html>

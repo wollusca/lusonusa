@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article page ideas</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  /* Three directions for the article page, each in a phone frame. Content: the notary guide, corrected wording.
+     The "checked" data is the riset-hub claim check (4 Dec 2026). Shown as if the article had passed the gate. */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  body { font: 400 15px/1.45 var(--f); color: var(--ink); background: #F4F6FB; padding: var(--s5) var(--s4) var(--s8); }
+  .lab-head { max-width: 1240px; margin: 0 auto var(--s5); }
+  .lab-head h1 { font-size: 28px; letter-spacing: -.02em; }
+  .lab-head p { color: var(--muted); max-width: 70ch; margin-top: var(--s2); }
+  .pick { display: none; gap: 6px; margin: var(--s4) 0 0; }
+  .pick button { flex: 1; min-height: 48px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; font-weight: 700; }
+  .pick button[aria-pressed="true"] { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+  .row { display: flex; gap: var(--s6); justify-content: center; flex-wrap: wrap; max-width: 1240px; margin: 0 auto; }
+  .opt { width: 375px; max-width: 100%; }
+  .opt > h2 { font-size: 20px; letter-spacing: -.01em; }
+  .opt > p { color: var(--muted); min-height: 66px; margin: var(--s1) 0 var(--s3); font-size: 14px; }
+  .phone { position: relative; height: 780px; border: 1px solid #C9D2E8; border-radius: 28px; background: #fff; overflow: hidden; }
+  .screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; font-size: var(--t-body); line-height: 1.55; scrollbar-width: none; }
+  .screen::-webkit-scrollbar { display: none; }
+  @media (max-width: 820px) {
+    .pick { display: flex; }
+    .opt:not([data-show]) { display: none; }
+  }
+
+  /* shared bits inside phones */
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--s4); background: #fff; border-bottom: 1px solid var(--rule); }
+  .bar img { width: 112px; }
+  .bar span { font: 500 12px/1 var(--m); letter-spacing: .08em; border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; }
+  .pad { padding: 0 var(--s4); }
+  .label { font: 500 13px/1.3 var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--cobalt); }
+  .wa { position: sticky; bottom: 0; z-index: 5; padding: var(--s3) var(--s4) var(--s4); background: linear-gradient(transparent, #fff 30%); }
+  .wa a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: var(--r-md); background: var(--cobalt); color: #fff; font-weight: 650; text-decoration: none; }
+  .author { display: flex; align-items: center; gap: var(--s3); }
+  .author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .author b { display: block; font-size: 15px; }
+  .author small { color: var(--muted); font-size: 14px; }
+  .src-law { font: 500 12px/1 var(--m); padding: 4px 6px; border-radius: 4px; background: var(--wash); color: var(--navy); white-space: nowrap; }
+
+  /* ═══ A · Field guide: calm reading, numbered steps, sources at the end ═══ */
+  .A .hero { padding: var(--s6) var(--s4) var(--s5); }
+  .A h1 { font-size: 34px; line-height: 1.08; letter-spacing: -.03em; font-weight: 800; color: var(--cobalt); margin: var(--s3) 0; text-wrap: balance; }
+  .A .lede { color: var(--muted); margin-bottom: var(--s5); }
+  .A .meta { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); padding: var(--s4) 0; border-block: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+  .A .checked { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600; }
+  .A .progress { position: sticky; top: 56px; z-index: 4; height: 3px; background: var(--rule); }
+  .A .progress i { display: block; height: 100%; width: 0; background: var(--gold); }
+  .A section { padding: var(--s5) var(--s4) 0; }
+  .A h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.015em; margin-bottom: var(--s3); display: flex; gap: var(--s3); align-items: baseline; }
+  .A h2 em { font: 600 14px var(--m); color: var(--gold); font-style: normal; flex: none; }
+  .A p + p { margin-top: var(--s3); }
+  .A sup a { font: 600 11px var(--m); color: var(--cobalt); text-decoration: none; padding-left: 2px; }
+  .A .note { margin-top: var(--s4); padding: var(--s4); border-left: 3px solid var(--gold); background: #FBF7EA; border-radius: 0 var(--r-md) var(--r-md) 0; font-size: 16px; }
+  .A .docs li { padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+  .A .docs li span { display: block; color: var(--muted); font-size: 15px; }
+  .A .sources { margin: var(--s6) var(--s4) var(--s4); padding-top: var(--s4); border-top: 2px solid var(--ink); }
+  .A .sources h3 { font-size: 17px; margin-bottom: var(--s2); }
+  .A .sources p { font-size: 14px; color: var(--muted); }
+  .A .sources ol { margin-top: var(--s3); counter-reset: s; }
+  .A .sources li { counter-increment: s; display: grid; grid-template-columns: 24px 1fr; gap: 4px; font-size: 14px; padding: var(--s2) 0; }
+  .A .sources li::before { content: counter(s); font: 600 12px var(--m); color: var(--cobalt); }
+
+  /* ═══ B · Answer first: the short answer and a checklist up top, the long read folded ═══ */
+  .B .top { background: var(--cobalt); color: #fff; padding: var(--s5) var(--s4) var(--s6); }
+  .B .top .label { color: #fff; opacity: .8; }
+  .B h1 { font-size: 30px; line-height: 1.1; letter-spacing: -.025em; font-weight: 800; margin: var(--s2) 0 var(--s4); text-wrap: balance; }
+  .B .stamp { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 100px; font-size: 14px; font-weight: 600; }
+  .B .stamp svg { width: 18px; height: 18px; }
+  .B .answer { margin: calc(-1 * var(--s5)) var(--s4) 0; padding: var(--s4); background: #fff; border-radius: var(--r-md); box-shadow: var(--lift); position: relative; }
+  .B .answer h2 { font-size: 15px; font: 600 13px var(--m); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: var(--s3); }
+  .B .steps li { display: grid; grid-template-columns: 32px 1fr; gap: var(--s3); padding: var(--s2) 0; }
+  .B .steps b { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--gold); font: 600 14px var(--m); }
+  .B .steps span { font-weight: 600; line-height: 1.35; padding-top: 4px; }
+  .B .steps small { display: block; font-weight: 400; color: var(--muted); font-size: 15px; }
+  .B .block { padding: var(--s6) var(--s4) 0; }
+  .B .block > h2 { font-size: 22px; letter-spacing: -.015em; margin-bottom: var(--s1); }
+  .B .block > p { color: var(--muted); font-size: 15px; margin-bottom: var(--s3); }
+  .B .check li { margin-bottom: var(--s2); }
+  .B .check label { display: grid; grid-template-columns: 28px 1fr; gap: var(--s3); align-items: start; padding: var(--s3); border: 1px solid var(--rule); border-radius: var(--r-md); cursor: pointer; transition: border-color var(--dur), background var(--dur); }
+  .B .check input { appearance: none; width: 24px; height: 24px; border: 2px solid var(--rule-strong); border-radius: 6px; margin-top: 1px; display: grid; place-items: center; transition: background var(--dur), border-color var(--dur); }
+  .B .check input:checked { background: var(--cobalt); border-color: var(--cobalt); }
+  .B .check input:checked::after { content: ""; width: 10px; height: 6px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+  .B .check label:has(input:checked) { border-color: var(--cobalt); background: var(--wash); }
+  .B .check small { display: block; color: var(--muted); font-size: 14px; }
+  .B .count { font: 600 14px var(--m); color: var(--cobalt); margin-top: var(--s2); }
+  .B details { border-bottom: 1px solid var(--rule); }
+  .B summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: 56px; font-weight: 600; cursor: pointer; }
+  .B summary::-webkit-details-marker { display: none; }
+  .B summary::after { content: "+"; font: 400 24px/1 var(--f); color: var(--cobalt); transition: transform var(--dur); }
+  .B details[open] summary::after { transform: rotate(45deg); }
+  .B details p { padding-bottom: var(--s4); font-size: 16px; }
+  .B .proof { margin: var(--s6) var(--s4) var(--s4); padding: var(--s4); border-radius: var(--r-md); background: var(--wash); }
+  .B .proof h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .B .proof ul { margin-top: var(--s3); display: grid; gap: var(--s2); font-size: 14px; }
+  .B .proof li { display: flex; justify-content: space-between; gap: var(--s3); }
+
+  /* ═══ C · Cable notes: navy cover, a gold cable down the text, every legal line tappable to its law ═══ */
+  .C .cover { background: var(--navy); color: #fff; padding: var(--s6) var(--s4) var(--s5); position: relative; overflow: hidden; }
+  .C .cover svg.span { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 60px; }
+  .C .cover .label { color: var(--gold); }
+  .C h1 { font-size: 32px; line-height: 1.08; letter-spacing: -.03em; font-weight: 800; margin: var(--s3) 0 var(--s3); text-wrap: balance; }
+  .C .cover p { color: var(--on-navy-muted); font-size: 16px; margin-bottom: var(--s5); }
+  .C .cover .author b { color: #fff; }
+  .C .cover .author small { color: var(--on-navy-muted); }
+  .C .tally { display: flex; gap: var(--s2); margin: var(--s5) 0 var(--s6); flex-wrap: wrap; }
+  .C .tally span { font: 500 12px/1 var(--m); padding: 8px 10px; border-radius: 100px; border: 1px solid rgba(255,255,255,.3); }
+  .C .tally span b { color: var(--gold); }
+  .C .body { position: relative; padding: var(--s5) var(--s4) var(--s4) 44px; }
+  .C .body::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--gold); }
+  .C h2 { position: relative; font-size: 21px; line-height: 1.2; letter-spacing: -.015em; margin: var(--s5) 0 var(--s2); }
+  .C h2:first-child { margin-top: 0; }
+  .C h2::before { content: ""; position: absolute; left: -31px; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--gold); }
+  .C p + p { margin-top: var(--s3); }
+  .C .cite { background: linear-gradient(transparent 62%, #F6E7B8 62%); cursor: pointer; border-radius: 2px; }
+  .C .cite::after { content: " §"; font: 600 12px var(--m); color: var(--cobalt); }
+  .C .cite:hover, .C .cite:focus-visible { background: #F6E7B8; outline: none; }
+  .C .tags { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s3); }
+  .C .tags span { font-size: 14px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 100px; }
+  .C .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; padding: var(--s5) var(--s4) var(--s6); background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 -12px 40px rgba(10,36,99,.25);
+    transform: translateY(105%); transition: transform 240ms var(--ease); }
+  .C .sheet[data-open] { transform: none; }
+  .C .sheet .grab { width: 40px; height: 4px; border-radius: 4px; background: var(--rule-strong); margin: -8px auto var(--s4); }
+  .C .sheet h3 { font-size: 18px; margin: var(--s2) 0; }
+  .C .sheet blockquote { font-size: 16px; padding-left: var(--s3); border-left: 3px solid var(--gold); color: var(--ink); }
+  .C .sheet .meta { margin-top: var(--s4); font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+  .C .sheet .meta b { color: var(--ok); }
+  .C .sheet button { margin-top: var(--s4); min-height: 48px; width: 100%; border: 1px solid var(--rule); border-radius: var(--r-md); font-weight: 600; }
+  .C .shade { position: absolute; inset: 0; z-index: 8; background: rgba(10,36,99,.35); opacity: 0; pointer-events: none; transition: opacity 240ms; }
+  .C .shade[data-open] { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body>
+<div class="lab-head">
+  <h1>Article page: three directions</h1>
+  <p>Same article in each, the notary guide with its corrected wording. Each one shows the "checked against the law" result from riset-hub in its own way. Scroll inside each phone; try the ticks in B and the highlighted lines in C.</p>
+  <div class="pick" role="group" aria-label="Option">
+    <button data-pick="A" aria-pressed="true">A</button><button data-pick="B" aria-pressed="false">B</button><button data-pick="C" aria-pressed="false">C</button>
+  </div>
+</div>
+
+<div class="row">
+
+<!-- ═══════════ A ═══════════ -->
+<div class="opt" data-opt="A" data-show>
+  <h2>A · Field guide</h2>
+  <p>Calm, long reading like a good magazine. Numbered sections, small source numbers in the text, the full list of laws at the end.</p>
+  <div class="phone A"><div class="screen" data-progress>
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="progress"><i></i></div>
+    <div class="hero">
+      <div class="label">Guide · Documents &amp; Notary</div>
+      <h1>Getting Indonesian documents recognised in Portugal</h1>
+      <p class="lede">Which documents Portugal asks for, how the translation is certified, and when an Apostille is enough.</p>
+      <div class="author"><img src="../assets/mia.jpg" alt=""><div><b>Mia Gomes</b><small>Documents &amp; Notary Liaison</small></div></div>
+      <div class="meta" style="margin-top: var(--s4)"><span>4 min read</span><span>EN · PT · ID</span><span class="checked">✓ Checked against the law, 4 Dec 2026</span></div>
+    </div>
+    <section>
+      <h2><em>01</em>What Portugal asks for</h2>
+      <p>For a residence permit, a civil marriage, a company registration or a university place, a foreign document must come with a European Portuguese translation that has been certified.<sup><a href="#">1</a></sup></p>
+      <div class="note">The certification makes it official: signed by a Portuguese notary, or by a lawyer or solicitor, which carries the same legal force.<sup><a href="#">2</a></sup></div>
+    </section>
+    <section>
+      <h2><em>02</em>Documents that usually need it</h2>
+      <ul class="docs">
+        <li>Birth certificate<span>Akta Kelahiran</span></li>
+        <li>Marriage certificate<span>Akta Nikah</span></li>
+        <li>Police certificate<span>SKCK, from Mabes Polri</span></li>
+        <li>Diploma and transcript<span>Ijazah</span></li>
+        <li>Company deed<span>Akta Pendirian</span></li>
+      </ul>
+    </section>
+    <section>
+      <h2><em>03</em>The Apostille</h2>
+      <p>Indonesia and Portugal are both in the Hague Apostille Convention.<sup><a href="#">3</a></sup> An Apostille from Indonesia's Ministry of Law replaces the embassy stamp.<sup><a href="#">4</a></sup></p>
+    </section>
+    <section>
+      <h2><em>04</em>How we help</h2>
+      <p>We check your documents first, arrange the translation and its certification, and send the finished bundle to you in Lisbon, Porto or Jakarta.</p>
+    </section>
+    <div class="sources">
+      <h3>Checked against the law</h3>
+      <p>Every legal line was checked by our research desk on 4 Dec 2026 against the official text.</p>
+      <ol>
+        <li><span>Código do Notariado, Art. 44 <span class="src-law">PT</span></span></li>
+        <li><span>Decreto-Lei 76-A/2006, Art. 38 <span class="src-law">PT</span></span></li>
+        <li><span>HCCH Apostille Convention status table <span class="src-law">INT</span></span></li>
+        <li><span>Perpres 2/2021 (joins the Apostille Convention) <span class="src-law">ID</span></span></li>
+      </ol>
+    </div>
+    <div class="wa"><a href="#">Ask Mia about your documents</a></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ B ═══════════ -->
+<div class="opt" data-opt="B">
+  <h2>B · Answer first</h2>
+  <p>A tool, not an essay. The short answer as 4 steps, then a checklist people tick. The long text folds away. The check result is one stamp up top.</p>
+  <div class="phone B"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="top">
+      <div class="label">For Indonesians moving to Portugal</div>
+      <h1>Getting your documents recognised in Portugal</h1>
+      <span class="stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4"/></svg>Checked against 4 laws · 4 Dec 2026</span>
+    </div>
+    <div class="answer">
+      <h2>The short answer</h2>
+      <ol class="steps">
+        <li><b>1</b><span>Apostille in Indonesia<small>On the original, from the Ministry of Law.</small></span></li>
+        <li><b>2</b><span>Translate into Portuguese<small>European Portuguese.</small></span></li>
+        <li><b>3</b><span>Certify the translation<small>A notary, lawyer or solicitor.</small></span></li>
+        <li><b>4</b><span>Hand in the bundle<small>AIMA, registry or university.</small></span></li>
+      </ol>
+    </div>
+    <div class="block">
+      <h2>What do you have?</h2>
+      <p>Tick what you'll bring. Send us the list and we'll quote.</p>
+      <ul class="check" data-check>
+        <li><label><input type="checkbox"><span>Birth certificate<small>Akta Kelahiran</small></span></label></li>
+        <li><label><input type="checkbox"><span>Marriage certificate<small>Akta Nikah</small></span></label></li>
+        <li><label><input type="checkbox"><span>Police certificate<small>SKCK, Mabes Polri</small></span></label></li>
+        <li><label><input type="checkbox"><span>Diploma and transcript<small>Ijazah</small></span></label></li>
+        <li><label><input type="checkbox"><span>Company deed<small>Akta Pendirian</small></span></label></li>
+      </ul>
+      <p class="count" data-count>0 of 5 ticked</p>
+    </div>
+    <div class="block">
+      <h2>The details</h2>
+      <details><summary>Who can certify a translation?</summary><p>A Portuguese notary, or a lawyer or solicitor. Their certification has the same legal force.</p></details>
+      <details><summary>Do I still need the embassy stamp?</summary><p>No. Both countries are in the Hague Apostille Convention, so the Apostille replaces it.</p></details>
+      <details><summary>How long does it take?</summary><p>It depends on the office. Ask us with your list and we'll tell you before any work starts.</p></details>
+    </div>
+    <div class="proof">
+      <h3>✓ How this was checked</h3>
+      <ul>
+        <li><span>Código do Notariado, Art. 44</span><span class="src-law">PT</span></li>
+        <li><span>DL 76-A/2006, Art. 38</span><span class="src-law">PT</span></li>
+        <li><span>Perpres 2/2021</span><span class="src-law">ID</span></li>
+        <li><span>HCCH status table</span><span class="src-law">INT</span></li>
+      </ul>
+    </div>
+    <div class="wa"><a href="#" data-send>Send my list on WhatsApp</a></div>
+  </div></div>
+</div>
+
+<!-- ═══════════ C ═══════════ -->
+<div class="opt" data-opt="C">
+  <h2>C · Cable notes</h2>
+  <p>Navy cover, like the footer at night. A gold cable runs down the text. Every legal line is marked: tap it to see the law it rests on.</p>
+  <div class="phone C"><div class="screen">
+    <div class="bar"><img src="../assets/brand/lusonusa-logo-bridge-name-colour.svg" alt="LUSONUSA"><span>MENU</span></div>
+    <div class="cover">
+      <div class="label">Documents &amp; Notary · ID → PT</div>
+      <h1>Getting documents recognised in Portugal</h1>
+      <p>Which documents, how the translation is certified, and when an Apostille is enough.</p>
+      <div class="author"><img src="../assets/mia.jpg" alt=""><div><b>Mia Gomes</b><small>4 min read</small></div></div>
+      <div class="tally"><span><b>9</b> claims</span><span><b>4</b> laws</span><span>checked <b>4 Dec</b></span></div>
+      <svg class="span" viewBox="0 0 375 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 187 70 375 10" fill="none" stroke="#E3B341" stroke-width="2"/></svg>
+    </div>
+    <div class="body">
+      <h2>What Portugal asks for</h2>
+      <p><span class="cite" tabindex="0" data-law="0">A foreign document must come with a certified European Portuguese translation</span> for a residence permit, a marriage, a company or a university.</p>
+      <p><span class="cite" tabindex="0" data-law="1">A notary, a lawyer or a solicitor can certify it, with the same legal force.</span></p>
+      <h2>The documents</h2>
+      <div class="tags"><span>Akta Kelahiran</span><span>Akta Nikah</span><span>SKCK</span><span>Ijazah</span><span>Akta Pendirian</span></div>
+      <h2>The Apostille</h2>
+      <p><span class="cite" tabindex="0" data-law="2">Indonesia joined the Hague Apostille Convention</span>, so an Apostille from the Ministry of Law replaces the embassy stamp.</p>
+      <h2>How we help</h2>
+      <p>We check your documents, arrange the translation and its certification, and send the bundle to Lisbon, Porto or Jakarta.</p>
+    </div>
+    <div class="wa"><a href="#">Ask Mia on WhatsApp</a></div>
+  </div>
+  <div class="shade" data-shade></div>
+  <div class="sheet" data-sheet role="dialog" aria-label="Source">
+    <div class="grab"></div>
+    <span class="src-law" data-s-tag>PT</span>
+    <h3 data-s-title></h3>
+    <blockquote data-s-text></blockquote>
+    <div class="meta"><span data-s-check></span></div>
+    <button type="button" data-s-close>Close</button>
+  </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// A: reading progress
+document.querySelectorAll('[data-progress]').forEach(s => s.addEventListener('scroll', () => {
+  s.querySelector('.progress i').style.width = (100 * s.scrollTop / (s.scrollHeight - s.clientHeight)) + '%';
+}, { passive: true }));
+
+// B: checklist count
+const check = document.querySelector('[data-check]'), count = document.querySelector('[data-count]');
+check.addEventListener('change', () => { count.textContent = `${check.querySelectorAll(':checked').length} of 5 ticked`; });
+
+// C: tap a marked line to see its law (wording paraphrased for the mockup)
+const LAWS = [
+  ['PT', 'Código do Notariado, Art. 44', 'A document written in a foreign language must be accompanied by its translation.', 'Matches · checked 4 Dec 2026'],
+  ['PT', 'Decreto-Lei 76-A/2006, Art. 38', 'Lawyers and solicitors, among others, may certify translations, with the same evidential force as a notary.', 'Matches · checked 4 Dec 2026'],
+  ['ID', 'Perpres 2/2021', 'Indonesia accedes to the Convention abolishing the requirement of legalisation for foreign public documents.', 'Matches · checked 4 Dec 2026'],
+];
+const C = document.querySelector('[data-opt="C"]'), sheet = C.querySelector('[data-sheet]'), shade = C.querySelector('[data-shade]');
+const open = i => {
+  const [tag, title, text, chk] = LAWS[i];
+  sheet.querySelector('[data-s-tag]').textContent = tag;
+  sheet.querySelector('[data-s-title]').textContent = title;
+  sheet.querySelector('[data-s-text]').textContent = text;
+  sheet.querySelector('[data-s-check]').innerHTML = `<b>✓</b> ${chk}`;
+  sheet.dataset.open = ''; shade.dataset.open = '';
+};
+const close = () => { delete sheet.dataset.open; delete shade.dataset.open; };
+C.querySelectorAll('.cite').forEach(el => { el.onclick = () => open(el.dataset.law); el.onkeydown = e => { if (e.key === 'Enter') open(el.dataset.law); }; });
+shade.onclick = close; sheet.querySelector('[data-s-close]').onclick = close;
+
+// phone width: one option at a time
+document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-pick]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('[data-opt]').forEach(o => o.toggleAttribute('data-show', o.dataset.opt === b.dataset.pick));
+});
+</script>
+</body>
+</html>

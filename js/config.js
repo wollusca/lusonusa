@@ -1,6 +1,6 @@
 // Site settings in one place. Change values here, not in the page code.
 
-export const WHATSAPP_NUMBER = '351930534440'; // TO CONFIRM: the old app.js still marks this "Replace with actual number"
+export const WHATSAPP_NUMBER = '351930534440'; // confirmed by Aditya, 8 Dec 2026
 
 export const LANGS = ['en', 'pt', 'id'];
 export const LANG_STORAGE_KEY = 'lusonusa_lang'; // same key as the live site and the guides, so the choice carries over
@@ -24,7 +24,7 @@ export const HOURS = {
   close: [16, 0],
   // Breaks inside working hours: closed, "back soon". Times in Lisbon.
   breaks: [{ from: [12, 30], to: [13, 30] }],
-  // Portuguese national holidays (closed). TO CONFIRM: also Lisbon's 13 June? Indonesian holidays?
+  // Portuguese national holidays only (closed). Confirmed by Aditya, 8 Dec 2026: no Lisbon 13 June, no Indonesian holidays.
   holidays: [
     '2026-01-01', '2026-04-03', '2026-04-25', '2026-05-01', '2026-06-04', '2026-06-10', '2026-08-15',
     '2026-10-05', '2026-11-01', '2026-12-01', '2026-12-08', '2026-12-25',
