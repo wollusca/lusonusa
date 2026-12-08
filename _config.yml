@@ -1,0 +1,9 @@
+# GitHub Pages: keep source and working files off the public site.
+exclude:
+  - content
+  - tools
+  - tests
+  - redesign
+  - node_modules
+  - package.json
+  - README.md
