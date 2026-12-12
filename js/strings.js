@@ -257,7 +257,7 @@ export const STRINGS = {
     'nav.menu': 'Menu', 'lang.label': 'Bahasa',
 
     'hero.eyebrow': 'Menjembatani Portugal dan Indonesia',
-    'hero.title': 'Dua negara, satu tim di antaranya.',
+    'hero.title': 'Dua negara, satu tim yang menghubungkan keduanya.',
     'hero.lede': 'Kami membantu perusahaan Portugal membuka usaha di Indonesia, dan WNI membangun hidup di Portugal. Dokumen, perbankan, dan pendamping di lapangan, dalam bahasa Inggris, Portugis, dan Indonesia.',
     'hero.cta': 'Hubungi kami via WhatsApp',
     'hero.cta.luso': 'Tanya kami soal Indonesia',
